@@ -6,7 +6,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "w(\"tengu_gentle_sky\"",
+  "enabled": "S(\"tengu_rustling_rainbow\"",
   "verfuegbar": true
  },
  {
@@ -16,7 +16,7 @@
   "variabel": false,
   "hint": "<path>",
   "aliases": [],
-  "enabled": "ge()&&NHt()",
+  "enabled": "ge()&&UKt()",
   "verfuegbar": true
  },
  {
@@ -26,7 +26,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "T0()",
+  "enabled": "lF()",
   "verfuegbar": true
  },
  {
@@ -76,7 +76,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "tC()&&Kf()===null",
+  "enabled": "rx()&&sm()===null",
   "verfuegbar": true
  },
  {
@@ -86,7 +86,7 @@
   "variabel": false,
   "hint": "[--request-id <uuid>] (--wizard posture=\\u2026 scope=\\u2026 depth=\\u2026 --propose | --expect-sha256 <64-hex> --apply-file <path>)",
   "aliases": [],
-  "enabled": "zPt()&&ge()",
+  "enabled": "tIt()&&ge()",
   "verfuegbar": true
  },
  {
@@ -106,7 +106,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Noo()&&!ge()",
+  "enabled": "euo()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -138,7 +138,7 @@
   "variabel": false,
   "hint": "[name]",
   "aliases": [],
-  "enabled": "true",
+  "enabled": "!fd()",
   "verfuegbar": true
  },
  {
@@ -180,7 +180,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!ge()&&QF()",
+  "enabled": "!ge()&&KB()",
   "verfuegbar": true
  },
  {
@@ -190,7 +190,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!n",
+  "enabled": "!o",
   "verfuegbar": true
  },
  {
@@ -200,7 +200,7 @@
   "variabel": false,
   "hint": "[what to change or explain]",
   "aliases": [],
-  "enabled": "Pfi()&&!Fn()",
+  "enabled": "zji()&&!zn()",
   "verfuegbar": true
  },
  {
@@ -220,7 +220,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!e&&(FXe()||Jt())",
+  "enabled": "!e&&(Lit()||ro())",
   "verfuegbar": true
  },
  {
@@ -243,7 +243,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "hNr()&&!s.CLAUDE_CODE_DISABLE_PLUGIN_FORWARDING",
+  "enabled": "CXo()&&!s.CLAUDE_CODE_DISABLE_PLUGIN_FORWARDING",
   "verfuegbar": true
  },
  {
@@ -275,7 +275,7 @@
   "variabel": false,
   "hint": "[guidance]",
   "aliases": [],
-  "enabled": "$e()",
+  "enabled": "He()",
   "verfuegbar": true
  },
  {
@@ -295,7 +295,7 @@
   "variabel": false,
   "hint": "<optional custom summarization instructions>",
   "aliases": [],
-  "enabled": "!De(process.env.DISABLE_COMPACT)",
+  "enabled": "!Ne(process.env.DISABLE_COMPACT)",
   "verfuegbar": true
  },
  {
@@ -317,7 +317,7 @@
   "variabel": false,
   "hint": "[all]",
   "aliases": [],
-  "enabled": "!ge()&&!rro()",
+  "enabled": "!ge()&&!Ouo()",
   "verfuegbar": true
  },
  {
@@ -337,7 +337,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Uh()||Rg()||s.CLAUDE_CODE_COWORK_PLUGIN_SKILL&&!$G()",
+  "enabled": "T_()||Hh()||s.CLAUDE_CODE_COWORK_PLUGIN_SKILL&&!oV()",
   "verfuegbar": true
  },
  {
@@ -377,7 +377,7 @@
   "variabel": false,
   "hint": "[sync|login|consent|revoke|import|export|status|<prompt>]",
   "aliases": [],
-  "enabled": "o()!==null",
+  "enabled": "n()!==null",
   "verfuegbar": true
  },
  {
@@ -387,7 +387,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "RJ()",
+  "enabled": "mne()",
   "verfuegbar": true
  },
  {
@@ -397,7 +397,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "RJ()",
+  "enabled": "mne()",
   "verfuegbar": true
  },
  {
@@ -407,7 +407,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "RJ()",
+  "enabled": "mne()",
   "verfuegbar": true
  },
  {
@@ -429,7 +429,7 @@
   "aliases": [
    "app"
   ],
-  "enabled": "N7e()||QHr()!==null",
+  "enabled": "jGe()||fXo()!==null",
   "verfuegbar": true
  },
  {
@@ -439,7 +439,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "!$mo()",
+  "enabled": "!vNr()",
   "verfuegbar": true
  },
  {
@@ -451,7 +451,7 @@
   "aliases": [
    "checkup"
   ],
-  "enabled": "!s.DISABLE_DOCTOR_COMMAND",
+  "enabled": "!j$i()",
   "verfuegbar": true
  },
  {
@@ -483,7 +483,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Uh()||Rg()",
+  "enabled": "T_()||Hh()",
   "verfuegbar": true
  },
  {
@@ -503,7 +503,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "jN()&&!ge()",
+  "enabled": "TU()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -553,7 +553,7 @@
   "variabel": false,
   "hint": "<directive>",
   "aliases": [],
-  "enabled": "!Pl()",
+  "enabled": "!_d()",
   "verfuegbar": true
  },
  {
@@ -673,7 +673,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "NEe()",
+  "enabled": "_Pe()",
   "verfuegbar": true
  },
  {
@@ -683,7 +683,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "It()&&(k2e()||bPe())",
+  "enabled": "Ot()&&(NYe()||HHe())",
   "verfuegbar": true
  },
  {
@@ -695,7 +695,7 @@
   "aliases": [
    "peers"
   ],
-  "enabled": "Tl()",
+  "enabled": "Dl()",
   "verfuegbar": true
  },
  {
@@ -705,7 +705,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "{let e=Hr();return!s.DISABLE_LOGIN_COMMAND&&(e===null||e.sessionId!==void 0)",
+  "enabled": "{let e=er();return!s.DISABLE_LOGIN_COMMAND&&(e===null||e.sessionId!==void 0)",
   "verfuegbar": true
  },
  {
@@ -737,7 +737,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "It()&&(nB()||Qhn())",
+  "enabled": "Ot()&&(yF()||kOn())",
   "verfuegbar": true
  },
  {
@@ -790,7 +790,7 @@
   "variabel": false,
   "hint": "[style]",
   "aliases": [],
-  "enabled": "ge()||!F7e()||oro()",
+  "enabled": "ge()||!jrt()||xuo()",
   "verfuegbar": true
  },
  {
@@ -878,7 +878,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "hb()",
+  "enabled": "Kh()",
   "verfuegbar": true
  },
  {
@@ -898,7 +898,7 @@
   "variabel": false,
   "hint": "[Project ID or claude.ai address] [--save] | clear [--save]",
   "aliases": [],
-  "enabled": "N6i()&&w(N$s",
+  "enabled": "Eka()&&S(Qxs",
   "verfuegbar": true
  },
  {
@@ -908,7 +908,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "true",
+  "enabled": "Crt(\"radio\")",
   "verfuegbar": true
  },
  {
@@ -918,7 +918,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "It()||!1",
+  "enabled": "Ot()||!1",
   "verfuegbar": true
  },
  {
@@ -980,7 +980,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "It()||X7n()",
+  "enabled": "Ot()||cpo()",
   "verfuegbar": true
  },
  {
@@ -1081,7 +1081,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "{if(!bp())return!1;let e=tp();return!(e?hWe.includes(e.terminal??\"\"):$C.isJetBrainsIdeTerminal())",
+  "enabled": "{if(!em())return!1;let e=Nf();return!(e?C6e.includes(e.terminal??\"\"):Vx.isJetBrainsIdeTerminal())",
   "verfuegbar": true
  },
  {
@@ -1103,7 +1103,7 @@
   "aliases": [
    "remote"
   ],
-  "enabled": "Fn()",
+  "enabled": "zn()",
   "verfuegbar": true
  },
  {
@@ -1113,7 +1113,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "ZB(\"bedrock\")===void 0&&!0",
+  "enabled": "sG(\"bedrock\")===void 0&&!0",
   "verfuegbar": true
  },
  {
@@ -1125,7 +1125,7 @@
   "aliases": [
    "setup-cowork"
   ],
-  "enabled": "Uh()||Rg()",
+  "enabled": "T_()||Hh()",
   "verfuegbar": true
  },
  {
@@ -1135,7 +1135,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "ZB(\"vertex\")===void 0&&!0",
+  "enabled": "sG(\"vertex\")===void 0&&!0",
   "verfuegbar": true
  },
  {
@@ -1195,7 +1195,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "LEo(\"stickers\")",
+  "enabled": "Crt(\"stickers\")",
   "verfuegbar": true
  },
  {
@@ -1205,7 +1205,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Yt()||opn()!==null",
+  "enabled": "Yt()||vCn()!==null",
   "verfuegbar": true
  },
  {
@@ -1215,7 +1215,7 @@
   "variabel": false,
   "hint": "<task>",
   "aliases": [],
-  "enabled": "!Pl()",
+  "enabled": "!_d()",
   "verfuegbar": true
  },
  {
@@ -1242,14 +1242,14 @@
  },
  {
   "name": "teleport",
-  "typ": "local-jsx",
+  "typ": "registriert",
   "desc": "Resume a cloud session here",
   "variabel": false,
   "hint": "",
   "aliases": [
    "tp"
   ],
-  "enabled": "It()||X7n()",
+  "enabled": "true",
   "verfuegbar": true
  },
  {
@@ -1289,7 +1289,7 @@
   "variabel": false,
   "hint": "<prompt>",
   "aliases": [],
-  "enabled": "Rce()",
+  "enabled": "qhe()",
   "verfuegbar": true
  },
  {
@@ -1299,7 +1299,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Xq()",
+  "enabled": "J3()",
   "verfuegbar": true
  },
  {
@@ -1332,7 +1332,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "jN()&&!ge()",
+  "enabled": "TU()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -1342,7 +1342,7 @@
   "variabel": false,
   "hint": "[use case]",
   "aliases": [],
-  "enabled": "Gj()&&!bt()",
+  "enabled": "i2()&&!kt()",
   "verfuegbar": true
  },
  {
@@ -1416,7 +1416,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "oy()",
+  "enabled": "hy()",
   "verfuegbar": true
  }
 ]

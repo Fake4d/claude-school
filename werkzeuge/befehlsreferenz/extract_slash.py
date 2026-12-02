@@ -534,6 +534,50 @@ def entschluesseln(s):
         return s
 
 
+def _objekt_liste_suchen(bezeichner, feldname, feld):
+    """`X={aliases:["a","b"],...}` im Ausschnitt finden und die Liste lesen."""
+    b = re.escape(bezeichner)
+    for m in re.finditer(r'(?:var\s+|[,;{}\s])' + b + r'\s*=\s*\{', feld):
+        obj = klammer_bereich(feld, m.end())
+        if not obj:
+            continue
+        f = feld_oberste_ebene(obj, re.escape(feldname) + r':\[([^\]]{0,160})\]')
+        if f:
+            return [x.strip() for x in f.group(1).replace('"', '').split(",") if x.strip()]
+    return []
+
+
+def objekt_liste_aufloesen(bezeichner, feldname, vor_position):
+    """`aliases:wxo.aliases` -> Liste aus `wxo={aliases:[...]}` (seit 2.1.334, /doctor)."""
+    i = modul_von(vor_position)
+    if i is None:
+        return []
+    start, ende = modul_bereich(i)
+    liste = _objekt_liste_suchen(bezeichner, feldname, data[start:ende])
+    if not liste:
+        herkunft = IMPORTE[i].get(bezeichner)
+        if herkunft:
+            chunk, export = herkunft
+            j, lokal = herkunft_modul(chunk, export)
+            if j is not None and lokal:
+                qstart, qende = modul_bereich(j)
+                liste = _objekt_liste_suchen(lokal, feldname, data[qstart:qende])
+    return liste
+
+
+# Huellfunktionen, die ein nacktes `{name,description}` zum Befehl machen, seit
+# 2.1.334: `DBt({name:"radio",description:"..."})` mit
+# `function DBt(e){return{...e,type:"local",holdsMovedName:!0,...}}`. So stehen
+# /radio und /stickers da, seit sie in das eingebaute Plugin cc-plugin-promos
+# umgezogen sind - der Platzhalter haelt den Namen frei und verweist aufs Plugin.
+# Ohne diese Tabelle fehlte dem Objekt jedes befehlstypische Feld, und die
+# Handbremse meldete beide als weggefallen.
+HUELLEN = {}
+for hm in re.finditer(r'function ([A-Za-z_$][\w$]{0,8})\(([A-Za-z_$][\w$]{0,3})\)\{return\{\.\.\.\2,type:"(local|local-jsx|prompt)"', data):
+    rumpf = data[hm.end():hm.end() + 400]
+    en = re.search(r'isEnabled:\(\)=>([^,}]{0,120})', rumpf)
+    HUELLEN[hm.group(1)] = (hm.group(3), en.group(1).strip() if en else "true", hm.group(2), hm.start())
+
 befehle = {}
 # Wird ein Anker gefunden, dessen Name und Merkmale stimmen, aus dem sich aber
 # kein Beschreibungstext aufloesen laesst, faellt der Befehl still aus der Liste.
@@ -565,6 +609,13 @@ for t in ANKER.finditer(data):
     obj = klammer_bereich(data, t.start())
     if obj is None or "inputSchema" in obj[:400]:
         continue
+    huelle = None
+    ostart = data.rfind(obj, max(0, t.start() - MAX_OBJ), t.start() + len(obj))
+    if ostart > 0 and data[ostart - 1] == '(':
+        vm = re.search(r'([A-Za-z_$][\w$]{0,8})$', data[max(0, ostart - 10):ostart - 1])
+        # Nur im selben Modul: Minifier-Namen wiederholen sich ueber Module hinweg.
+        if vm and vm.group(1) in HUELLEN and modul_von(HUELLEN[vm.group(1)][3]) == modul_von(ostart):
+            huelle = HUELLEN[vm.group(1)]
     nm = feld_oberste_ebene(obj, r'name:"([a-z0-9][a-z0-9:_-]{2,30})"')
     name_aus_variable = False
     if nm:
@@ -575,12 +626,20 @@ for t in ANKER.finditer(data):
         # der Liste - und sahen im Versionsvergleich aus wie geloescht.
         nv = feld_oberste_ebene(obj, r'name:([A-Za-z_$][\w$]{0,8})\s*[,}]')
         name = name_aufloesen(nv.group(1), t.start()) if nv else ""
+        if not name:
+            # `name:wxo.name` (seit 2.1.334 bei /doctor): Name steht in einem
+            # Datenobjekt, ggf. in einem importierten Modul.
+            no = feld_oberste_ebene(obj, r'name:([A-Za-z_$][\w$]{0,8})\.name\s*[,}]')
+            if no:
+                name = objekt_feld_aufloesen(no.group(1), "name", t.start())
         if not re.fullmatch(r'[a-z0-9][a-z0-9:_-]{2,30}', name):
             continue
         name_aus_variable = True
     typ = feld_oberste_ebene(obj, r'type:"(local|local-jsx|prompt)"')
     hat_merkmal = typ or feld_oberste_ebene(obj, r'(isEnabled|aliases|requires|userInvocable|getPromptForCommand)[:(]') \
         or None
+    if huelle and not typ:
+        hat_merkmal = True
     if not hat_merkmal:
         continue
     # Bekannter Fehltreffer: nie aufnehmen, auch nicht, wenn sich (wie seit
@@ -685,14 +744,35 @@ for t in ANKER.finditer(data):
             if hhm:
                 hint = entschluesseln(hhm.group(1))
     a = feld_oberste_ebene(obj, r'aliases:\[([^\]]{0,160})\]')
+    aliases = []
+    for x in (a.group(1).split(",") if a else []):
+        x = x.strip()
+        if x.startswith('"') and x.endswith('"'):
+            aliases.append(x[1:-1])
+        elif re.fullmatch(r'[A-Za-z_$][\w$]{0,8}', x):
+            # `aliases:[uo]` (seit 2.1.334 bei /code-review, /loop): der Alias
+            # steht in einer Variablen. Unaufgeloest stuende "uo" in der Referenz.
+            wert = variable_aufloesen(x, t.start())
+            if re.fullmatch(r'[a-z0-9][a-z0-9:_-]{1,30}', wert or ""):
+                aliases.append(wert)
+        elif x:
+            aliases.append(x.replace('"', ''))
+    if not a:
+        ao = feld_oberste_ebene(obj, r'aliases:([A-Za-z_$][\w$]{0,8})\.aliases\s*[,}]')
+        if ao:
+            aliases = objekt_liste_aufloesen(ao.group(1), "aliases", t.start())
     e = feld_oberste_ebene(obj, r'isEnabled:\s*\(\)\s*=>\s*([^,}]{0,120})')
+    enabled = e.group(1).strip() if e else "true"
+    if huelle and not e:
+        enabled = huelle[1].replace(huelle[2] + ".name", json.dumps(name))
 
     eintrag = {
-        "name": name, "typ": typ.group(1) if typ else "registriert",
+        "name": name,
+        "typ": typ.group(1) if typ else (huelle[0] if huelle else "registriert"),
         "desc": desc, "variabel": variabel,
         "hint": hint,
-        "aliases": [x.strip() for x in a.group(1).replace('"', '').split(",") if x.strip()] if a else [],
-        "enabled": e.group(1).strip() if e else "true",
+        "aliases": aliases,
+        "enabled": enabled,
     }
     eintrag["verfuegbar"] = not AUS.match(eintrag["enabled"])
     # Bei ueber eine Variable aufgeloesten Namen ist die Verwechslungsgefahr groesser:

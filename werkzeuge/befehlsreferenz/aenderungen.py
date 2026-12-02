@@ -7,17 +7,19 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>eine geänderte Beschreibung bei <code>/schedule</code>; sonst nichts Inhaltliches.</b></p>
+<p>Gegenüber {vorg}: <b>zwei kleine Änderungen in der Kommandozeilen-Hilfe; bei den Slash-Befehlen nichts.</b></p>
 <ul>
-<li><code>/schedule</code>: Die Beschreibung lautet jetzt „Create and manage scheduled tasks that run in the cloud“ (vorher: „Create and manage scheduled remote Claude Code agents“). Gemeint ist weiterhin das Anlegen und Verwalten geplanter Aufgaben, die in der Cloud laufen.</li>
+<li><code>claude doctor</code>: Der Beschreibung fehlt der Schlusssatz „For a full checkup that can also fix issues, run /doctor in a session.“ Übrig bleibt: Prüft den Zustand der Installation und liest Einstellungsdateien im aktuellen Verzeichnis ohne Vertrauensabfrage.</li>
+<li><code>claude gateway</code>: Neue Option <code>--check &lt;checks...&gt;</code> – führt die genannten Prüfungen (kommagetrennt oder mit Leerzeichen) aus und beendet sich, ohne zu starten. Verfügbar ist derzeit: <code>config</code>.</li>
 </ul>
-<p><code>claude --help</code> und die Hilfe der Unterbefehle sind zeichengleich. Slash-Befehle: weiterhin 136 (keiner neu, keiner weg).</p>
+<p>Slash-Befehle: weiterhin 136 (keiner neu, keiner weg, keine Beschreibung geändert).</p>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>one changed description for <code>/schedule</code>; nothing else of substance.</b></p>
+<p>Compared with {vorg}: <b>two small changes in the command-line help; nothing in the slash commands.</b></p>
 <ul>
-<li><code>/schedule</code>: the description now reads “Create and manage scheduled tasks that run in the cloud” (before: “Create and manage scheduled remote Claude Code agents”). It still means creating and managing scheduled tasks that run in the cloud.</li>
+<li><code>claude doctor</code>: the description no longer ends with “For a full checkup that can also fix issues, run /doctor in a session.” What remains: checks the health of the installation and reads settings files in the current directory without a trust prompt.</li>
+<li><code>claude gateway</code>: new option <code>--check &lt;checks...&gt;</code> – runs the named checks (comma or space-separated) and exits without starting. Currently available: <code>config</code>.</li>
 </ul>
-<p><code>claude --help</code> and the subcommand help are character-for-character identical. Slash commands: still 136 (none new, none removed).</p>
+<p>Slash commands: still 136 (none new, none removed, no description changed).</p>
 """

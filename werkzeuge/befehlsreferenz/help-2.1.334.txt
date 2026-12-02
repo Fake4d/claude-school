@@ -273,8 +273,7 @@ Commands:
   doctor                                Check the health of your Claude Code
                                         installation. Reads settings files in
                                         the current directory without a trust
-                                        prompt. For a full checkup that can also
-                                        fix issues, run /doctor in a session.
+                                        prompt.
   gateway [options]                     Run the enterprise auth/telemetry
                                         gateway
   import [options] [source]             Import config from another AI coding

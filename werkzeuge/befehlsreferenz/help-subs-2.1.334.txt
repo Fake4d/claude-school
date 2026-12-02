@@ -84,8 +84,7 @@ Commands:
 Usage: claude doctor [options]
 
 Check the health of your Claude Code installation. Reads settings files in the
-current directory without a trust prompt. For a full checkup that can also fix
-issues, run /doctor in a session.
+current directory without a trust prompt.
 
 Options:
   -h, --help  Display help for command
@@ -96,8 +95,10 @@ Usage: claude gateway [options]
 Run the enterprise auth/telemetry gateway
 
 Options:
-  --config <path>  Path to gateway YAML config
-  -h, --help       Display help for command
+  --check <checks...>  Run these checks (comma or space-separated) and exit
+                       without starting. Available: config
+  --config <path>      Path to gateway YAML config
+  -h, --help           Display help for command
 
 ########## import ##########
 Usage: claude import [options] [source]
