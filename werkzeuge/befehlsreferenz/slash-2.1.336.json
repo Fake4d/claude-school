@@ -16,7 +16,7 @@
   "variabel": false,
   "hint": "<path>",
   "aliases": [],
-  "enabled": "ge()&&UKt()",
+  "enabled": "ge()&&bYt()",
   "verfuegbar": true
  },
  {
@@ -26,7 +26,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "lF()",
+  "enabled": "C$()",
   "verfuegbar": true
  },
  {
@@ -76,7 +76,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "rx()&&sm()===null",
+  "enabled": "dP()&&Pm()===null",
   "verfuegbar": true
  },
  {
@@ -86,7 +86,7 @@
   "variabel": false,
   "hint": "[--request-id <uuid>] (--wizard posture=\\u2026 scope=\\u2026 depth=\\u2026 --propose | --expect-sha256 <64-hex> --apply-file <path>)",
   "aliases": [],
-  "enabled": "tIt()&&ge()",
+  "enabled": "Twt()&&ge()",
   "verfuegbar": true
  },
  {
@@ -106,7 +106,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "euo()&&!ge()",
+  "enabled": "lqn()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -138,7 +138,7 @@
   "variabel": false,
   "hint": "[name]",
   "aliases": [],
-  "enabled": "!fd()",
+  "enabled": "true",
   "verfuegbar": true
  },
  {
@@ -180,7 +180,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!ge()&&KB()",
+  "enabled": "!ge()&&kj()",
   "verfuegbar": true
  },
  {
@@ -200,7 +200,7 @@
   "variabel": false,
   "hint": "[what to change or explain]",
   "aliases": [],
-  "enabled": "zji()&&!zn()",
+  "enabled": "yXi()&&!Kn()",
   "verfuegbar": true
  },
  {
@@ -220,7 +220,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!e&&(Lit()||ro())",
+  "enabled": "!e&&(fut()||so())",
   "verfuegbar": true
  },
  {
@@ -243,7 +243,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "CXo()&&!s.CLAUDE_CODE_DISABLE_PLUGIN_FORWARDING",
+  "enabled": "bir()&&!r.CLAUDE_CODE_DISABLE_PLUGIN_FORWARDING",
   "verfuegbar": true
  },
  {
@@ -275,7 +275,7 @@
   "variabel": false,
   "hint": "[guidance]",
   "aliases": [],
-  "enabled": "He()",
+  "enabled": "Be()",
   "verfuegbar": true
  },
  {
@@ -295,7 +295,7 @@
   "variabel": false,
   "hint": "<optional custom summarization instructions>",
   "aliases": [],
-  "enabled": "!Ne(process.env.DISABLE_COMPACT)",
+  "enabled": "!Pe(process.env.DISABLE_COMPACT)",
   "verfuegbar": true
  },
  {
@@ -317,7 +317,7 @@
   "variabel": false,
   "hint": "[all]",
   "aliases": [],
-  "enabled": "!ge()&&!Ouo()",
+  "enabled": "!ge()&&!MKn()",
   "verfuegbar": true
  },
  {
@@ -337,7 +337,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "T_()||Hh()||s.CLAUDE_CODE_COWORK_PLUGIN_SKILL&&!oV()",
+  "enabled": "ey()||Zm()||r.CLAUDE_CODE_COWORK_PLUGIN_SKILL&&!Jq()",
   "verfuegbar": true
  },
  {
@@ -377,7 +377,7 @@
   "variabel": false,
   "hint": "[sync|login|consent|revoke|import|export|status|<prompt>]",
   "aliases": [],
-  "enabled": "n()!==null",
+  "enabled": "o()!==null",
   "verfuegbar": true
  },
  {
@@ -387,7 +387,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "mne()",
+  "enabled": "Ere()",
   "verfuegbar": true
  },
  {
@@ -397,7 +397,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "mne()",
+  "enabled": "Ere()",
   "verfuegbar": true
  },
  {
@@ -407,7 +407,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "mne()",
+  "enabled": "Ere()",
   "verfuegbar": true
  },
  {
@@ -429,7 +429,7 @@
   "aliases": [
    "app"
   ],
-  "enabled": "jGe()||fXo()!==null",
+  "enabled": "wen()||Asr()!==null",
   "verfuegbar": true
  },
  {
@@ -439,7 +439,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "!vNr()",
+  "enabled": "!UKr()",
   "verfuegbar": true
  },
  {
@@ -451,7 +451,7 @@
   "aliases": [
    "checkup"
   ],
-  "enabled": "!j$i()",
+  "enabled": "!S3i()",
   "verfuegbar": true
  },
  {
@@ -483,7 +483,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "T_()||Hh()",
+  "enabled": "ey()||Zm()",
   "verfuegbar": true
  },
  {
@@ -503,7 +503,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "TU()&&!ge()",
+  "enabled": "e1()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -553,7 +553,7 @@
   "variabel": false,
   "hint": "<directive>",
   "aliases": [],
-  "enabled": "!_d()",
+  "enabled": "!Nd()",
   "verfuegbar": true
  },
  {
@@ -653,7 +653,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!s.DISABLE_INSTALL_GITHUB_APP_COMMAND",
+  "enabled": "!r.DISABLE_INSTALL_GITHUB_APP_COMMAND",
   "verfuegbar": true
  },
  {
@@ -673,7 +673,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "_Pe()",
+  "enabled": "yMe()",
   "verfuegbar": true
  },
  {
@@ -683,7 +683,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "Ot()&&(NYe()||HHe())",
+  "enabled": "Pt()&&(WXe()||eUe())",
   "verfuegbar": true
  },
  {
@@ -695,7 +695,7 @@
   "aliases": [
    "peers"
   ],
-  "enabled": "Dl()",
+  "enabled": "zl()",
   "verfuegbar": true
  },
  {
@@ -705,7 +705,7 @@
   "variabel": true,
   "hint": "",
   "aliases": [],
-  "enabled": "{let e=er();return!s.DISABLE_LOGIN_COMMAND&&(e===null||e.sessionId!==void 0)",
+  "enabled": "{let e=or();return!r.DISABLE_LOGIN_COMMAND&&(e===null||e.sessionId!==void 0)",
   "verfuegbar": true
  },
  {
@@ -715,7 +715,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "!s.DISABLE_LOGOUT_COMMAND",
+  "enabled": "!r.DISABLE_LOGOUT_COMMAND",
   "verfuegbar": true
  },
  {
@@ -737,17 +737,17 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Ot()&&(yF()||kOn())",
+  "enabled": "Pt()&&(N$()||kFn())",
   "verfuegbar": true
  },
  {
   "name": "mcp",
-  "typ": "local-jsx",
+  "typ": "local",
   "desc": "Manage MCP servers",
   "variabel": false,
-  "hint": "[reconnect (<server>|all)|enable|disable [<server>|all]]",
+  "hint": "[reconnect|enable|disable [<server>|all]]",
   "aliases": [],
-  "enabled": "true",
+  "enabled": "ge()",
   "verfuegbar": true
  },
  {
@@ -790,7 +790,7 @@
   "variabel": false,
   "hint": "[style]",
   "aliases": [],
-  "enabled": "ge()||!jrt()||xuo()",
+  "enabled": "ge()||!kdt()||OKn()",
   "verfuegbar": true
  },
  {
@@ -878,7 +878,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Kh()",
+  "enabled": "uh()",
   "verfuegbar": true
  },
  {
@@ -898,7 +898,7 @@
   "variabel": false,
   "hint": "[Project ID or claude.ai address] [--save] | clear [--save]",
   "aliases": [],
-  "enabled": "Eka()&&S(Qxs",
+  "enabled": "NHa()&&S(ids",
   "verfuegbar": true
  },
  {
@@ -908,7 +908,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Crt(\"radio\")",
+  "enabled": "yXe(\"radio\")",
   "verfuegbar": true
  },
  {
@@ -918,7 +918,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Ot()||!1",
+  "enabled": "Pt()||!1",
   "verfuegbar": true
  },
  {
@@ -980,7 +980,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Ot()||cpo()",
+  "enabled": "Pt()||zSo()",
   "verfuegbar": true
  },
  {
@@ -1081,7 +1081,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "{if(!em())return!1;let e=Nf();return!(e?C6e.includes(e.terminal??\"\"):Vx.isJetBrainsIdeTerminal())",
+  "enabled": "{if(!pm())return!1;let e=Qf();return!(e?M8e.includes(e.terminal??\"\"):_M.isJetBrainsIdeTerminal())",
   "verfuegbar": true
  },
  {
@@ -1103,7 +1103,7 @@
   "aliases": [
    "remote"
   ],
-  "enabled": "zn()",
+  "enabled": "Kn()",
   "verfuegbar": true
  },
  {
@@ -1113,7 +1113,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "sG(\"bedrock\")===void 0&&!0",
+  "enabled": "Wz(\"bedrock\")===void 0&&!0",
   "verfuegbar": true
  },
  {
@@ -1125,7 +1125,7 @@
   "aliases": [
    "setup-cowork"
   ],
-  "enabled": "T_()||Hh()",
+  "enabled": "ey()||Zm()",
   "verfuegbar": true
  },
  {
@@ -1135,7 +1135,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "sG(\"vertex\")===void 0&&!0",
+  "enabled": "Wz(\"vertex\")===void 0&&!0",
   "verfuegbar": true
  },
  {
@@ -1195,7 +1195,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Crt(\"stickers\")",
+  "enabled": "yXe(\"stickers\")",
   "verfuegbar": true
  },
  {
@@ -1205,7 +1205,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "Yt()||vCn()!==null",
+  "enabled": "Vt()||IDn()!==null",
   "verfuegbar": true
  },
  {
@@ -1215,7 +1215,7 @@
   "variabel": false,
   "hint": "<task>",
   "aliases": [],
-  "enabled": "!_d()",
+  "enabled": "!Nd()",
   "verfuegbar": true
  },
  {
@@ -1289,7 +1289,7 @@
   "variabel": false,
   "hint": "<prompt>",
   "aliases": [],
-  "enabled": "qhe()",
+  "enabled": "Gye()",
   "verfuegbar": true
  },
  {
@@ -1299,7 +1299,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "J3()",
+  "enabled": "t9()",
   "verfuegbar": true
  },
  {
@@ -1332,7 +1332,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "TU()&&!ge()",
+  "enabled": "e1()&&!ge()",
   "verfuegbar": true
  },
  {
@@ -1342,7 +1342,7 @@
   "variabel": false,
   "hint": "[use case]",
   "aliases": [],
-  "enabled": "i2()&&!kt()",
+  "enabled": "rV()&&!yt()",
   "verfuegbar": true
  },
  {
@@ -1416,7 +1416,7 @@
   "variabel": false,
   "hint": "",
   "aliases": [],
-  "enabled": "hy()",
+  "enabled": "qy()",
   "verfuegbar": true
  }
 ]

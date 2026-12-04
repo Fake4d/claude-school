@@ -7,19 +7,17 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>zwei kleine Änderungen in der Kommandozeilen-Hilfe; bei den Slash-Befehlen nichts.</b></p>
+<p>Gegenüber {vorg}: <b>Nullrunde – inhaltlich hat sich nichts geändert.</b></p>
 <ul>
-<li><code>claude doctor</code>: Der Beschreibung fehlt der Schlusssatz „For a full checkup that can also fix issues, run /doctor in a session.“ Übrig bleibt: Prüft den Zustand der Installation und liest Einstellungsdateien im aktuellen Verzeichnis ohne Vertrauensabfrage.</li>
-<li><code>claude gateway</code>: Neue Option <code>--check &lt;checks...&gt;</code> – führt die genannten Prüfungen (kommagetrennt oder mit Leerzeichen) aus und beendet sich, ohne zu starten. Verfügbar ist derzeit: <code>config</code>.</li>
+<li>Kommandozeilen-Hilfe (<code>claude --help</code>) und die Hilfe der Unterbefehle: unverändert.</li>
+<li>Slash-Befehle: weiterhin 136 – keiner neu, keiner weg. Beim Hinweis zu <code>/mcp</code> wurde <code>reconnect (&lt;server&gt;|all)</code> zu <code>reconnect</code> gekürzt.</li>
 </ul>
-<p>Slash-Befehle: weiterhin 136 (keiner neu, keiner weg, keine Beschreibung geändert).</p>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>two small changes in the command-line help; nothing in the slash commands.</b></p>
+<p>Compared with {vorg}: <b>a zero round – nothing has changed in substance.</b></p>
 <ul>
-<li><code>claude doctor</code>: the description no longer ends with “For a full checkup that can also fix issues, run /doctor in a session.” What remains: checks the health of the installation and reads settings files in the current directory without a trust prompt.</li>
-<li><code>claude gateway</code>: new option <code>--check &lt;checks...&gt;</code> – runs the named checks (comma or space-separated) and exits without starting. Currently available: <code>config</code>.</li>
+<li>Command-line help (<code>claude --help</code>) and the help of the subcommands: unchanged.</li>
+<li>Slash commands: still 136 – none new, none removed. The only difference is the argument hint of <code>/mcp</code>, where <code>reconnect (&lt;server&gt;|all)</code> was shortened to <code>reconnect</code>.</li>
 </ul>
-<p>Slash commands: still 136 (none new, none removed, no description changed).</p>
 """
