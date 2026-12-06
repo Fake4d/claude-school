@@ -72,6 +72,7 @@ OPTIONEN = {
 
 UNTERBEFEHLE = {
 "agents": "Hintergrund-Agenten verwalten.",
+"accept-program": "Einem verschobenen oder neu installierten Programm (etwa git, bwrap) die Ausführung erlauben; ohne Pfad: Änderungen auflisten.",
 "attach": "Eine Hintergrundsitzung in diesem Terminal öffnen.",
 "auth": "Anmeldung verwalten.",
 "auth login": "Am Anthropic-Konto anmelden.",
@@ -262,6 +263,7 @@ SLASH = {
 "claude-api": "Nachschlagewerk zur Claude-Schnittstelle (Modelle, Preise, Werkzeuge).",
 "claude-code-docs": "Fragen zu Claude Code selbst beantworten (Befehle, Optionen, Einstellungen, Hooks, Skills), geprüft gegen die installierte Fassung.",
 "code-review": "Änderungen auf Fehler und Vereinfachungen durchsehen.",
+"eval-builder": "Prüfen, wie gut /code-review am eigenen Repo arbeitet: Testsatz aus früheren Fehlern bauen, auswerten, REVIEW.md nachstimmen.",
 "dataviz": "Diagramme und Auswertungsseiten sauber gestalten.",
 "security-review": "Die Änderungen im Zweig auf Sicherheitsprobleme prüfen.",
 "simplify": "Geänderten Code aufräumen und vereinfachen.",

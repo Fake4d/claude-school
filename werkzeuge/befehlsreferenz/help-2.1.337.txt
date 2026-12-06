@@ -262,6 +262,9 @@ Options:
                                         (optionally named)
 
 Commands:
+  accept-program [path]                 Let Claude Code run a moved or newly
+                                        installed program, such as git or bwrap.
+                                        With no path, list what changed.
   agents [options]                      Manage background agents
   attach <id|name>                      Open a background session in this
                                         terminal. <id> is the short id that

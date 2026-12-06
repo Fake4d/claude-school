@@ -572,11 +572,19 @@ def objekt_liste_aufloesen(bezeichner, feldname, vor_position):
 # umgezogen sind - der Platzhalter haelt den Namen frei und verweist aufs Plugin.
 # Ohne diese Tabelle fehlte dem Objekt jedes befehlstypische Feld, und die
 # Handbremse meldete beide als weggefallen.
+# Seit 2.1.337 steht vor dem `return` noch eine Anweisung
+# (`function Evt(e){let o=[e.name,...];return{...e,type:"local",...`) - darum
+# nicht mehr `{return{` direkt hinter dem Kopf verlangen, sondern das `return`
+# im Rumpf suchen (ohne in eine andere Funktion hineinzulaufen).
 HUELLEN = {}
-for hm in re.finditer(r'function ([A-Za-z_$][\w$]{0,8})\(([A-Za-z_$][\w$]{0,3})\)\{return\{\.\.\.\2,type:"(local|local-jsx|prompt)"', data):
-    rumpf = data[hm.end():hm.end() + 400]
+for hm in re.finditer(r'function ([A-Za-z_$][\w$]{0,8})\(([A-Za-z_$][\w$]{0,3})\)\{', data):
+    kopf = data[hm.end():hm.end() + 300]
+    rm = re.search(r'return\{\.\.\.' + re.escape(hm.group(2)) + r',type:"(local|local-jsx|prompt)"', kopf)
+    if not rm or "function" in kopf[:rm.start()]:
+        continue
+    rumpf = data[hm.end() + rm.end():hm.end() + rm.end() + 400]
     en = re.search(r'isEnabled:\(\)=>([^,}]{0,120})', rumpf)
-    HUELLEN[hm.group(1)] = (hm.group(3), en.group(1).strip() if en else "true", hm.group(2), hm.start())
+    HUELLEN[hm.group(1)] = (rm.group(1), en.group(1).strip() if en else "true", hm.group(2), hm.start())
 
 befehle = {}
 # Wird ein Anker gefunden, dessen Name und Merkmale stimmen, aus dem sich aber
@@ -635,6 +643,11 @@ for t in ANKER.finditer(data):
         if not re.fullmatch(r'[a-z0-9][a-z0-9:_-]{2,30}', name):
             continue
         name_aus_variable = True
+        # Vorlage fuer Plugin-Skills (`{type:"prompt",name:e,...,source:"plugin"}`,
+        # seit 2.1.337 als /session_start aufgetaucht): `e` ist ein Parameter, die
+        # "Aufloesung" findet nur irgendeine fruehere Zuweisung im Modul.
+        if feld_oberste_ebene(obj, r'(source):"plugin"'):
+            continue
     typ = feld_oberste_ebene(obj, r'type:"(local|local-jsx|prompt)"')
     hat_merkmal = typ or feld_oberste_ebene(obj, r'(isEnabled|aliases|requires|userInvocable|getPromptForCommand)[:(]') \
         or None

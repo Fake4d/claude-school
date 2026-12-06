@@ -1,3 +1,12 @@
+########## accept-program ##########
+Usage: claude accept-program [options] [path]
+
+Let Claude Code run a moved or newly installed program, such as git or bwrap.
+With no path, list what changed.
+
+Options:
+  -h, --help  Display help for command
+
 ########## agents ##########
 Usage: claude agents [options]
 
@@ -149,13 +158,19 @@ Commands:
                                         Unapproved .mcp.json servers are shown
                                         as ⏸ Pending approval and not connected
                                         to; approved servers are health-checked
-                                        unless disabled for this project.
+                                        unless disabled for this project. In a
+                                        folder you have not trusted, user,
+                                        plugin, and managed stdio servers are
+                                        not started and show Not checked.
   help [command]                        display help for command
   list                                  List configured MCP servers. Unapproved
                                         .mcp.json servers are shown as ⏸ Pending
                                         approval and not connected to; approved
                                         servers are health-checked unless
-                                        disabled for this project.
+                                        disabled for this project. In a folder
+                                        you have not trusted, user, plugin, and
+                                        managed stdio servers are not started
+                                        and show Not checked.
   login [options] <name>                Authenticate with an MCP server (HTTP,
                                         SSE, or claude.ai connector)
   logout <name>                         Clear stored OAuth credentials for an

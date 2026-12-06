@@ -77,6 +77,7 @@ OPTIONEN = {
 
 UNTERBEFEHLE = {
 "agents": "Manage background agents.",
+"accept-program": "Let Claude Code run a moved or newly installed program (e.g. git, bwrap); with no path, list what changed.",
 "attach": "Open a background session in this terminal.",
 "auth": "Manage sign-in.",
 "auth login": "Sign in to the Anthropic account.",
@@ -266,6 +267,7 @@ SLASH = {
 "claude-api": "Reference for the Claude API (models, prices, tools).",
 "claude-code-docs": "Answer questions about Claude Code itself (commands, flags, settings, hooks, skills), checked against the installed build.",
 "code-review": "Review changes for bugs and simplifications.",
+"eval-builder": "Test how well /code-review works on this repo: build an eval set from past bugs, score it, tune REVIEW.md.",
 "dataviz": "Design charts and analytics pages properly.",
 "security-review": "Check the changes on the branch for security problems.",
 "simplify": "Tidy up and simplify changed code.",

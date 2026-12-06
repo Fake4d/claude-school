@@ -7,17 +7,21 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>Nullrunde – inhaltlich hat sich nichts geändert.</b></p>
+<p>Gegenüber {vorg}: <b>ein neuer Slash-Befehl, ein neuer Unterbefehl.</b></p>
 <ul>
-<li>Kommandozeilen-Hilfe (<code>claude --help</code>) und die Hilfe der Unterbefehle: unverändert.</li>
-<li>Slash-Befehle: weiterhin 136 – keiner neu, keiner weg. Beim Hinweis zu <code>/mcp</code> wurde <code>reconnect (&lt;server&gt;|all)</code> zu <code>reconnect</code> gekürzt.</li>
+<li>Neu: <code>/eval-builder</code> – prüft, wie gut <code>/code-review</code> im eigenen Repo funktioniert. Baut aus früheren Fehlern (Vorfälle, Reverts, Fix-PRs) einen Testsatz, lässt die Prüfung darauf laufen, erklärt, was übersehen wurde, und stimmt <code>REVIEW.md</code> nach.</li>
+<li>Neu: <code>claude accept-program [pfad]</code> – erlaubt Claude Code, ein verschobenes oder neu installiertes Programm (etwa git oder bwrap) auszuführen; ohne Pfad zeigt es, was sich geändert hat.</li>
+<li><code>claude mcp list</code> / <code>get</code>: Die Hilfe ergänzt, dass in nicht vertrauten Ordnern Benutzer-, Plugin- und verwaltete stdio-Server nicht gestartet werden und als „Not checked“ erscheinen.</li>
+<li>Alle übrigen Slash-Befehle unverändert (jetzt 137).</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>a zero round – nothing has changed in substance.</b></p>
+<p>Compared with {vorg}: <b>one new slash command, one new subcommand.</b></p>
 <ul>
-<li>Command-line help (<code>claude --help</code>) and the help of the subcommands: unchanged.</li>
-<li>Slash commands: still 136 – none new, none removed. The only difference is the argument hint of <code>/mcp</code>, where <code>reconnect (&lt;server&gt;|all)</code> was shortened to <code>reconnect</code>.</li>
+<li>New: <code>/eval-builder</code> – tests how well <code>/code-review</code> works on your own repo. Builds an eval set from past bugs (incidents, reverts, fix PRs), runs the review on it, explains what was missed and tunes <code>REVIEW.md</code>.</li>
+<li>New: <code>claude accept-program [path]</code> – lets Claude Code run a moved or newly installed program such as git or bwrap; with no path it lists what changed.</li>
+<li><code>claude mcp list</code> / <code>get</code>: the help now adds that in a folder you have not trusted, user, plugin and managed stdio servers are not started and show “Not checked”.</li>
+<li>All other slash commands unchanged (now 137).</li>
 </ul>
 """
