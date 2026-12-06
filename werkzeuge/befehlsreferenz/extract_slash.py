@@ -337,7 +337,7 @@ def objekt_feld_aufloesen(bezeichner, feldname, vor_position):
 # Bundle immer schon zugewiesen, eine nachfolgende ist zwangslaeufig ein anderer
 # Gueltigkeitsbereich.
 NAMEN_POS = {}
-for m in re.finditer(r'([A-Za-z_$][\w$]{0,8})\s*=\s*["\']([a-z0-9][a-z0-9:_-]{2,30})["\']', data):
+for m in re.finditer(r'([A-Za-z_$][\w$]{0,8})\s*=\s*["\']([a-z0-9][a-z0-9:_-]{1,30})["\']', data):
     NAMEN_POS.setdefault(m.group(1), []).append((m.start(), m.group(2)))
 
 
@@ -572,6 +572,8 @@ def objekt_liste_aufloesen(bezeichner, feldname, vor_position):
 # umgezogen sind - der Platzhalter haelt den Namen frei und verweist aufs Plugin.
 # Ohne diese Tabelle fehlte dem Objekt jedes befehlstypische Feld, und die
 # Handbremse meldete beide als weggefallen.
+# Namen ab ZWEI Zeichen (/cd, /pr) seit 06.12.2026 - vorher fehlten beide
+# in allen Fassungen, weil die Muster drei Zeichen verlangten.
 # Seit 2.1.337 steht vor dem `return` noch eine Anweisung
 # (`function Evt(e){let o=[e.name,...];return{...e,type:"local",...`) - darum
 # nicht mehr `{return{` direkt hinter dem Kopf verlangen, sondern das `return`
@@ -582,8 +584,10 @@ for hm in re.finditer(r'function ([A-Za-z_$][\w$]{0,8})\(([A-Za-z_$][\w$]{0,3})\
     rm = re.search(r'return\{\.\.\.' + re.escape(hm.group(2)) + r',type:"(local|local-jsx|prompt)"', kopf)
     if not rm or "function" in kopf[:rm.start()]:
         continue
-    rumpf = data[hm.end() + rm.end():hm.end() + rm.end() + 400]
-    en = re.search(r'isEnabled:\(\)=>([^,}]{0,120})', rumpf)
+    # isEnabled nur auf oberster Ebene des zurueckgegebenen Objekts lesen,
+    # nicht aus einem Nachbarobjekt dahinter (Codex-Gutachten 06.12.2026).
+    rueck = klammer_bereich(data, hm.end() + rm.start() + len("return{")) or ""
+    en = feld_oberste_ebene(rueck, r'isEnabled:\(\)=>([^,}]{0,120})')
     HUELLEN[hm.group(1)] = (rm.group(1), en.group(1).strip() if en else "true", hm.group(2), hm.start())
 
 befehle = {}
@@ -624,7 +628,7 @@ for t in ANKER.finditer(data):
         # Nur im selben Modul: Minifier-Namen wiederholen sich ueber Module hinweg.
         if vm and vm.group(1) in HUELLEN and modul_von(HUELLEN[vm.group(1)][3]) == modul_von(ostart):
             huelle = HUELLEN[vm.group(1)]
-    nm = feld_oberste_ebene(obj, r'name:"([a-z0-9][a-z0-9:_-]{2,30})"')
+    nm = feld_oberste_ebene(obj, r'name:"([a-z0-9][a-z0-9:_-]{1,30})"')
     name_aus_variable = False
     if nm:
         name = nm.group(1)
@@ -640,13 +644,13 @@ for t in ANKER.finditer(data):
             no = feld_oberste_ebene(obj, r'name:([A-Za-z_$][\w$]{0,8})\.name\s*[,}]')
             if no:
                 name = objekt_feld_aufloesen(no.group(1), "name", t.start())
-        if not re.fullmatch(r'[a-z0-9][a-z0-9:_-]{2,30}', name):
+        if not re.fullmatch(r'[a-z0-9][a-z0-9:_-]{1,30}', name):
             continue
         name_aus_variable = True
         # Vorlage fuer Plugin-Skills (`{type:"prompt",name:e,...,source:"plugin"}`,
         # seit 2.1.337 als /session_start aufgetaucht): `e` ist ein Parameter, die
         # "Aufloesung" findet nur irgendeine fruehere Zuweisung im Modul.
-        if feld_oberste_ebene(obj, r'(source):"plugin"'):
+        if feld_oberste_ebene(obj, r'(?<![\w$])(source):"plugin"'):
             continue
     typ = feld_oberste_ebene(obj, r'type:"(local|local-jsx|prompt)"')
     hat_merkmal = typ or feld_oberste_ebene(obj, r'(isEnabled|aliases|requires|userInvocable|getPromptForCommand)[:(]') \

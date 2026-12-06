@@ -264,6 +264,7 @@ SLASH = {
 "claude-code-docs": "Fragen zu Claude Code selbst beantworten (Befehle, Optionen, Einstellungen, Hooks, Skills), geprüft gegen die installierte Fassung.",
 "code-review": "Änderungen auf Fehler und Vereinfachungen durchsehen.",
 "eval-builder": "Prüfen, wie gut /code-review am eigenen Repo arbeitet: Testsatz aus früheren Fehlern bauen, auswerten, REVIEW.md nachstimmen.",
+"pr": "GitHub-Pull-Request anlegen: sammelt den Stand des Branches und hält die PR-Regeln ein (gh, Titel/Text, Zuschreibung).",
 "dataviz": "Diagramme und Auswertungsseiten sauber gestalten.",
 "security-review": "Die Änderungen im Zweig auf Sicherheitsprobleme prüfen.",
 "simplify": "Geänderten Code aufräumen und vereinfachen.",
