@@ -353,7 +353,7 @@
  {
   "name": "daemon",
   "typ": "local-jsx",
-  "desc": "Manage background services and routines",
+  "desc": "Manage the background service",
   "variabel": false,
   "hint": "",
   "aliases": [],
@@ -751,16 +751,6 @@
   "verfuegbar": true
  },
  {
-  "name": "low-priority",
-  "typ": "local",
-  "desc": "Continue now at lower priority after reaching your 5-hour limit; run again to stop",
-  "variabel": false,
-  "hint": "",
-  "aliases": [],
-  "enabled": "Ot()&&(FU()||a1n())",
-  "verfuegbar": true
- },
- {
   "name": "mcp",
   "typ": "local",
   "desc": "Manage MCP servers",
@@ -1115,6 +1105,16 @@
   "verfuegbar": true
  },
  {
+  "name": "security-review",
+  "typ": "laufzeit",
+  "desc": "Complete a security review of the pending changes on the current branch",
+  "variabel": false,
+  "hint": "",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "send-to-project",
   "typ": "local",
   "desc": "Send a message from this session to a Claude Project",
@@ -1169,6 +1169,16 @@
   "verfuegbar": true
  },
  {
+  "name": "ship",
+  "typ": "laufzeit",
+  "desc": "Open a pull request if there is none (on GitHub), review your change, then watch it",
+  "variabel": false,
+  "hint": "[low|medium|high|xhigh|max] [<pr#>|<pr url>|stop|terms] [+bot ...]",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "simplify",
   "typ": "registriert",
   "desc": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that.",
@@ -1199,6 +1209,16 @@
   "verfuegbar": true
  },
  {
+  "name": "slides",
+  "typ": "laufzeit",
+  "desc": "Make a new Slides deck artifact from a brief",
+  "variabel": false,
+  "hint": "[what the deck is about]",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "status",
   "typ": "local-jsx",
   "desc": "Show version, account, model, MCP servers, and setup warnings",
@@ -1216,6 +1236,16 @@
   "hint": "",
   "aliases": [],
   "enabled": "true",
+  "verfuegbar": true
+ },
+ {
+  "name": "steward",
+  "typ": "laufzeit",
+  "desc": "Watch your open pull request in this session and fix what comes up",
+  "variabel": false,
+  "hint": "[<pr#>|<pr url>|stop|terms] [+bot ...]",
+  "aliases": [],
+  "enabled": "laufzeit",
   "verfuegbar": true
  },
  {
@@ -1333,6 +1363,16 @@
   "verfuegbar": true
  },
  {
+  "name": "update-config",
+  "typ": "laufzeit",
+  "desc": "Change settings: hooks, permissions, environment variables",
+  "variabel": false,
+  "hint": "",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "upgrade",
   "typ": "local-jsx",
   "desc": "Upgrade your plan for higher rate limits and more Opus",
@@ -1428,6 +1468,16 @@
   ],
   "enabled": "!1",
   "verfuegbar": false
+ },
+ {
+  "name": "whiteboard",
+  "typ": "laufzeit",
+  "desc": "Make a new Whiteboard artifact from a brief",
+  "variabel": false,
+  "hint": "[what the whiteboard is for]",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
  },
  {
   "name": "workflow-launch-exec",

@@ -55,7 +55,7 @@ Options:
 ########## attach ##########
 Usage: claude attach <id|name>
 
-  Open the background session in this terminal. ← returns to agent view, Ctrl+Z drops back to your shell. The session keeps running either way. Part of the session name works in place of the id. Put a name with spaces in quotes.
+  Open the background session in this terminal (← to return to agent view · ctrl+z to drop back to your shell). The session keeps running either way. Part of the session name works in place of the id. Put a name with spaces in quotes.
 
 ########## auth ##########
 Usage: claude auth [options] [command]
