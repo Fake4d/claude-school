@@ -7,25 +7,19 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>ein Slash-Befehl entfallen, ein Beschreibungstext geändert, sechs Befehle nachgetragen.</b></p>
+<p>Gegenüber {vorg}: <b>fast eine Nullrunde – nur <code>/code-review</code> hat zwei neue Optionen.</b></p>
 <ul>
-<li>Entfallen: <code>/low-priority</code> – mit niedrigerer Priorität weiterarbeiten, nachdem das 5-Stunden-Limit erreicht ist. Der Befehl stand nur einem Teil der Konten zur Verfügung und ist im Programm nicht mehr enthalten.</li>
-<li><code>/daemon</code> heißt jetzt „Den Hintergrunddienst verwalten“ statt „Hintergrunddienste und Routinen verwalten“.</li>
-<li>Nachgetragen: <code>/security-review</code>, <code>/ship</code>, <code>/slides</code>, <code>/steward</code>, <code>/update-config</code> und <code>/whiteboard</code>. Es gab sie schon in {vorg}, sie fehlten aber hier, weil das bisherige Ausleseverfahren sie nicht erkannte. Das neue liest das Befehlsmenü selbst und findet sie.</li>
-<li>Hilfe zu <code>claude attach</code>: nur umformuliert, wie man zur Agentenansicht zurück- oder in die Shell wechselt.</li>
-<li>Hinter den Kulissen: Ab dieser Fassung liefert Anthropic das Programm vorkompiliert aus. Die Befehle werden deshalb nicht mehr aus dem Programmcode gelesen, sondern aus der laufenden Oberfläche und mit der Vorfassung abgeglichen.</li>
-<li>Alle übrigen Slash-Befehle unverändert – jetzt 144, davon 3 abgeschaltet.</li>
+<li><code>/code-review</code> kennt jetzt <code>--include-nits</code> und <code>--include-pre-existing</code>. Auf Opus 5.5 und Fable lässt die Durchsicht auf allen Stufen außer <code>max</code> Kleinkram und Fehler weg, die schon vor der Änderung da waren. Mit diesen beiden Optionen holt man sie zurück in den Bericht.</li>
+<li>Kein Befehl dazugekommen, keiner entfallen. Auch die Hilfe zu Kommandozeilen-Optionen und Unterbefehlen ist unverändert.</li>
+<li>Alle übrigen Slash-Befehle unverändert – weiterhin 144, davon 3 abgeschaltet.</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>one slash command removed, one description changed, six commands added to the reference.</b></p>
+<p>Compared with {vorg}: <b>almost no changes – only <code>/code-review</code> gained two new options.</b></p>
 <ul>
-<li>Removed: <code>/low-priority</code> – keep working at lower priority after hitting the 5-hour limit. It was only offered to some accounts and is no longer in the program.</li>
-<li><code>/daemon</code> now reads “Manage the background service” instead of “Manage background services and routines”.</li>
-<li>Added to the reference: <code>/security-review</code>, <code>/ship</code>, <code>/slides</code>, <code>/steward</code>, <code>/update-config</code> and <code>/whiteboard</code>. They already existed in {vorg} but were missing here, because the old extraction did not recognise them. The new one reads the command menu itself and finds them.</li>
-<li>Help for <code>claude attach</code>: only reworded how to return to agent view or drop back to your shell.</li>
-<li>Behind the scenes: from this version on, Anthropic ships the program precompiled. The commands are therefore no longer read from the program code but from the running interface, and compared with the previous version.</li>
-<li>All other slash commands unchanged – now 144, of which 3 are switched off.</li>
+<li><code>/code-review</code> now accepts <code>--include-nits</code> and <code>--include-pre-existing</code>. On Opus 5.5 and Fable, every level except <code>max</code> leaves out nits and bugs that were already there before the change. These two options bring them back into the report.</li>
+<li>No commands added, none removed. The help for command-line options and subcommands is unchanged as well.</li>
+<li>All other slash commands unchanged – still 144, of which 3 are switched off.</li>
 </ul>
 """
