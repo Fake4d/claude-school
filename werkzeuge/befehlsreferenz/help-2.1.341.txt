@@ -15,6 +15,10 @@ Options:
                                         holds one (e.g. '{"reviewer":
                                         {"description": "Reviews code",
                                         "prompt": "You are a code reviewer"}}')
+  --allow-account-switch                When resuming, let your claude.ai
+                                        account continue a session that was
+                                        started with another account or an API
+                                        key (only works with --print)
   --allow-dangerously-skip-permissions  Enable bypassing all permission checks
                                         as an option, without it being enabled
                                         by default. Recommended only for
@@ -248,7 +252,7 @@ Options:
                                         iterating on prompt text). (choices:
                                         "on", "off")
   --teleport [session]                  Resume a teleport session, optionally
-                                        specify session ID
+                                        specify session ID or link
   --tmux                                Create a tmux session for the worktree
                                         (requires --worktree). Uses iTerm2
                                         native panes when available; use

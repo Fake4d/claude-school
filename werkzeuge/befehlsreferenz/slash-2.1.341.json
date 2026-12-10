@@ -477,7 +477,7 @@
  {
   "name": "eval-builder",
   "typ": "registriert",
-  "desc": "Test code review on this repo's own past bugs. Builds an eval set from incidents, reverts, and fix PRs. Runs /code-review on it, explains what was missed, and tunes REVIEW.md. Use when the user asks how well code review works on their code, or asks about a code review eval set, run, or result.",
+  "desc": "Test and tune code review, or a Claude Approvals classifier, on this repo's past. Use when the user asks how well either works on their code, or asks about its eval set, run, or result.",
   "variabel": false,
   "hint": "[question about the eval]",
   "aliases": [],

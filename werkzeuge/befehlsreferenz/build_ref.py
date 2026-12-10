@@ -13,9 +13,9 @@ mit einer anderen Programmversion auseinanderlaufen.
 import json, pathlib, datetime, re, sys
 import texte_de, texte_en, aenderungen
 
-VERSION = "2.1.340"
-VORGAENGER = "2.1.339"
-VORGAENGER_DATUM = datetime.date(2026, 12, 8)   # Erscheinungstag der Vorfassung
+VERSION = "2.1.341"
+VORGAENGER = "2.1.340"
+VORGAENGER_DATUM = datetime.date(2026, 12, 9)   # Erscheinungstag der Vorfassung
 HERE = pathlib.Path(__file__).parent
 
 # Sprachkennung -> (Textmodul, Änderungskasten, Dateiname ohne Endung)
