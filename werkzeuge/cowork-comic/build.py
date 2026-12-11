@@ -301,7 +301,7 @@ panel("Projekte",
 <div class="window" style="min-width:0; flex:0 1 300px"><div class="win-title">Verein</div>
 <div class="win-stack">{chip("eigene Dateien","blue")}{chip("eigene Anweisungen","green")}{chip("eigenes Gedächtnis","orange")}</div></div>
 </div>''',
-    '<div class="cap c-blue">getrennte Arbeitsbereiche – nichts vermischt sich</div>'))
+    '<div class="cap c-blue">getrennte Arbeitsbereiche – jeder mit eigenen Regeln</div>'))
 
 # --- Verbindungen ---
 panel("Verbindungen",
@@ -342,15 +342,15 @@ panel("Im Browser",
 # --- Berechtigungen ---
 panel("Berechtigungen",
   "Darf es dann einfach alles machen?",
-  ["Du entscheidest, wie weit die Leine ist. Es gibt drei Stufen. Bei Pro, Max und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.",
-   "Umschalten kannst Du im Chatfenster. Die unterste Stufe schaltet <i>alle</i> Kontrollen ab – die würde ich nur nehmen, wenn Du genau weißt, warum."],
+  ["Du entscheidest, wie weit die Leine ist. Es gibt zwei Stufen. Bei Pro, Max, Ultra und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.",
+   "Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe, die <i>alle</i> Kontrollen abschaltet – nur, wenn Du genau weißt, warum."],
   breit(human("confused",0.78), bean("hips",0.78),
     f'''<div class="ladder">
-<div class="rung c-blue"><b>Manuell</b><span>fragt vor jedem Schritt – Voreinstellung bei Enterprise</span></div>
-<div class="rung c-green"><b>Automatisch</b><span>arbeitet durch, prüft sich selbst auf Sicherheit – Voreinstellung bei Pro, Max, Team</span></div>
-<div class="rung c-red"><b>Ohne Rückfrage</b><span>fragt nie, nichts prüft mit – nur mit gutem Grund</span></div>
+<div class="rung c-blue"><b>Manuell</b><span>fragt, bevor es handelt – Voreinstellung bei Enterprise</span></div>
+<div class="rung c-green"><b>Automatisch</b><span>arbeitet durch, prüft vor den meisten Schritten auf Sicherheit – Voreinstellung bei Pro, Max, Ultra, Team</span></div>
+<div class="rung c-red"><b>Ohne Rückfrage</b><span>nur im alten Cowork: nichts prüft mit</span></div>
 </div>''',
-    '<div class="cap c-green">Endgültig löschen darf Claude nie ohne Dein ausdrückliches Ja – in jeder Stufe</div>'))
+    '<div class="cap c-green">In Deinen Ordnern endgültig löschen: nur nach Deinem ausdrücklichen Ja</div>'))
 
 # --- Nach Zeitplan ---
 panel("Nach Zeitplan",

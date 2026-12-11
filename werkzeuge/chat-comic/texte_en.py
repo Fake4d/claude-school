@@ -164,8 +164,8 @@ TEXTE = {
     "So do I start from scratch&nbsp;every time?",
 "Nein. Claude merkt sich Dinge über Gespräche hinweg und kann in früheren nachsehen. Du kannst ihm auch sagen „merk Dir das“.":
     "No. Claude remembers things across conversations and can look back at earlier ones. You can also just tell it &#8220;remember that&#8221;.",
-"Was gemerkt wurde, kannst Du ansehen, ändern und löschen – oder das Gedächtnis ganz abschalten. Für einmalige Sachen gibt es Incognito: taucht nirgends auf.":
-    "What it remembered you can look at, change and delete – or switch memory off entirely. For one-off things there is incognito: it shows up nowhere.",
+"Was gemerkt wurde, kannst Du ansehen, ändern und löschen – oder das Gedächtnis ganz abschalten. Für einmalige Sachen gibt es Incognito: taucht nicht im Verlauf auf.":
+    "What it remembered you can look at, change and delete – or switch memory off entirely. For one-off things there is incognito: it doesn&#8217;t show up in your history.",
 "Was Du magst": "What you like",
 "Woran Du arbeitest": "What you work on",
 "Wie Du schreibst": "How you write",
@@ -173,8 +173,8 @@ TEXTE = {
 "Ändern": "Change it",
 "Löschen": "Delete it",
 "Ganz aus": "Switch it off",
-"Incognito: kein Verlauf, kein Gedächtnis, nichts bleibt":
-    "Incognito: no history, no memory, nothing stays",
+"Incognito: kein Verlauf, kein Gedächtnis, nie fürs Training":
+    "Incognito: no history, no memory, never used for training",
 
 # --- 9 Projekte ---
 "Kann ich das irgendwie ordnen?": "Can I bring some order to this?",
@@ -189,16 +189,16 @@ TEXTE = {
 "Verein": "Club",
 "Satzung": "Statutes",
 "„Immer förmlich“": "&#8220;Always formal&#8221;",
-"getrennte Arbeitsbereiche – nichts vermischt sich":
-    "separate workspaces – nothing gets mixed up",
+"getrennte Arbeitsbereiche – jeder mit eigenen Regeln":
+    "separate workspaces – each with its own rules",
 
 # --- 10 Suchen und Nachdenken ---
 "Weiß Claude, was gestern passiert&nbsp;ist?":
     "Does Claude know what happened&nbsp;yesterday?",
 "Von sich aus nicht – sein Wissen hat einen Stichtag. Aber es kann nachschlagen, und dann nennt es Dir die Quellen.":
     "Not by itself – its knowledge has a cut-off date. But it can look things up, and then it names its sources.",
-"Zwei verschiedene Knöpfe: <b>Suchen</b> holt kurz etwas von draußen. <b>Länger nachdenken</b> holt gar nichts, sondern denkt gründlicher – gut für Knobelaufgaben.":
-    "Two different buttons: <b>search</b> briefly fetches something from outside. <b>Extended thinking</b> fetches nothing at all but thinks harder – good for puzzles.",
+"Zwei verschiedene Dinge: <b>Suchen</b> holt kurz etwas von draußen – das tut Claude von selbst, wenn es hilft. <b>Länger nachdenken</b> holt gar nichts, sondern denkt gründlicher – gut für Knobelaufgaben.":
+    "Two different things: <b>search</b> briefly fetches something from outside – Claude does that on its own when it helps. <b>Extended thinking</b> fetches nothing at all but thinks harder – good for puzzles.",
 "Suchen": "Search",
 "kurz nach draußen": "a quick look outside",
 "mit Quellenangabe": "with sources named",

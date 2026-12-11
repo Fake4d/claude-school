@@ -276,12 +276,12 @@ panel("Unterhaltungen",
 panel("Gedächtnis",
   "Fange ich dann jedes Mal wieder bei null&nbsp;an?",
   ["Nein. Claude merkt sich Dinge über Gespräche hinweg und kann in früheren nachsehen. Du kannst ihm auch sagen „merk Dir das“.",
-   "Was gemerkt wurde, kannst Du ansehen, ändern und löschen – oder das Gedächtnis ganz abschalten. Für einmalige Sachen gibt es Incognito: taucht nirgends auf."],
+   "Was gemerkt wurde, kannst Du ansehen, ändern und löschen – oder das Gedächtnis ganz abschalten. Für einmalige Sachen gibt es Incognito: taucht nicht im Verlauf auf."],
   breit(human("think",0.78), bean("right",0.78),
     f'''<div class="mini-row">{doc("Was Du magst","blue",2)}{doc("Woran Du arbeitest","green",2)}{doc("Wie Du schreibst","orange",2)}</div>''',
     AD,
     f'''<div class="mini-row">{chip("Ansehen","blue")}{chip("Ändern","green")}{chip("Löschen","orange")}{chip("Ganz aus","red")}</div>''',
-    '<div class="cap">Incognito: kein Verlauf, kein Gedächtnis, nichts bleibt</div>'))
+    '<div class="cap">Incognito: kein Verlauf, kein Gedächtnis, nie fürs Training</div>'))
 
 # --- 9 Projekte ---
 panel("Projekte",
@@ -295,13 +295,13 @@ panel("Projekte",
 <div class="divider"></div>
 <div class="half"><div class="half-title">Verein</div>
 {chip("Satzung","blue")}{chip("„Immer förmlich“","green")}{chip("eigenes Gedächtnis","orange")}</div></div>''',
-    '<div class="cap c-blue">getrennte Arbeitsbereiche – nichts vermischt sich</div>'))
+    '<div class="cap c-blue">getrennte Arbeitsbereiche – jeder mit eigenen Regeln</div>'))
 
 # --- 10 Websuche und Nachdenken ---
 panel("Suchen und Nachdenken",
   "Weiß Claude, was gestern passiert&nbsp;ist?",
   ["Von sich aus nicht – sein Wissen hat einen Stichtag. Aber es kann nachschlagen, und dann nennt es Dir die Quellen.",
-   "Zwei verschiedene Knöpfe: <b>Suchen</b> holt kurz etwas von draußen. <b>Länger nachdenken</b> holt gar nichts, sondern denkt gründlicher – gut für Knobelaufgaben."],
+   "Zwei verschiedene Dinge: <b>Suchen</b> holt kurz etwas von draußen – das tut Claude von selbst, wenn es hilft. <b>Länger nachdenken</b> holt gar nichts, sondern denkt gründlicher – gut für Knobelaufgaben."],
   breit(human("think",0.78), bean("point",0.78),
     f'''<div class="stage-wide">
 <div class="half"><div class="half-title">Suchen</div>

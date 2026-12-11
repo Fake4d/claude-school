@@ -84,8 +84,8 @@
   <li><strong>A small Linux server (VPS).</strong> A rented machine on the internet that is yours
       alone. Providers include Hetzner, netcup, DigitalOcean, Linode, OVH. The smallest package is
       enough (roughly &euro;4–7 a month). Take <strong>Ubuntu 24.04 LTS or newer</strong>. Two things
-      matter: at least <strong>2 GB of RAM</strong> and <strong>10 GB of free disk space</strong> —
-      Claude Code is a large program and keeps old versions around.</li>
+      matter: at least <strong>2 GB of RAM</strong> (officially recommended: 4 GB) and <strong>10 GB of free disk space</strong> —
+      Claude Code is a large program and keeps a few older versions around.</li>
   <li><strong>A Claude subscription</strong> (Pro or Max). The free Claude is not enough.</li>
   <li><strong>A terminal.</strong> Built into the Mac, on Windows use &#8220;Windows Terminal&#8221;.</li>
   <li><strong>About 60 minutes.</strong> With continuous operation from part 4, closer to 75.</li>
@@ -160,9 +160,8 @@ whether you trust the current folder — confirm both once. <code>/exit</code> g
 <div class="box tip">
   <span class="t">Claude keeps itself up to date</span>
   <p>It pulls new versions automatically at startup. By hand it is <code>claude update</code>.
-  Old versions stay behind and take up about 270 MB each — with
-  <code>ls -la ~/.local/share/claude/versions/</code> you can see them and safely delete the older
-  ones. That is the reason for the 10 GB recommendation in part 0.</p>
+  It keeps the running version and the two newest older ones, just under 300 MB each, and clears
+  away the rest itself — <code>ls -la ~/.local/share/claude/versions/</code> shows them. That is the reason for the 10 GB recommendation in part 0.</p>
 </div>
 
 <h2><span class="num">3</span>The magic trick: hand over the bootstrap prompt</h2>
@@ -246,8 +245,8 @@ EOF</pre>
 
 <div class="box">
   <span class="t">Why <code class="nb">--continue</code> makes the difference</span>
-  <p>Without this addition the service starts a fresh session after every restart. Everything you
-  had discussed is gone — and because <code>Restart=on-failure</code> applies, that can happen in
+  <p>Without this addition the service starts a fresh session after every restart. It no longer knows
+  what you had discussed (the old conversation is still there, it just doesn&#8217;t pick it up) — and because <code>Restart=on-failure</code> applies, that can happen in
   the middle of a job without you noticing.</p>
   <p>With <code class="nb">--continue</code> it attaches itself to the most recent conversation instead. A
   crash or a reboot becomes a short interruption rather than a loss of memory.</p>

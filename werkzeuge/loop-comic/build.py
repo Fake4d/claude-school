@@ -306,7 +306,7 @@ panel("Squads & Fleets",
 panel("/schedule",
   "Das läuft ja alles auf meinem Rechner &#8211; und wenn ich den Laptop&nbsp;zuklappe?",
   ["Dann ist Schluss. <code>/loop</code> braucht eine laufende Claude-Code-Sitzung und endet spätestens nach 30&nbsp;Tagen.",
-   "Dazwischen liegen <b>Desktop-Aufgaben</b>: lokal, mit deinen Dateien, ohne offene Sitzung &#8211; solange die App läuft. Und <code>/schedule</code> schiebt die Routine in die Cloud &#8211; läuft bei zugeklapptem Laptop, dafür ohne lokale Dateien und ohne&nbsp;Rückfragen."],
+   "Dazwischen liegen <b>Desktop-Aufgaben</b>: lokal, mit deinen Dateien, ohne offene Sitzung &#8211; solange die App läuft. Und <code>/schedule</code> schiebt die Routine in die Cloud &#8211; läuft bei zugeklapptem Laptop, dafür ohne lokale&nbsp;Dateien."],
   f'''<div class="stage-wide three">
 <div class="half"><div class="half-title">/loop</div>
 {chip("dein Rechner","blue")}{chip("Sitzung läuft","blue")}{chip("ab 1 Minute","blue")}

@@ -257,8 +257,8 @@ TEXTE = {
     "This all runs on my machine &#8211; so what if I close the&nbsp;laptop?",
 "Dann ist Schluss. <code>/loop</code> braucht eine laufende Claude-Code-Sitzung und endet spätestens nach 30&nbsp;Tagen.":
     "Then it&#8217;s over. <code>/loop</code> needs a running Claude Code session and ends after 30 days at the&nbsp;latest.",
-"Dazwischen liegen <b>Desktop-Aufgaben</b>: lokal, mit deinen Dateien, ohne offene Sitzung &#8211; solange die App läuft. Und <code>/schedule</code> schiebt die Routine in die Cloud &#8211; läuft bei zugeklapptem Laptop, dafür ohne lokale Dateien und ohne&nbsp;Rückfragen.":
-    "In between sit <b>Desktop tasks</b>: local, with your files, no open session needed &#8211; as long as the app is running. And <code>/schedule</code> moves the routine to the cloud &#8211; it runs with the laptop closed, but without local files and without&nbsp;asking.",
+"Dazwischen liegen <b>Desktop-Aufgaben</b>: lokal, mit deinen Dateien, ohne offene Sitzung &#8211; solange die App läuft. Und <code>/schedule</code> schiebt die Routine in die Cloud &#8211; läuft bei zugeklapptem Laptop, dafür ohne lokale&nbsp;Dateien.":
+    "In between sit <b>Desktop tasks</b>: local, with your files, no open session needed &#8211; as long as the app is running. And <code>/schedule</code> moves the routine to the cloud &#8211; it runs with the laptop closed, but without local&nbsp;files.",
 "dein Rechner": "your machine",
 "Sitzung läuft": "session running",
 "Desktop": "Desktop",

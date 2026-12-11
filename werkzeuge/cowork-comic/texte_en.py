@@ -189,8 +189,8 @@ TEXTE = {
 "eigene Anweisungen": "its own instructions",
 "eigenes Gedächtnis": "its own memory",
 "Verein": "Club",
-"getrennte Arbeitsbereiche – nichts vermischt sich":
-    "separate workspaces – nothing gets mixed up",
+"getrennte Arbeitsbereiche – jeder mit eigenen Regeln":
+    "separate workspaces – each with its own rules",
 
 # --- Verbindungen ---
 "Kommt es auch an meine anderen Programme?": "Can it reach my other programs too?",
@@ -235,18 +235,18 @@ TEXTE = {
 
 # --- Berechtigungen ---
 "Darf es dann einfach alles machen?": "So may it simply do anything?",
-"Du entscheidest, wie weit die Leine ist. Es gibt drei Stufen. Bei Pro, Max und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.":
-    "You decide how long the leash is. There are three levels. On Pro, Max and Team it starts on <b>Automatic</b>, on Enterprise on <b>Manual</b>.",
-"Umschalten kannst Du im Chatfenster. Die unterste Stufe schaltet <i>alle</i> Kontrollen ab – die würde ich nur nehmen, wenn Du genau weißt, warum.":
-    "You switch levels in the chat box. The bottom level switches <i>all</i> the checks off – I would only use that one if you know exactly why.",
-"<b>Manuell</b><span>fragt vor jedem Schritt – Voreinstellung bei Enterprise</span>":
-    "<b>Manual</b><span>asks before every step – the default on Enterprise</span>",
-"<b>Automatisch</b><span>arbeitet durch, prüft sich selbst auf Sicherheit – Voreinstellung bei Pro, Max, Team</span>":
-    "<b>Automatic</b><span>works straight through, checking itself for safety – the default on Pro, Max, Team</span>",
-"<b>Ohne Rückfrage</b><span>fragt nie, nichts prüft mit – nur mit gutem Grund</span>":
-    "<b>No questions</b><span>never asks, nothing checks along – only with good reason</span>",
-"Endgültig löschen darf Claude nie ohne Dein ausdrückliches Ja – in jeder Stufe":
-    "Claude may never delete for good without your explicit yes – at every level",
+"Du entscheidest, wie weit die Leine ist. Es gibt zwei Stufen. Bei Pro, Max, Ultra und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.":
+    "You decide how long the leash is. There are two levels. On Pro, Max, Ultra and Team it starts on <b>Automatic</b>, on Enterprise on <b>Manual</b>.",
+"Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe, die <i>alle</i> Kontrollen abschaltet – nur, wenn Du genau weißt, warum.":
+    "You switch levels in the chat box. The old Cowork still has a third level that switches <i>all</i> the checks off – only if you know exactly why.",
+"<b>Manuell</b><span>fragt, bevor es handelt – Voreinstellung bei Enterprise</span>":
+    "<b>Manual</b><span>asks before it acts – the default on Enterprise</span>",
+"<b>Automatisch</b><span>arbeitet durch, prüft vor den meisten Schritten auf Sicherheit – Voreinstellung bei Pro, Max, Ultra, Team</span>":
+    "<b>Automatic</b><span>works straight through, safety-checks most steps first – the default on Pro, Max, Ultra, Team</span>",
+"<b>Ohne Rückfrage</b><span>nur im alten Cowork: nichts prüft mit</span>":
+    "<b>No questions</b><span>old Cowork only: nothing checks along</span>",
+"In Deinen Ordnern endgültig löschen: nur nach Deinem ausdrücklichen Ja":
+    "Deleting for good in your folders: only after your explicit yes",
 
 # --- Zeitplan ---
 "Kann es auch regelmäßig von allein laufen?": "Can it run regularly on its own, too?",

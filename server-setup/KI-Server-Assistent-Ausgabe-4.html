@@ -85,8 +85,8 @@
   <li><strong>Einen kleinen Linux-Server (VPS).</strong> Ein Mietrechner im Internet, der dir allein
       gehört. Anbieter z. B. Hetzner, netcup, 1blu, IONOS, Strato. Das kleinste Paket reicht
       (ca. 4–7 € im Monat). Nimm <strong>Ubuntu 24.04 LTS oder neuer</strong>. Zwei Dinge sind wichtig:
-      mindestens <strong>2 GB Arbeitsspeicher</strong> und <strong>10 GB freier Plattenplatz</strong> —
-      Claude Code ist ein großes Programm und behält alte Versionen.</li>
+      mindestens <strong>2 GB Arbeitsspeicher</strong> (offiziell empfohlen: 4 GB) und <strong>10 GB freier Plattenplatz</strong> —
+      Claude Code ist ein großes Programm und behält ein paar ältere Versionen.</li>
   <li><strong>Ein Claude-Abo</strong> (Pro oder Max). Das kostenlose Claude reicht nicht.</li>
   <li><strong>Ein Terminal.</strong> Auf dem Mac eingebaut, unter Windows das „Windows Terminal“.</li>
   <li><strong>Etwa 60 Minuten Zeit.</strong> Mit dem Dauerbetrieb aus Teil 4 eher 75.</li>
@@ -162,9 +162,8 @@ wieder heraus.</p>
 <div class="box tip">
   <span class="t">Claude hält sich selbst aktuell</span>
   <p>Neue Versionen zieht er beim Start automatisch. Von Hand geht es mit <code>claude update</code>.
-  Alte Versionen bleiben liegen und belegen je rund 270 MB — mit
-  <code>ls -la ~/.local/share/claude/versions/</code> siehst du sie und kannst ältere gefahrlos
-  löschen. Das ist der Grund für die 10-GB-Empfehlung in Teil 0.</p>
+  Er behält die laufende und die zwei neuesten älteren Versionen, je knapp 300 MB, und räumt den Rest
+  selbst weg — mit <code>ls -la ~/.local/share/claude/versions/</code> siehst du sie. Das ist der Grund für die 10-GB-Empfehlung in Teil 0.</p>
 </div>
 
 <h2><span class="num">3</span>Der Zaubertrick: den Bootstrap-Prompt übergeben</h2>
@@ -248,8 +247,8 @@ EOF</pre>
 
 <div class="box">
   <span class="t">Warum <code class="nb">--continue</code> den Unterschied macht</span>
-  <p>Ohne diesen Zusatz beginnt der Dienst nach jedem Neustart eine frische Sitzung. Alles,
-  was ihr besprochen hattet, ist weg — und weil <code>Restart=on-failure</code> greift, kann
+  <p>Ohne diesen Zusatz beginnt der Dienst nach jedem Neustart eine frische Sitzung. Was ihr
+  besprochen hattet, kennt er dann nicht mehr (das alte Gespräch liegt noch da, er knüpft nur nicht an) — und weil <code>Restart=on-failure</code> greift, kann
   das mitten in der Arbeit passieren, ohne dass du es merkst.</p>
   <p>Mit <code class="nb">--continue</code> hängt er sich stattdessen an das zuletzt geführte Gespräch.
   Ein Absturz oder ein Reboot wird damit zu einer kurzen Unterbrechung statt zu einem

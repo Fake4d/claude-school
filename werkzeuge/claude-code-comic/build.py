@@ -261,7 +261,7 @@ panel("MCP praktisch",
 panel("Hooks",
   "Gut. Und Hooks? Das klingt noch verwirrender.",
   ["Hooks sind anders, weil <b>nicht Claude</b> entscheidet, ob sie passieren.",
-   "Sie laufen automatisch los, sobald ein bestimmtes Ereignis eintritt. Eingerichtet in <code>settings.json</code> oder über <code>/hooks</code>."],
+   "Sie laufen automatisch los, sobald ein bestimmtes Ereignis eintritt. Eingerichtet in <code>settings.json</code>, ansehen kannst Du sie mit <code>/hooks</code>."],
   f'''{human("think")}
 <div class="stage-mid">{machine("Claude",210)}</div>
 <div class="stage-mid">{chip("Ereignis passiert","red",big=True)}<div class="arw">&#8595;</div>
@@ -312,7 +312,7 @@ panel("Slash-Befehle",
 # --- Berechtigungen ---
 panel("Berechtigungen",
   "Darf Claude einfach alles auf meinem Rechner?",
-  ["Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor jeder Aktion ein zweites Modell drauf.",
+  ["Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor heiklen Schritten ein zweites Modell drauf.",
    "Umschalten kannst Du jederzeit mit <kbd>Shift</kbd>+<kbd>Tab</kbd>: <b>Manuell</b> fragt wieder vor jedem Eingriff, <b>Plan</b> schaut nur und legt Dir einen Vorschlag hin."],
   breit(human("confused",0.72), bean("hips",0.72),
     f'''<div class="ladder">
@@ -412,7 +412,7 @@ panel("Desktop",
 # --- Desktop: parallele Sitzungen ---
 panel("Parallele Sitzungen",
   "Was kann die App, was das Terminal nicht kann?",
-  ["Mehrere Sitzungen nebeneinander – jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.",
+  ["Mehrere Sitzungen nebeneinander – auf Wunsch jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.",
    "Dazu Editor, Terminal, Vorschau und die Durchsicht der Änderungen im selben Fenster. Losschicken kannst Du eine Sitzung sogar vom Handy."],
   breit(human("point",0.78), bean("point",0.78),
     f'''<div class="mini-row">
@@ -468,7 +468,7 @@ panel("Cowork konkret",
 panel("Die drei Stufen",
   "Wann nehme ich denn was?",
   ["Die Frage ist immer, wie weit Claude an Deine Sachen darf. Cowork bekommt einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.",
-   "Claude Code bekommt den ganzen Rechner. Nur hier kannst Du ihm eigene Werkzeuge beibringen – und nur hier läuft er weiter, wenn Du weg bist."],
+   "Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Hooks, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist."],
   breit(human("think",0.78), bean("point",0.78),
     f'''<div class="ladder">
 <div class="rung c-blue"><b>1 · Im Gespräch</b><span>nichts einzurichten – Du lädst hoch, Du lädst herunter</span></div>

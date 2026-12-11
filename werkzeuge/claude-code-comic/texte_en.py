@@ -133,8 +133,8 @@ TEXTE = {
     "Right. And hooks? That sounds even more confusing.",
 "Hooks sind anders, weil <b>nicht Claude</b> entscheidet, ob sie passieren.":
     "Hooks are different because <b>Claude doesn&#8217;t</b> decide whether they happen.",
-"Sie laufen automatisch los, sobald ein bestimmtes Ereignis eintritt. Eingerichtet in <code>settings.json</code> oder über <code>/hooks</code>.":
-    "They fire automatically as soon as a certain event occurs. Set up in <code>settings.json</code> or through <code>/hooks</code>.",
+"Sie laufen automatisch los, sobald ein bestimmtes Ereignis eintritt. Eingerichtet in <code>settings.json</code>, ansehen kannst Du sie mit <code>/hooks</code>.":
+    "They fire automatically as soon as a certain event occurs. Set up in <code>settings.json</code>; you can look at them with <code>/hooks</code>.",
 "Ereignis passiert": "An event happens",
 "löst automatisch den Hook aus": "automatically triggers the hook",
 "Hook läuft": "Hook runs",
@@ -183,8 +183,8 @@ TEXTE = {
 # --- Berechtigungen ---
 "Darf Claude einfach alles auf meinem Rechner?":
     "Is Claude allowed to do anything at all on my machine?",
-"Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor jeder Aktion ein zweites Modell drauf.":
-    "In the terminal and in VS Code, Claude Code now starts in <b>auto mode</b>: it works straight through, and instead of you a second model reviews every action.",
+"Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor heiklen Schritten ein zweites Modell drauf.":
+    "In the terminal and in VS Code, Claude Code now starts in <b>auto mode</b>: it works straight through, and instead of you a second model reviews the risky steps.",
 "Umschalten kannst Du jederzeit mit <kbd>Shift</kbd>+<kbd>Tab</kbd>: <b>Manuell</b> fragt wieder vor jedem Eingriff, <b>Plan</b> schaut nur und legt Dir einen Vorschlag hin.":
     "You can switch at any time with <kbd>Shift</kbd>+<kbd>Tab</kbd>: <b>manual</b> goes back to asking before every change, <b>plan</b> only looks and puts a proposal in front of you.",
 "<b>Manuell</b><span>liest von allein, fragt vor jedem Eingriff</span>":
@@ -293,8 +293,8 @@ TEXTE = {
 # --- Desktop: parallele Sitzungen ---
 "Was kann die App, was das Terminal nicht kann?":
     "What can the app do that the terminal can&#8217;t?",
-"Mehrere Sitzungen nebeneinander – jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.":
-    "Several sessions side by side – each in its own Git worktree. That way they don&#8217;t get in each other&#8217;s way, even when they work on the same spot.",
+"Mehrere Sitzungen nebeneinander – auf Wunsch jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.":
+    "Several sessions side by side – each in its own Git worktree if you like. That way they don&#8217;t get in each other&#8217;s way, even when they work on the same spot.",
 "Dazu Editor, Terminal, Vorschau und die Durchsicht der Änderungen im selben Fenster. Losschicken kannst Du eine Sitzung sogar vom Handy.":
     "Plus editor, terminal, preview and the review of the changes in the same window. You can even kick off a session from your phone.",
 "Sitzung 1<span class=\"chip-sub\">eigene Arbeitskopie</span>":
@@ -552,8 +552,8 @@ TEXTE = {
     "The same machinery as Claude Code – only in the ordinary Claude app, with nothing to set up. Today it is part of every conversation.",
 "Die Frage ist immer, wie weit Claude an Deine Sachen darf. Cowork bekommt einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.":
     "The question is always how far Claude may go into your things. Cowork gets individual folders, runs sealed off and needs no setting up.",
-"Claude Code bekommt den ganzen Rechner. Nur hier kannst Du ihm eigene Werkzeuge beibringen – und nur hier läuft er weiter, wenn Du weg bist.":
-    "Claude Code gets the whole machine. Only here can you teach it tools of your own – and only here does it keep going when you are away.",
+"Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Hooks, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist.":
+    "Claude Code gets the whole machine. Here you build it tools of your own – hooks, scripts, whole services – that keep running when you are away.",
 "<b>1 · Im Gespräch</b><span>nichts einzurichten – Du lädst hoch, Du lädst herunter</span>":
     "<b>1 · In the conversation</b><span>nothing to set up – you upload, you download</span>",
 "<b>2 · Arbeiten lassen</b><span>früher Cowork: Claude arbeitet in Deinen Ordnern</span>":
