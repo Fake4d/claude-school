@@ -516,7 +516,7 @@ panel("Schleife",
 {chip("mit Zeitangabe","green",sub="alle 5 Minuten")}
 {chip("ohne Zeitangabe","orange",sub="Claude entscheidet")}
 {chip("ganz ohne Auftrag","blue",sub="räumt selbst auf")}</div>''',
-    '<div class="cap">läuft nur, solange die Sitzung offen ist – und endet nach sieben Tagen</div>'))
+    '<div class="cap">läuft nur, solange die Sitzung offen ist – und endet nach 30 Tagen</div>'))
 
 # --- Schleife oder Routine ---
 panel("Schleife oder Routine",
@@ -536,19 +536,19 @@ panel("Schleife oder Routine",
 panel("Entwerfen",
   "Und wenn ich noch gar nicht weiß, wie es aussehen soll?",
   ["Dann fang mit <code>/design</code> an. Claude legt Dir mehrere Entwürfe als Blätter auf eine Zeichenfläche – anklicken, verschieben, Text direkt ändern.",
-   "Stimmt die Richtung, gibst Du sie zurück an Claude Code, und dort wird sie gebaut. Steckt noch in der Erprobung."],
+   "Die Fläche landet als Artifact auf claude.ai. Stimmt die Richtung, baut Claude Code sie Dir."],
   breit(human("confused",0.76), bean("point",0.76),
     f'''<div class="chain">{chip("beschreiben","blue")}{AR}{chip("Entwürfe ansehen","orange")}{AR}{chip("selbst nachziehen","green")}{AR}{chip("bauen lassen","blue")}</div>''',
     AD,
     f'''<div class="mini-row">
 {chip("mehrere Vorschläge nebeneinander","orange")}
 {chip("anklicken statt beschreiben","green")}</div>''',
-    '<div class="cap c-red">noch in der Erprobung – kann sich ändern</div>'))
+    '<div class="cap">landet als Artifact auf claude.ai – zum Teilen</div>'))
 
 # --- 19 ---
 panel("Modelle",
   "Und welches Modell arbeitet da eigentlich?",
-  ["Stand November 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
+  ["Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
    "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Opus und Fable bis zu 2,5-mal schneller – gleiches Modell, aber es kostet extra."],
   breit(human("think",0.74), bean("right",0.74),
     f'''<div class="models">

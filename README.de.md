@@ -18,10 +18,10 @@ Leiter: es vertieft nur ein einzelnes Thema (`/loop` im Dauerbetrieb).
 |---|---|---|---|
 | [**Claude im Gespräch als Comic**](chat-comic/chat-anleitung.pdf) | 23 Seiten | Stufe 1 — nichts zu installieren: Artifacts, Docs/Folien/Entwürfe, Projekte, Gedächtnis, Research | [PDF](chat-comic/chat-comic-en.pdf) |
 | [**Claude arbeiten lassen als Comic**](cowork-comic/cowork-anleitung.pdf) (früher Cowork) | 23 Seiten | Stufe 2 — Claude arbeitet direkt in Deinen Ordnern (Desktop-App) | [PDF](cowork-comic/cowork-comic-en.pdf) |
-| [**Claude Code als Comic**](claude-code-comic/claude-anleitung.pdf) | 34 Seiten | Stufe 3 — Terminal: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich | [PDF](claude-code-comic/claude-code-comic-en.pdf) |
+| [**Claude Code als Comic**](claude-code-comic/claude-anleitung.pdf) | 37 Seiten | Stufe 3 — Terminal: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich | [PDF](claude-code-comic/claude-code-comic-en.pdf) |
 | [**Loop Engineering als Comic**](loop-comic/loop-anleitung.pdf) | 18 Seiten | Special — Bonusheft zu Stufe 3: `/loop`, `/goal` und `/schedule` als ein Paket, bis hin zur proaktiven Schleife | [PDF](loop-comic/loop-comic-en.pdf) |
-| [**Befehlsreferenz**](befehlsreferenz/Claude-Code-Befehlsreferenz.pdf) | 9 Seiten | Nachschlagen — alle Terminal-Befehle, Optionen und Slash-Befehle | [PDF](befehlsreferenz/Claude-Code-Command-Reference.pdf) |
-| [**Dein eigener KI-Server-Assistent**](server-setup/KI-Server-Assistent-Ausgabe-4.pdf) | 10 Seiten | Selbst aufsetzen — vom leeren Mietserver zum Claude im Dauerbetrieb | [PDF](server-setup/AI-Server-Assistant-Edition-4.pdf) |
+| [**Befehlsreferenz**](befehlsreferenz/Claude-Code-Befehlsreferenz.pdf) | 10 Seiten | Nachschlagen — alle Terminal-Befehle, Optionen und Slash-Befehle | [PDF](befehlsreferenz/Claude-Code-Command-Reference.pdf) |
+| [**Dein eigener KI-Server-Assistent**](server-setup/KI-Server-Assistent-Ausgabe-4.pdf) | 12 Seiten | Selbst aufsetzen — vom leeren Mietserver zum Claude im Dauerbetrieb | [PDF](server-setup/AI-Server-Assistant-Edition-4.pdf) |
 
 ## Woher die Inhalte stammen
 
@@ -92,4 +92,4 @@ nicht nur für diese Comics.
 
 Die Comics gehen auf einen englischen Instagram-Comic von *okaashish* zurück —
 Figuren und Dramaturgie sind übernommen, die Inhalte neu geschrieben und auf
-Oktober 2026 gebracht. Schriften: *Patrick Hand* und *Caveat* (SIL Open Font License).
+Dezember 2026 gebracht. Schriften: *Patrick Hand* und *Caveat* (SIL Open Font License).

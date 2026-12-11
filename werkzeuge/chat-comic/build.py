@@ -326,7 +326,7 @@ panel("Research",
 # --- 12 Verbindungen ---
 panel("Verbindungen",
   "Kommt es auch an meinen Kalender und meine&nbsp;Mails?",
-  ["Wenn Du es verbindest, ja. Drive, Kalender, Mail und einiges mehr hängst Du unter <b>Customize</b> an.",
+  ["Wenn Du es verbindest, ja. Drive, Kalender, Mail und einiges mehr hängst Du unter <b>Plugins</b> an.",
    "Danach holt Claude sich die Sachen selbst. Verbinde aber nur, was Du wirklich brauchst – und was Du kennst."],
   breit(human("think",0.78), bean("right",0.78),
     f'''<div class="mini-row">{chip("Drive","blue")}{chip("Kalender","green")}{chip("Mail","orange")}{chip("Slack","red")}</div>''',
@@ -363,7 +363,7 @@ panel("Handy und Sprache",
 panel("Modelle",
   "Da steht oben ein Name. Muss ich den&nbsp;ändern?",
   ["Meistens nicht. Die Voreinstellung passt für fast alles.",
-   "Wenn eine Aufgabe wirklich schwer ist, nimm ein stärkeres Modell. Wenn es nur schnell gehen soll, das kleine. Stand November 2026 heißen sie so:"],
+   "Wenn eine Aufgabe wirklich schwer ist, nimm ein stärkeres Modell. Wenn es nur schnell gehen soll, das kleine. Stand Dezember 2026 heißen sie so:"],
   breit(human("think",0.74), bean("right",0.74),
     f'''<div class="models">
 <div class="model c-red"><b>Fable 5.2</b><span>das stärkste</span><i>nicht überall enthalten</i></div>
@@ -444,7 +444,7 @@ panel("Fazit",
 <b>Gedächtnis</b> &#8211; merkt sich Dinge, Du kannst es abschalten<br>
 <b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit eigenen Regeln<br>
 <b>Suchen &amp; Research</b> &#8211; der kurze Griff und der lange Bericht<br>
-<b>Verbindungen</b> &#8211; Drive, Kalender, Mail unter „Customize“<br>
+<b>Verbindungen</b> &#8211; Drive, Kalender, Mail unter „Plugins“<br>
 <b>Stil</b> &#8211; einmal sagen, wie Claude schreiben soll<br>
 <b>Gut fragen</b> &#8211; das Ziel sagen, nicht die Schritte<br>
 <b>Nachprüfen</b> &#8211; überzeugend klingen heißt nicht richtig liegen<br>

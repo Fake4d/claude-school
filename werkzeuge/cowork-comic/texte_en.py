@@ -194,8 +194,8 @@ TEXTE = {
 
 # --- Verbindungen ---
 "Kommt es auch an meine anderen Programme?": "Can it reach my other programs too?",
-"Wenn Du es verbindest, ja. Google Drive, Slack und andere Dienste hängst Du unter <b>Customize</b> in der Seitenleiste an.":
-    "If you connect it, yes. You attach Google Drive, Slack and other services under <b>Customize</b> in the sidebar.",
+"Wenn Du es verbindest, ja. Google Drive, Slack und andere Dienste hängst Du unter <b>Plugins</b> in der Seitenleiste an.":
+    "If you connect it, yes. You attach Google Drive, Slack and other services under <b>Plugins</b> in the sidebar.",
 "Danach holt Claude sich die Sachen selbst – Du kopierst nichts mehr hin und her.":
     "After that Claude fetches things itself – no more copying back and forth.",
 "Google Drive": "Google Drive",
@@ -208,8 +208,8 @@ TEXTE = {
     "I&#8217;ve heard about &#8220;skills&#8221;. Do I need them?",
 "Erst mal nicht. Ein Skill ist ein gespeicherter Ablauf für etwas, das Du immer wieder gleich brauchst.":
     "Not to begin with. A skill is a saved procedure for something you need the same way over and over.",
-"Fertige Pakete gibt es für ganze Berufsfelder. Auch die schaltest Du unter <b>Customize</b> dazu.":
-    "There are ready-made bundles for whole professions. You switch those on under <b>Customize</b> as well.",
+"Fertige Pakete gibt es für ganze Berufsfelder. Auch die schaltest Du unter <b>Plugins</b> dazu.":
+    "There are ready-made bundles for whole professions. You switch those on under <b>Plugins</b> as well.",
 "Deine Anweisung": "Your instruction",
 "Dein Ablauf": "Your procedure",
 "Dein Beispiel": "Your example",
@@ -323,8 +323,8 @@ TEXTE = {
     "It is part of the paid plans. In company accounts the admin switches it on – until then it is still called Cowork there.",
 "Windows": "Windows",
 "Mac": "Mac",
-"in den bezahlten Zugängen enthalten – Stand November 2026":
-    "included in the paid plans – as of November 2026",
+"in den bezahlten Zugängen enthalten – Stand Dezember 2026":
+    "included in the paid plans – as of December 2026",
 
 # --- Schluss ---
 "Das klingt machbar. Ich probier&#8217;s aus.":
@@ -345,8 +345,8 @@ TEXTE = {
     "<b>From your phone</b> &#8211; type the task, it carries on in the cloud",
 "<b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit Gedächtnis":
     "<b>Projects</b> &#8211; separate workspaces with a memory",
-"<b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Customize“":
-    "<b>Connections</b> &#8211; Drive, Slack and more under &#8220;Customize&#8221;",
+"<b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Plugins“":
+    "<b>Connections</b> &#8211; Drive, Slack and more under &#8220;Plugins&#8221;",
 "<b>Berechtigungen</b> &#8211; drei Stufen, Du bestimmst":
     "<b>Permissions</b> &#8211; three levels, you decide",
 "<b>Nach Zeitplan</b> &#8211; unter „Scheduled“, läuft in der Cloud":

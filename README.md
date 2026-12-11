@@ -18,10 +18,10 @@ permanent operation).
 |---|---|---|
 | [**Claude in conversation as a comic**](chat-comic/chat-comic-en.pdf) | 23 pages | Stage 1 — nothing to install: artifacts, docs/slides/designs, projects, memory, research |
 | [**Letting Claude work as a comic**](cowork-comic/cowork-comic-en.pdf) (formerly Cowork) | 23 pages | Stage 2 — Claude works directly in your folders (desktop app) |
-| [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 34 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
+| [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 37 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
 | [**Loop Engineering as a comic**](loop-comic/loop-comic-en.pdf) | 18 pages | Special — bonus issue for stage 3: `/loop`, `/goal` and `/schedule` as one package, up to the proactive loop |
-| [**Command reference**](befehlsreferenz/Claude-Code-Command-Reference.pdf) | 9 pages | Looking things up — every terminal command, option and slash command |
-| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-4.pdf) | 10 pages | Building it yourself — from an empty rented server to Claude running around the clock |
+| [**Command reference**](befehlsreferenz/Claude-Code-Command-Reference.pdf) | 10 pages | Looking things up — every terminal command, option and slash command |
+| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-4.pdf) | 11 pages | Building it yourself — from an empty rented server to Claude running around the clock |
 
 The German editions live next to them in the same folders; the
 [German README](README.de.md) lists them.
@@ -91,5 +91,5 @@ for any PDF with a fixed page size, not just these comics.
 ## Licence and credits
 
 The comics go back to an English Instagram comic by *okaashish* — characters and
-dramaturgy are borrowed, the content rewritten and brought up to October 2026.
+dramaturgy are borrowed, the content rewritten and brought up to December 2026.
 Fonts: *Patrick Hand* and *Caveat* (SIL Open Font License).

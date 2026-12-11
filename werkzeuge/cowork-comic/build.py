@@ -306,7 +306,7 @@ panel("Projekte",
 # --- Verbindungen ---
 panel("Verbindungen",
   "Kommt es auch an meine anderen Programme?",
-  ["Wenn Du es verbindest, ja. Google Drive, Slack und andere Dienste hängst Du unter <b>Customize</b> in der Seitenleiste an.",
+  ["Wenn Du es verbindest, ja. Google Drive, Slack und andere Dienste hängst Du unter <b>Plugins</b> in der Seitenleiste an.",
    "Danach holt Claude sich die Sachen selbst – Du kopierst nichts mehr hin und her."],
   breit(human("point",0.78), bean("right",0.78),
     f'''<div class="mini-row">{chip("Google Drive","blue")}{chip("Slack","green")}{chip("weitere Dienste","orange")}</div>''',
@@ -319,7 +319,7 @@ panel("Verbindungen",
 panel("Skills",
   "Ich hab von „Skills“ gehört. Brauch ich die?",
   ["Erst mal nicht. Ein Skill ist ein gespeicherter Ablauf für etwas, das Du immer wieder gleich brauchst.",
-   "Fertige Pakete gibt es für ganze Berufsfelder. Auch die schaltest Du unter <b>Customize</b> dazu."],
+   "Fertige Pakete gibt es für ganze Berufsfelder. Auch die schaltest Du unter <b>Plugins</b> dazu."],
   breit(human("think",0.78), bean("right",0.78),
     f'''<div class="mini-row">{doc("Deine Anweisung","blue",2)}{doc("Dein Ablauf","orange",2)}{doc("Dein Beispiel","green",2)}</div>''',
     AD,
@@ -424,7 +424,7 @@ panel("Wo es das gibt",
    "Es gehört zu den bezahlten Zugängen. In Firmenkonten schaltet es der Admin frei – bis dahin heißt es dort noch Cowork."],
   breit(human("happy",0.78), bean("thumbs",0.78),
     f'''<div class="mini-row">{chip("Windows","blue")}{chip("Mac","blue")}{chip("Browser","green")}{chip("Handy","orange")}</div>''',
-    '<div class="cap">in den bezahlten Zugängen enthalten – Stand November 2026</div>'))
+    '<div class="cap">in den bezahlten Zugängen enthalten – Stand Dezember 2026</div>'))
 
 # --- Fazit ---
 panel("Fazit",
@@ -440,7 +440,7 @@ panel("Fazit",
 <div class="fin-line"><b>Ergebnis</b> &#8211; fertige Tabellen, Folien, Dokumente</div>
 <div class="fin-line"><b>Vom Handy</b> &#8211; Aufgabe tippen, läuft in der Cloud weiter</div>
 <div class="fin-line"><b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit Gedächtnis</div>
-<div class="fin-line"><b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Customize“</div>
+<div class="fin-line"><b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Plugins“</div>
 <div class="fin-line"><b>Berechtigungen</b> &#8211; drei Stufen, Du bestimmst</div>
 <div class="fin-line"><b>Nach Zeitplan</b> &#8211; unter „Scheduled“, läuft in der Cloud</div>
 <div class="fin-line"><b>Vorsicht</b> &#8211; fremde Inhalte, Finanzen, Zugangsdaten</div>

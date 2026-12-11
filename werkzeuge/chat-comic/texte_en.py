@@ -228,8 +228,8 @@ TEXTE = {
 # --- 12 Verbindungen ---
 "Kommt es auch an meinen Kalender und meine&nbsp;Mails?":
     "Can it get at my calendar and my&nbsp;mail?",
-"Wenn Du es verbindest, ja. Drive, Kalender, Mail und einiges mehr hängst Du unter <b>Customize</b> an.":
-    "If you connect it, yes. You attach Drive, calendar, mail and a good deal more under <b>Customize</b>.",
+"Wenn Du es verbindest, ja. Drive, Kalender, Mail und einiges mehr hängst Du unter <b>Plugins</b> an.":
+    "If you connect it, yes. You attach Drive, calendar, mail and a good deal more under <b>Plugins</b>.",
 "Danach holt Claude sich die Sachen selbst. Verbinde aber nur, was Du wirklich brauchst – und was Du kennst.":
     "After that Claude fetches things itself. But only connect what you really need – and what you know.",
 "Drive": "Drive",
@@ -270,8 +270,8 @@ TEXTE = {
     "There&#8217;s a name at the top. Do I have to&nbsp;change it?",
 "Meistens nicht. Die Voreinstellung passt für fast alles.":
     "Usually not. The default fits almost everything.",
-"Wenn eine Aufgabe wirklich schwer ist, nimm ein stärkeres Modell. Wenn es nur schnell gehen soll, das kleine. Stand November 2026 heißen sie so:":
-    "If a job is genuinely hard, take a stronger model. If it just has to be quick, take the small one. As of November 2026 they are called:",
+"Wenn eine Aufgabe wirklich schwer ist, nimm ein stärkeres Modell. Wenn es nur schnell gehen soll, das kleine. Stand Dezember 2026 heißen sie so:":
+    "If a job is genuinely hard, take a stronger model. If it just has to be quick, take the small one. As of December 2026 they are called:",
 "<b>Fable 5.2</b><span>das stärkste</span><i>nicht überall enthalten</i>":
     "<b>Fable 5.2</b><span>the strongest</span><i>not on every plan</i>",
 "<b>Opus 5.5</b><span>die schweren Sachen</span><i>denkt gründlich</i>":
@@ -370,7 +370,7 @@ TEXTE = {
 <b>Gedächtnis</b> &#8211; merkt sich Dinge, Du kannst es abschalten<br>
 <b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit eigenen Regeln<br>
 <b>Suchen &amp; Research</b> &#8211; der kurze Griff und der lange Bericht<br>
-<b>Verbindungen</b> &#8211; Drive, Kalender, Mail unter „Customize“<br>
+<b>Verbindungen</b> &#8211; Drive, Kalender, Mail unter „Plugins“<br>
 <b>Stil</b> &#8211; einmal sagen, wie Claude schreiben soll<br>
 <b>Gut fragen</b> &#8211; das Ziel sagen, nicht die Schritte<br>
 <b>Nachprüfen</b> &#8211; überzeugend klingen heißt nicht richtig liegen<br>
@@ -385,7 +385,7 @@ TEXTE = {
 <b>Memory</b> &#8211; it remembers things, and you can switch it off<br>
 <b>Projects</b> &#8211; separate workspaces with their own rules<br>
 <b>Search &amp; research</b> &#8211; the quick grab and the long report<br>
-<b>Connectors</b> &#8211; Drive, calendar, mail under &#8220;Customize&#8221;<br>
+<b>Connectors</b> &#8211; Drive, calendar, mail under &#8220;Plugins&#8221;<br>
 <b>Style</b> &#8211; say once how Claude should write<br>
 <b>Asking well</b> &#8211; state the goal, not the steps<br>
 <b>Checking</b> &#8211; sounding certain is not the same as being right<br>

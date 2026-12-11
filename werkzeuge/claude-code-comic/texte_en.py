@@ -382,8 +382,8 @@ TEXTE = {
     "without one<span class=\"chip-sub\">Claude decides</span>",
 "ganz ohne Auftrag<span class=\"chip-sub\">räumt selbst auf</span>":
     "with no task at all<span class=\"chip-sub\">it tidies up by itself</span>",
-"läuft nur, solange die Sitzung offen ist – und endet nach sieben Tagen":
-    "runs only while the session is open – and ends after seven days",
+"läuft nur, solange die Sitzung offen ist – und endet nach 30 Tagen":
+    "runs only while the session is open – and ends after 30 days",
 
 # --- Schleife oder Routine ---
 "Das klingt doch fast wie eine Routine.": "That sounds almost like a routine.",
@@ -403,8 +403,8 @@ TEXTE = {
 
 # --- Modelle ---
 "Und welches Modell arbeitet da eigentlich?": "And which model is actually doing the work?",
-"Stand November 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.":
-    "As of November 2026: <b>Fable&nbsp;5.2</b> is the strongest and built for long runs, <b>Opus&nbsp;5.5</b> is the default and takes the heavy lifting, <b>Sonnet&nbsp;5.5</b> the everyday work, <b>Haiku&nbsp;5.5</b> the fast and cheap jobs.",
+"Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.":
+    "As of December 2026: <b>Fable&nbsp;5.2</b> is the strongest and built for long runs, <b>Opus&nbsp;5.5</b> is the default and takes the heavy lifting, <b>Sonnet&nbsp;5.5</b> the everyday work, <b>Haiku&nbsp;5.5</b> the fast and cheap jobs.",
 "<b>Fable 5.2</b><span>lange Agentenläufe</span><i>1 Mio. Kontext</i>":
     "<b>Fable 5.2</b><span>long agent runs</span><i>1M context</i>",
 "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Opus und Fable bis zu 2,5-mal schneller – gleiches Modell, aber es kostet extra.":
@@ -459,15 +459,15 @@ TEXTE = {
     "And what if I don&#8217;t know yet what it should look like?",
 "Dann fang mit <code>/design</code> an. Claude legt Dir mehrere Entwürfe als Blätter auf eine Zeichenfläche – anklicken, verschieben, Text direkt ändern.":
     "Then start with <code>/design</code>. Claude lays several drafts out as boards on a canvas – click them, move them, edit the text right there.",
-"Stimmt die Richtung, gibst Du sie zurück an Claude Code, und dort wird sie gebaut. Steckt noch in der Erprobung.":
-    "Once the direction is right, you hand it back to Claude Code, and that is where it gets built. Still an early preview.",
+"Die Fläche landet als Artifact auf claude.ai. Stimmt die Richtung, baut Claude Code sie Dir.":
+    "The canvas lands as an artifact on claude.ai. Once the direction is right, Claude Code builds it for you.",
 "beschreiben": "describe it",
 "Entwürfe ansehen": "look at drafts",
 "selbst nachziehen": "adjust it yourself",
 "bauen lassen": "have it built",
 "mehrere Vorschläge nebeneinander": "several proposals side by side",
 "anklicken statt beschreiben": "click instead of describe",
-"noch in der Erprobung – kann sich ändern": "still an early preview – may change",
+"landet als Artifact auf claude.ai – zum Teilen": "lands as an artifact on claude.ai – ready to share",
 
 # --- Gut fragen ---
 "Und wie sage ich es am besten?": "And how do I best put it?",
