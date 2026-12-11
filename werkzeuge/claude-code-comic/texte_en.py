@@ -14,7 +14,7 @@ line-break hints and are usually not needed in English.
 TEXTE = {
 
 # --- Desktop (13.11.2026: Chat und Cowork sind eins) ---
-"Chat · Cowork": "Chat · Cowork",
+"Chat": "Chat",
 
 
 # --- Titelseite ---
@@ -32,6 +32,8 @@ TEXTE = {
 "Memory": "Memory",
 "Checkpoints": "Checkpoints",
 "Cowork": "Cowork",
+"Arbeiten lassen": "Letting it work",
+"Geplante Aufgaben": "Scheduled tasks",
 "Routinen": "Routines",
 "Plan-Modus": "Plan mode",
 "/loop": "/loop",
@@ -277,8 +279,8 @@ TEXTE = {
 
 # --- Desktop: drei Reiter ---
 "Es gibt das alles auch zum Anklicken?": "Is there a version of all this to click on?",
-"Ja. In der Claude-App für den Rechner sind <b>Chat</b> und <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.":
-    "Yes. In the Claude desktop app, <b>Chat</b> and <b>Cowork</b> are now one – talk or let it work, in the same conversation. Next to it sits the <b>Code</b> tab: Claude Code with a user interface.",
+"Ja. In der Claude-App für den Rechner sind <b>Chat</b> und das frühere <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.":
+    "Yes. In the Claude desktop app, <b>Chat</b> and what used to be <b>Cowork</b> are now one – talk or let it work, in the same conversation. Next to it sits the <b>Code</b> tab: Claude Code with a user interface.",
 "Es gibt sie für Mac und Windows, für Linux als Beta.":
     "It is available for Mac and Windows, and as a beta for Linux.",
 "Chat": "Chat",
@@ -309,12 +311,12 @@ TEXTE = {
 "alles in einem Fenster": "everything in one window",
 
 # --- Cowork ---
-"Und was ist dann Cowork?": "So what is Cowork, then?",
+"Und was heißt dann „arbeiten lassen“?": "So what does &#8220;letting it work&#8221; mean?",
 "Du gibst Ordner frei, beschreibst das Ziel, und Claude arbeitet los: Tabellen mit echten Formeln, Präsentationen, fertige Dokumente.":
     "You share folders, describe the goal, and Claude gets going: spreadsheets with real formulas, presentations, finished documents.",
 "Deine Ordner": "Your folders",
 "Deine Zugänge": "Your accounts",
-"COWORK": "COWORK",
+"ARBEITEN LASSEN": "LETTING IT WORK",
 "Tabelle": "Spreadsheet",
 "Präsentation": "Presentation",
 "Bericht": "Report",
@@ -328,12 +330,10 @@ TEXTE = {
 "Notizen &#8594; Bericht": "Notes &#8594; report",
 "Ablage aufräumen": "Tidy up the filing",
 "und wenn nötig direkt im Browser": "and in the browser if that&#8217;s what it takes",
-"Fragt jedes Mal<span class=\"chip-sub\">Du nickst alles ab</span>":
-    "Asks every time<span class=\"chip-sub\">you approve everything</span>",
-"Entscheidet selbst<span class=\"chip-sub\">mit Sicherheitsnetz</span>":
-    "Decides for itself<span class=\"chip-sub\">with a safety net</span>",
-"Macht einfach<span class=\"chip-sub\">ohne Rückfrage</span>":
-    "Just gets on with it<span class=\"chip-sub\">without asking</span>",
+"Manuell<span class=\"chip-sub\">fragt, bevor es handelt</span>":
+    "Manual<span class=\"chip-sub\">asks before it acts</span>",
+"Automatisch<span class=\"chip-sub\">prüft vor den meisten Schritten</span>":
+    "Automatic<span class=\"chip-sub\">checks before most steps</span>",
 
 # --- Cowork oder Code ---
 "Wann nehme ich denn was?": "When do I use which?",
@@ -550,8 +550,8 @@ TEXTE = {
 # --- Cowork und die drei Stufen (neu gefasst 18.08.2026) ---
 "Dieselbe Technik wie Claude Code – nur in der ganz normalen Claude-App, ohne Einrichten. Heute steckt es in jedem Gespräch.":
     "The same machinery as Claude Code – only in the ordinary Claude app, with nothing to set up. Today it is part of every conversation.",
-"Die Frage ist immer, wie weit Claude an Deine Sachen darf. Cowork bekommt einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.":
-    "The question is always how far Claude may go into your things. Cowork gets individual folders, runs sealed off and needs no setting up.",
+"Die Frage ist immer, wie weit Claude an Deine Sachen darf. Beim Arbeiten lassen bekommt Claude einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.":
+    "The question is always how far Claude may go into your things. When you let it work, Claude gets individual folders, runs sealed off and needs no setting up.",
 "Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Hooks, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist.":
     "Claude Code gets the whole machine. Here you build it tools of your own – hooks, scripts, whole services – that keep running when you are away.",
 "<b>1 · Im Gespräch</b><span>nichts einzurichten – Du lädst hoch, Du lädst herunter</span>":
@@ -560,10 +560,10 @@ TEXTE = {
     "<b>2 · Letting it work</b><span>formerly Cowork: Claude works in your folders</span>",
 "<b>3 · Claude Code</b><span>hier bist Du: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich</span>":
     "<b>3 · Claude Code</b><span>you are here: the whole machine, your own tools, runs without you</span>",
-"erledigen lassen → Cowork · Werkzeuge bauen, die von allein laufen → Code":
-    "getting things done → Cowork · building tools that run by themselves → Code",
-"<b>Cowork</b> &#8211; dasselbe in Deinen Ordnern, ohne Terminal":
-    "<b>Cowork</b> &#8211; the same inside your folders, without a terminal",
+"erledigen lassen → Stufe 2 · Werkzeuge bauen, die von allein laufen → Code":
+    "getting things done → level 2 · building tools that run by themselves → Code",
+"<b>Arbeiten lassen</b> &#8211; früher Cowork, Deine Ordner ohne Terminal":
+    "<b>Letting it work</b> &#8211; formerly Cowork, your folders without a terminal",
 }
 
 # Seitentitel und Sprachkennung des Dokuments.

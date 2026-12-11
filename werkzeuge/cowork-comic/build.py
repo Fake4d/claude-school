@@ -441,7 +441,7 @@ panel("Fazit",
 <div class="fin-line"><b>Vom Handy</b> &#8211; Aufgabe tippen, läuft in der Cloud weiter</div>
 <div class="fin-line"><b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit Gedächtnis</div>
 <div class="fin-line"><b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Plugins“</div>
-<div class="fin-line"><b>Berechtigungen</b> &#8211; drei Stufen, Du bestimmst</div>
+<div class="fin-line"><b>Berechtigungen</b> &#8211; zwei Stufen, Du bestimmst</div>
 <div class="fin-line"><b>Nach Zeitplan</b> &#8211; unter „Scheduled“, läuft in der Cloud</div>
 <div class="fin-line"><b>Vorsicht</b> &#8211; fremde Inhalte, Finanzen, Zugangsdaten</div>
 <div class="fin-line"><b>Die drei Stufen</b> &#8211; wie weit Claude an Deine Sachen darf</div>

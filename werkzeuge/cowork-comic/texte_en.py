@@ -347,8 +347,8 @@ TEXTE = {
     "<b>Projects</b> &#8211; separate workspaces with a memory",
 "<b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Plugins“":
     "<b>Connections</b> &#8211; Drive, Slack and more under &#8220;Plugins&#8221;",
-"<b>Berechtigungen</b> &#8211; drei Stufen, Du bestimmst":
-    "<b>Permissions</b> &#8211; three levels, you decide",
+"<b>Berechtigungen</b> &#8211; zwei Stufen, Du bestimmst":
+    "<b>Permissions</b> &#8211; two levels, you decide",
 "<b>Nach Zeitplan</b> &#8211; unter „Scheduled“, läuft in der Cloud":
     "<b>On a schedule</b> &#8211; under &#8220;Scheduled&#8221;, runs in the cloud",
 "<b>Vorsicht</b> &#8211; fremde Inhalte, Finanzen, Zugangsdaten":

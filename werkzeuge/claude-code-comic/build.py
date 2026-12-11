@@ -160,7 +160,7 @@ panel(
     {chip("CLAUDE.md","blue")}{chip("Skills","red")}{chip("Plugins","orange")}
     {chip("MCP","green")}{chip("Hooks","blue")}{chip("Subagents","red")}
     {chip("/Commands","orange")}{chip("Memory","green")}{chip("Checkpoints","blue")}
-    {chip("Cowork","green")}{chip("Routinen","red")}{chip("Plan-Modus","orange")}{chip("/loop","blue")}
+    {chip("Arbeiten lassen","green")}{chip("Geplante Aufgaben","red")}{chip("Plan-Modus","orange")}{chip("/loop","blue")}
   </div>
   <div class="right-of-stage">
     <div class="bubble b-tail-r">Komm, ich erklär&#8217;s dir.</div>
@@ -400,10 +400,10 @@ panel("Überall",
 # --- Desktop: drei Reiter ---
 panel("Desktop",
   "Es gibt das alles auch zum Anklicken?",
-  ["Ja. In der Claude-App für den Rechner sind <b>Chat</b> und <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.",
+  ["Ja. In der Claude-App für den Rechner sind <b>Chat</b> und das frühere <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.",
    "Es gibt sie für Mac und Windows, für Linux als Beta."],
   breit(human("think",0.78), bean("right",0.78),
-    '<div class="tabs"><div class="tab">Chat · Cowork</div><div class="tab on">Code</div></div>',
+    '<div class="tabs"><div class="tab">Chat</div><div class="tab on">Code</div></div>',
     f'''<div class="mini-row">
 {chip("Reden","blue",sub="Fragen, Entwürfe, Ideen")}
 {chip("Arbeiten lassen","green",sub="Dokumente und Ordner")}
@@ -440,13 +440,13 @@ panel("Großer Umbau",
 
 # --- Cowork: was ist das ---
 panel("Cowork",
-  "Und was ist dann Cowork?",
+  "Und was heißt dann „arbeiten lassen“?",
   ["Dieselbe Technik wie Claude Code – nur in der ganz normalen Claude-App, ohne Einrichten. Heute steckt es in jedem Gespräch.",
    "Du gibst Ordner frei, beschreibst das Ziel, und Claude arbeitet los: Tabellen mit echten Formeln, Präsentationen, fertige Dokumente."],
   breit(human("think",0.78), bean("right",0.78),
     f'''<div class="mini-row">{chip("Deine Ordner","blue")}{chip("Deine Zugänge","blue")}</div>''',
     AD,
-    f'''{chip("COWORK","green",big=True)}''',
+    f'''{chip("ARBEITEN LASSEN","green",big=True)}''',
     AD,
     f'''<div class="mini-row">{doc("Tabelle","green",3)}{doc("Präsentation","orange",3)}{doc("Bericht","blue",3)}</div>'''))
 
@@ -460,14 +460,13 @@ panel("Cowork konkret",
 {chip("Belege &#8594; Abrechnung","green")}{chip("Notizen &#8594; Bericht","orange")}{chip("Ablage aufräumen","blue")}</div>''',
     '<div class="cap">und wenn nötig direkt im Browser</div>',
     f'''<div class="mini-row">
-{chip("Fragt jedes Mal","blue",sub="Du nickst alles ab")}
-{chip("Entscheidet selbst","green",sub="mit Sicherheitsnetz")}
-{chip("Macht einfach","orange",sub="ohne Rückfrage")}</div>'''))
+{chip("Manuell","blue",sub="fragt, bevor es handelt")}
+{chip("Automatisch","green",sub="prüft vor den meisten Schritten")}</div>'''))
 
 # --- Cowork oder Code ---
 panel("Die drei Stufen",
   "Wann nehme ich denn was?",
-  ["Die Frage ist immer, wie weit Claude an Deine Sachen darf. Cowork bekommt einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.",
+  ["Die Frage ist immer, wie weit Claude an Deine Sachen darf. Beim Arbeiten lassen bekommt Claude einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.",
    "Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Hooks, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist."],
   breit(human("think",0.78), bean("point",0.78),
     f'''<div class="ladder">
@@ -475,7 +474,7 @@ panel("Die drei Stufen",
 <div class="rung c-green"><b>2 · Arbeiten lassen</b><span>früher Cowork: Claude arbeitet in Deinen Ordnern</span></div>
 <div class="rung c-orange"><b>3 · Claude Code</b><span>hier bist Du: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich</span></div>
 </div>''',
-    '<div class="cap c-blue">erledigen lassen → Cowork · Werkzeuge bauen, die von allein laufen → Code</div>'))
+    '<div class="cap c-blue">erledigen lassen → Stufe 2 · Werkzeuge bauen, die von allein laufen → Code</div>'))
 
 # --- Routinen ---
 panel("Routinen",
@@ -625,7 +624,7 @@ panel("Fazit",
 <div class="fin-line"><b>Subagents</b> &#8211; Helfer mit eigenem Kopf</div>
 <div class="fin-line"><b>Kontextfenster</b> &#8211; das Arbeitsgedächtnis</div>
 <div class="fin-line"><b>Checkpoints &amp; Memory</b> &#8211; zurückspulen und behalten</div>
-<div class="fin-line"><b>Cowork</b> &#8211; dasselbe in Deinen Ordnern, ohne Terminal</div>
+<div class="fin-line"><b>Arbeiten lassen</b> &#8211; früher Cowork, Deine Ordner ohne Terminal</div>
 <div class="fin-line"><b>Geplante Aufgaben</b> &#8211; laufen nach Plan in der Cloud</div>
 <div class="fin-line"><b>Berechtigungen</b> &#8211; heute automatisch, jederzeit strenger</div>
 <div class="fin-line"><b>Denkaufwand</b> &#8211; wie gründlich gearbeitet werden soll</div>
