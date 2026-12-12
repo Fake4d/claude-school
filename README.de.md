@@ -27,7 +27,7 @@ Leiter: es vertieft nur ein einzelnes Thema (`/loop` im Dauerbetrieb).
 
 Die **Befehlsreferenz** ist nicht abgeschrieben, sondern direkt aus der installierten
 Fassung ausgelesen: `claude --help`, die Hilfe jedes Unterbefehls und die
-Befehlsdefinitionen im Programm selbst. Stand: Version 2.1.341 — 67 Optionen,
+Befehlsdefinitionen im Programm selbst. Stand: Version 2.1.346 — 67 Optionen,
 141 verfügbare Slash-Befehle, 3 angelegt aber abgeschaltet. Ein Zeitplan-Auftrag hält
 sie bei jeder neuen Programmfassung von selbst aktuell.
 

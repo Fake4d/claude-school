@@ -215,7 +215,7 @@ SLASH = {
 "radio": "Lo-Fi-Radio einschalten.",
 "rate-limit-options": "Möglichkeiten anzeigen, wenn das Nutzungslimit erreicht ist.",
 "recap": "Einzeilige Zusammenfassung der Sitzung erzeugen.",
-"release-notes": "Neuerungen der Versionen anzeigen.",
+"changelog": "Neuerungen seit dem letzten Update anzeigen, durchsuchbar.",
 "reload-plugins": "Ausstehende Plugin-Änderungen übernehmen.",
 "reload-skills": "Neu hinzugekommene oder geänderte Skills einlesen.",
 "remote-control": "Sitzung vom Handy oder von claude.ai aus steuern.",

@@ -219,7 +219,7 @@ SLASH = {
 "radio": "Turn on the lo-fi radio.",
 "rate-limit-options": "Show the options once the usage limit is reached.",
 "recap": "Produce a one-line summary of the session.",
-"release-notes": "Show what is new in each version.",
+"changelog": "Show what is new since your last update, searchable.",
 "reload-plugins": "Apply pending plugin changes.",
 "reload-skills": "Read in newly added or changed skills.",
 "remote-control": "Drive the session from your phone or from claude.ai.",

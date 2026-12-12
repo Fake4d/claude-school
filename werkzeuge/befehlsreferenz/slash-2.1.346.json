@@ -184,6 +184,18 @@
   "verfuegbar": true
  },
  {
+  "name": "changelog",
+  "typ": "local-jsx",
+  "desc": "View release notes",
+  "variabel": false,
+  "hint": "",
+  "aliases": [
+   "release-notes"
+  ],
+  "enabled": "true",
+  "verfuegbar": true
+ },
+ {
   "name": "chrome",
   "typ": "local-jsx",
   "desc": "Open Claude in Chrome settings",
@@ -945,16 +957,6 @@
   "name": "recap",
   "typ": "local",
   "desc": "Generate a one-line session recap now",
-  "variabel": false,
-  "hint": "",
-  "aliases": [],
-  "enabled": "true",
-  "verfuegbar": true
- },
- {
-  "name": "release-notes",
-  "typ": "local-jsx",
-  "desc": "View release notes",
   "variabel": false,
   "hint": "",
   "aliases": [],
