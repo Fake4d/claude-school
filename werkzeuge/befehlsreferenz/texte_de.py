@@ -218,7 +218,7 @@ SLASH = {
 "changelog": "Neuerungen seit dem letzten Update anzeigen, durchsuchbar.",
 "reload-plugins": "Ausstehende Plugin-Änderungen übernehmen.",
 "reload-skills": "Neu hinzugekommene oder geänderte Skills einlesen.",
-"remote-control": "Sitzung vom Handy oder von claude.ai aus steuern.",
+"remote-control": "Sitzung vom Handy oder von claude.ai aus steuern. Mit Nachricht: einschalten und die Nachricht an Claude schicken; „off“ schaltet ab.",
 "remote-env": "Standardumgebung für Cloud-Agenten wählen.",
 "rename": "Die Unterhaltung umbenennen.",
 "resume": "Frühere Unterhaltung fortsetzen.",
