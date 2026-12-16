@@ -7,17 +7,19 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>kleine Runde – ein Befehl versteht ein neues Argument.</b></p>
+<p>Gegenüber {vorg}: <b>kleine Runde – ein neuer Slash-Befehl und ein umformulierter Optionstext.</b></p>
 <ul>
-<li><code>/remote-control</code> nimmt jetzt eine Nachricht statt eines Sitzungsnamens: <code>/remote-control &lt;Nachricht&gt;</code> schaltet Remote Control ein und schickt die Nachricht an Claude, <code>/remote-control off</code> schaltet es ab. Umbenennen geht über <code>/rename</code>.</li>
-<li>Kommandozeilen-Optionen und Unterbefehle unverändert. Alle übrigen Slash-Befehle unverändert – weiterhin 144, davon 3 abgeschaltet.</li>
+<li>Neu: <code>/buddy</code>. Die Referenz führt ihn jetzt mit auf.</li>
+<li>Die Beschreibung von <code>--allow-account-switch</code> ist umformuliert: Beim Fortsetzen darf nun „deine aktuelle Anmeldung“ statt „dein claude.ai-Konto“ eine Sitzung weiterführen, die mit einem anderen Konto oder einem API-Schlüssel begonnen wurde (gilt weiterhin nur mit <code>--print</code>).</li>
+<li>Unterbefehle unverändert. Alle übrigen Slash-Befehle unverändert, keiner weggefallen – jetzt 145 statt 144.</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>a small round – one command takes a new argument.</b></p>
+<p>Compared with {vorg}: <b>a small round – one new slash command and a reworded option text.</b></p>
 <ul>
-<li><code>/remote-control</code> now takes a message instead of a session name: <code>/remote-control &lt;message&gt;</code> turns Remote Control on and sends the message to Claude, <code>/remote-control off</code> turns it off. To rename the session, use <code>/rename</code>.</li>
-<li>Command-line options and subcommands unchanged. All other slash commands unchanged – still 144, of which 3 are switched off.</li>
+<li>New: <code>/buddy</code>. The reference now lists it.</li>
+<li>The description of <code>--allow-account-switch</code> is reworded: when resuming, “your current sign-in” rather than “your claude.ai account” can now continue a session started with another account or an API key (still only works with <code>--print</code>).</li>
+<li>Subcommands unchanged. All other slash commands unchanged, none removed – now 145 instead of 144.</li>
 </ul>
 """

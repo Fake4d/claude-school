@@ -15,10 +15,10 @@ Options:
                                         holds one (e.g. '{"reviewer":
                                         {"description": "Reviews code",
                                         "prompt": "You are a code reviewer"}}')
-  --allow-account-switch                When resuming, let your claude.ai
-                                        account continue a session that was
-                                        started with another account or an API
-                                        key (only works with --print)
+  --allow-account-switch                When resuming, let your current sign-in
+                                        continue a session that was started with
+                                        another account or an API key (only
+                                        works with --print)
   --allow-dangerously-skip-permissions  Enable bypassing all permission checks
                                         as an option, without it being enabled
                                         by default. Recommended only for

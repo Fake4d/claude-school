@@ -162,6 +162,16 @@
   "verfuegbar": true
  },
  {
+  "name": "buddy",
+  "typ": "laufzeit",
+  "desc": "See your buddies and pick one to sit by the prompt",
+  "variabel": false,
+  "hint": "",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "bug",
   "typ": "local-jsx",
   "desc": "Report a bug or share your session",

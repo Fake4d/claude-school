@@ -220,6 +220,7 @@ SLASH = {
 "reload-skills": "Neu hinzugekommene oder geänderte Skills einlesen.",
 "remote-control": "Sitzung vom Handy oder von claude.ai aus steuern. Mit Nachricht: einschalten und die Nachricht an Claude schicken; „off“ schaltet ab.",
 "remote-env": "Standardumgebung für Cloud-Agenten wählen.",
+"buddy": "Deine Begleiter ansehen und einen auswählen, der neben der Eingabezeile sitzt.",
 "rename": "Die Unterhaltung umbenennen.",
 "resume": "Frühere Unterhaltung fortsetzen.",
 "rewind": "Code und/oder Unterhaltung auf einen früheren Stand zurücksetzen.",

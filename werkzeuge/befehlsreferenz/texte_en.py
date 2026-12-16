@@ -224,6 +224,7 @@ SLASH = {
 "reload-skills": "Read in newly added or changed skills.",
 "remote-control": "Drive the session from your phone or from claude.ai. With a message: turn it on and send the message to Claude; “off” turns it off.",
 "remote-env": "Choose the default environment for cloud agents.",
+"buddy": "See your buddies and pick one to sit by the prompt.",
 "rename": "Rename the conversation.",
 "resume": "Continue an earlier conversation.",
 "rewind": "Roll code and/or conversation back to an earlier state.",
