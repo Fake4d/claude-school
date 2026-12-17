@@ -413,36 +413,6 @@
   "verfuegbar": true
  },
  {
-  "name": "design-consent",
-  "typ": "local",
-  "desc": "Grant Claude agent access to your Design projects",
-  "variabel": false,
-  "hint": "",
-  "aliases": [],
-  "enabled": "kse()",
-  "verfuegbar": true
- },
- {
-  "name": "design-login",
-  "typ": "local-jsx",
-  "desc": "Authorize design-system access for /design-sync with your claude.ai account",
-  "variabel": false,
-  "hint": "",
-  "aliases": [],
-  "enabled": "kse()",
-  "verfuegbar": true
- },
- {
-  "name": "design-revoke",
-  "typ": "local",
-  "desc": "Revoke Claude agent access to your Design projects",
-  "variabel": false,
-  "hint": "",
-  "aliases": [],
-  "enabled": "kse()",
-  "verfuegbar": true
- },
- {
   "name": "design-sync",
   "typ": "registriert",
   "desc": "Sync a React design system to Claude Design. Bundles the real component code (from Storybook or a bare package) and uploads it. Use when the user runs /design-sync or says \"sync my design system to Claude Design.\"",
@@ -1450,9 +1420,9 @@
  {
   "name": "voice",
   "typ": "local",
-  "desc": "Toggle voice mode",
+  "desc": "Toggle voice mode, or call Claude",
   "variabel": false,
-  "hint": "[hold|tap|off]",
+  "hint": "[hold|tap|off|call|hangup|mute|unmute]",
   "aliases": [],
   "enabled": "true",
   "verfuegbar": true

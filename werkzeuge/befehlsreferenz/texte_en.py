@@ -261,7 +261,7 @@ SLASH = {
 "usage": "Show the session's cost, usage and activity.",
 "usage-credits": "Set up credits or ask your administrator for them.",
 "version": "Show the version of this session.",
-"voice": "Toggle voice mode.",
+"voice": "Toggle voice mode, or call Claude.",
 "web-setup": "Connect Claude Code on the web with your GitHub account.",
 "wellbeing": "Set up break reminders and quiet hours.",
 "workflow-launch-exec": "Execute a workflow triggered by the server.",

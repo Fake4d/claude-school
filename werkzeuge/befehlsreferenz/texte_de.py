@@ -257,7 +257,7 @@ SLASH = {
 "usage": "Kosten der Sitzung, Verbrauch und Aktivität anzeigen.",
 "usage-credits": "Guthaben einrichten oder beim Administrator anfragen.",
 "version": "Version dieser Sitzung anzeigen.",
-"voice": "Sprachmodus umschalten.",
+"voice": "Sprachmodus umschalten oder Claude anrufen.",
 "web-setup": "Claude Code im Web mit dem GitHub-Konto verbinden.",
 "wellbeing": "Pausenerinnerungen und Ruhezeiten einstellen.",
 "workflow-launch-exec": "Vom Server angestoßenen Arbeitsablauf ausführen.",
