@@ -232,8 +232,9 @@ Options:
                                         to load (user, project, local).
   --settings <file-or-json>             Settings file or JSON string to load
                                         more settings from
-  --strict-mcp-config                   Only use MCP servers from --mcp-config,
-                                        ignoring all other MCP configurations
+  --strict-mcp-config                   Only use built-in MCP servers and those
+                                        from --mcp-config, ignoring all other
+                                        MCP configurations
   --system-prompt <prompt>              System prompt to use for the session
   --system-prompt-snapshot <on|off>     Record the system prompt once per
                                         conversation and reuse it verbatim on

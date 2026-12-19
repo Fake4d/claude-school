@@ -7,21 +7,21 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>drei Design-Befehle sind weggefallen, und <code>/voice</code> kann jetzt telefonieren.</b></p>
+<p>Gegenüber {vorg}: <b><code>/ultraplan</code> ist weggefallen, und <code>/code-review</code> zeigt einen kürzeren Hinweis.</b></p>
 <ul>
-<li>Weggefallen: <code>/design-consent</code>, <code>/design-login</code> und <code>/design-revoke</code>. Sie waren schon vorher ausgeblendet; ihre Texte stehen nicht mehr im Programm. Im Changelog ist der Wegfall nicht erwähnt. <code>/design</code> und <code>/design-sync</code> bleiben.</li>
-<li><code>/voice</code> heißt jetzt „Sprachmodus umschalten oder Claude anrufen“. Zu <code>hold</code>, <code>tap</code> und <code>off</code> kommen die Argumente <code>call</code>, <code>hangup</code>, <code>mute</code> und <code>unmute</code>.</li>
-<li><code>claude mcp list</code> nimmt laut Hilfe jetzt Optionen an (<code>list [options]</code>). Welche das sind, verrät die Übersichtshilfe nicht.</li>
-<li>Startoptionen unverändert, keine neuen Slash-Befehle – jetzt 142 statt 145.</li>
+<li>Weggefallen: <code>/ultraplan</code>. Sein Text steht nicht mehr im Programm, nur noch interne Reste. Im Changelog ist der Wegfall nicht erwähnt.</li>
+<li><code>/code-review</code> zeigt beim Tippen nur noch Stufe und Ziel an (<code>[low|…|ultra] [&lt;pr#&gt;|&lt;branch&gt;|&lt;path&gt;]</code>). Die Schalter <code>--fix</code>, <code>--comment</code>, <code>--include-nits</code>, <code>--include-pre-existing</code> und <code>--max-findings</code> stehen weiter im Programm. Neu ist <code>--stack</code>: Es prüft einen Branch zusammen mit den Branches, auf denen er aufbaut.</li>
+<li><code>--strict-mcp-config</code> lässt jetzt auch die eingebauten MCP-Server zu, nicht nur die aus <code>--mcp-config</code>.</li>
+<li>Keine neuen Slash-Befehle – jetzt 141 statt 142.</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b>three design commands are gone, and <code>/voice</code> can now make calls.</b></p>
+<p>Compared with {vorg}: <b><code>/ultraplan</code> is gone, and <code>/code-review</code> shows a shorter hint.</b></p>
 <ul>
-<li>Removed: <code>/design-consent</code>, <code>/design-login</code> and <code>/design-revoke</code>. They were already hidden before; their texts are no longer in the program. The changelog does not mention the removal. <code>/design</code> and <code>/design-sync</code> remain.</li>
-<li><code>/voice</code> now reads “Toggle voice mode, or call Claude”. Besides <code>hold</code>, <code>tap</code> and <code>off</code> it takes the arguments <code>call</code>, <code>hangup</code>, <code>mute</code> and <code>unmute</code>.</li>
-<li><code>claude mcp list</code> now accepts options according to the help (<code>list [options]</code>). The overview help does not say which.</li>
-<li>Startup options unchanged, no new slash commands – now 142 instead of 145.</li>
+<li>Removed: <code>/ultraplan</code>. Its text is no longer in the program, only internal leftovers. The changelog does not mention the removal.</li>
+<li><code>/code-review</code> now only shows level and target while typing (<code>[low|…|ultra] [&lt;pr#&gt;|&lt;branch&gt;|&lt;path&gt;]</code>). The switches <code>--fix</code>, <code>--comment</code>, <code>--include-nits</code>, <code>--include-pre-existing</code> and <code>--max-findings</code> are still in the program. New is <code>--stack</code>: it reviews a branch together with the branches it is stacked on.</li>
+<li><code>--strict-mcp-config</code> now also allows the built-in MCP servers, not only those from <code>--mcp-config</code>.</li>
+<li>No new slash commands – now 141 instead of 142.</li>
 </ul>
 """

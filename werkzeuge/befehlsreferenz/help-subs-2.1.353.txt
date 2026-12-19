@@ -49,8 +49,8 @@ Options:
                                         to load (user, project, local).
   --settings <file-or-json>             Settings file or JSON string to apply to
                                         the agent view and dispatched sessions
-  --strict-mcp-config                   Only use MCP servers from --mcp-config
-                                        in dispatched sessions
+  --strict-mcp-config                   Only use built-in MCP servers and those
+                                        from --mcp-config in dispatched sessions
 
 ########## attach ##########
 Usage: claude attach <id|name>
