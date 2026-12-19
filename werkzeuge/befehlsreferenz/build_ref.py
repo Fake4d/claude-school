@@ -14,8 +14,8 @@ import json, pathlib, datetime, re, sys
 import texte_de, texte_en, aenderungen
 
 VERSION = "2.1.353"
-VORGAENGER = "2.1.348"
-VORGAENGER_DATUM = datetime.date(2026, 12, 16)   # Erscheinungstag der Vorfassung
+VORGAENGER = "2.1.351"
+VORGAENGER_DATUM = datetime.date(2026, 12, 17)   # Erscheinungstag der Vorfassung
 HERE = pathlib.Path(__file__).parent
 
 # Sprachkennung -> (Textmodul, Änderungskasten, Dateiname ohne Endung)
