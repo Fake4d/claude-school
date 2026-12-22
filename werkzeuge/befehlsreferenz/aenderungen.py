@@ -7,21 +7,21 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b><code>/ultraplan</code> ist weggefallen, und <code>/code-review</code> zeigt einen kürzeren Hinweis.</b></p>
+<p>Gegenüber {vorg}: <b>Neu ist <code>/letter</code>. Zwei Artifact-Befehle stehen nicht mehr in jedem Menü.</b></p>
 <ul>
-<li>Weggefallen: <code>/ultraplan</code>. Sein Text steht nicht mehr im Programm, nur noch interne Reste. Im Changelog ist der Wegfall nicht erwähnt.</li>
-<li><code>/code-review</code> zeigt beim Tippen nur noch Stufe und Ziel an (<code>[low|…|ultra] [&lt;pr#&gt;|&lt;branch&gt;|&lt;path&gt;]</code>). Die Schalter <code>--fix</code>, <code>--comment</code>, <code>--include-nits</code>, <code>--include-pre-existing</code> und <code>--max-findings</code> stehen weiter im Programm. Neu ist <code>--stack</code>: Es prüft einen Branch zusammen mit den Branches, auf denen er aufbaut.</li>
-<li><code>--strict-mcp-config</code> lässt jetzt auch die eingebauten MCP-Server zu, nicht nur die aus <code>--mcp-config</code>.</li>
-<li>Keine neuen Slash-Befehle – jetzt 141 statt 142.</li>
+<li>Neu: <code>/letter</code> öffnet deinen Brief vom Claude-Code-Team. Im Changelog ist der Befehl nicht erwähnt.</li>
+<li><code>/artifact-capabilities</code> und <code>/artifact-diagramming</code> fehlen im Menü der geprüften Installation. Das Programm verweist aber weiter auf beide, und der Changelog nennt keinen Wegfall. Deshalb bleiben sie in dieser Liste.</li>
+<li>Laut Changelog sind Opus 5.6 und Sonnet 5.6 jetzt in den meisten Tarifen der Standard ihrer Modellreihe.</li>
+<li>Optionen und Unterbefehle sind unverändert – jetzt 142 statt 141 Slash-Befehle.</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b><code>/ultraplan</code> is gone, and <code>/code-review</code> shows a shorter hint.</b></p>
+<p>Compared with {vorg}: <b><code>/letter</code> is new. Two Artifact commands no longer appear in every menu.</b></p>
 <ul>
-<li>Removed: <code>/ultraplan</code>. Its text is no longer in the program, only internal leftovers. The changelog does not mention the removal.</li>
-<li><code>/code-review</code> now only shows level and target while typing (<code>[low|…|ultra] [&lt;pr#&gt;|&lt;branch&gt;|&lt;path&gt;]</code>). The switches <code>--fix</code>, <code>--comment</code>, <code>--include-nits</code>, <code>--include-pre-existing</code> and <code>--max-findings</code> are still in the program. New is <code>--stack</code>: it reviews a branch together with the branches it is stacked on.</li>
-<li><code>--strict-mcp-config</code> now also allows the built-in MCP servers, not only those from <code>--mcp-config</code>.</li>
-<li>No new slash commands – now 141 instead of 142.</li>
+<li>New: <code>/letter</code> opens your letter from the Claude Code team. The changelog does not mention the command.</li>
+<li><code>/artifact-capabilities</code> and <code>/artifact-diagramming</code> are missing from the menu of the installation checked. The program still refers to both, though, and the changelog mentions no removal. That is why they stay in this list.</li>
+<li>According to the changelog, Opus 5.6 and Sonnet 5.6 are now the default of their model family on most plans.</li>
+<li>Options and subcommands are unchanged – now 142 slash commands instead of 141.</li>
 </ul>
 """

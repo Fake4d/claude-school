@@ -689,6 +689,16 @@
   "verfuegbar": true
  },
  {
+  "name": "letter",
+  "typ": "laufzeit",
+  "desc": "Open your letter from the Claude Code team",
+  "variabel": false,
+  "hint": "",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "limit-reset",
   "typ": "local-jsx",
   "desc": "Reset your 5-hour limit now and keep working; once a week, still counts toward your weekly limit",
