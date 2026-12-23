@@ -138,8 +138,9 @@ AD = '<div class="arw">&#8595;</div>'
 # ------------------------------------------------------------------ Inhalt ---
 
 P = []
+MARKE = ("", "")   # (Text, Farbe) - steht links oben, bis eine neue gesetzt wird
 def panel(title, q, a, scene, num=True):
-    P.append(dict(title=title, q=q, a=a, scene=scene, num=num))
+    P.append(dict(title=title, q=q, a=a, scene=scene, num=num, marke=MARKE))
 
 # --- 1: Titel ---
 panel(
@@ -199,13 +200,53 @@ panel("Die vier Schleifen",
    "Erst nur die Prüfung, dann die Abbruchbedingung, dann den Auslöser, zuletzt den Auftrag selbst. Mit jeder Stufe schaust du&nbsp;weniger&nbsp;zu."],
   breit(human("think",0.76), bean("point",0.76),
     f'''<div class="chain">{chip("Gespräch","blue",sub="die Prüfung")}{AR}{chip("/goal","orange",sub="die Bedingung")}{AR}{chip("/loop &middot; /schedule","green",sub="der Auslöser")}{AR}{chip("proaktiv","red",sub="der Auftrag")}</div>''',
-    '<div class="cap">Anthropic nennt sie <i>turn-based &middot; goal-based &middot; time-based &middot; proactive</i> &#8211; dieses Heft geht sie der Reihe nach durch</div>'))
+    '<div class="cap">Anthropic nennt sie <i>turn-based &middot; goal-based &middot; time-based &middot; proactive</i> &#8211; erst gehen wir sie der Reihe nach durch, danach kommt das Handwerk</div>'))
+
+MARKE = ("Stufe 1 &middot; Gespräch", "blue")
+
+# --- Stufe 1 ---
+panel("Stufe 1",
+  "Dann fang vorne an. Was ist an einem Gespräch denn schon eine&nbsp;Schleife?",
+  ["Mehr, als man sieht. Du sagst: <i>Behebe den Absturz beim Speichern.</i> Claude liest, ändert, testet &#8211; und dreht noch eine Runde, wenn der Test&nbsp;scheitert.",
+   "Aus der Hand gibst du hier die <b>Prüfung</b>. Je genauer du sagst, wie geprüft wird, desto seltener musst du selbst nachsehen. Den nächsten Schritt sagst weiterhin&nbsp;du."],
+  breit(human("think",0.76), bean("point",0.76),
+    f'''{chip("&#8222;Behebe den Absturz beim Speichern.&#8220;","blue",big=True)}''',
+    AD,
+    f'''<div class="chain">{chip("lesen","blue")}{AR}{chip("ändern","orange")}{AR}{chip("testen","green")}</div>''',
+    '<div class="rewind">&#8635; bis der Test durchläuft</div>',
+    '<div class="cap">an diesem Absturz hangeln wir uns jetzt durch alle vier Stufen</div>'))
+
+MARKE = ("Stufe 2 &middot; /goal", "orange")
+
+# --- 4b ---
+panel("Ralph-Loop",
+  "Und wenn der Absturz nach einer Runde immer noch da&nbsp;ist?",
+  ["Dann schickst du Claude immer wieder los: planen, ausführen, prüfen, von&nbsp;vorn. Das hat sogar einen Namen: <b>Ralph&#8209;Loop</b>.",
+   "Robust, aber roh &#8211; ohne Bremse frisst er Token weiter, auch wenn er längst am&nbsp;Ziel&nbsp;ist. Es fehlt jemand, der sagt: fertig."],
+  breit(human("point",0.76), bean("hips",0.76),
+    f'''<div class="chain">{chip("Planen","blue")}{AR}{chip("Ausführen","orange")}{AR}{chip("Prüfen","green")}</div>''',
+    '<div class="rewind">&#8635; von vorn, bis fertig</div>',
+    f'''{chip("Ralph-Loop","red",big=True)}''',
+    '<div class="cap c-red">robust, aber ohne Bremse teuer im Token-Verbrauch</div>'))
+
+# --- 4c ---
+panel("/goal",
+  "Und diesen Ralph-Loop &#8211; muss ich den selber&nbsp;bauen?",
+  ["Nein, der ist eingebaut, samt Bremse: <code>/goal</code>. Du sagst nicht, <i>wie oft</i> gelaufen wird, sondern <b>woran man merkt, dass es fertig&nbsp;ist</b>.",
+   "Nach jeder Runde liest ein zweites, kleines Modell den Verlauf und fällt ein Urteil: noch nicht, erfüllt, oder gar nicht erreichbar. Nur beim ersten geht es weiter &#8211; das ist die Bremse, die dem Ralph-Loop&nbsp;fehlte."],
+  breit(human("point",0.76), bean("right",0.76),
+    f'''{chip("/goal der Absturz ist weg, alle Tests laufen","blue",sub="oder nach 20 Runden Schluss",big=True)}''',
+    f'''<div class="chain">{chip("Bedingung","blue")}{AR}{chip("Claude arbeitet eine Runde","orange")}{AR}{chip("Prüfer-Modell urteilt","green")}</div>''',
+    '<div class="rewind">&#8635; noch nicht erfüllt</div>',
+    '<div class="cap c-red">der Prüfer liest nur, was Claude selbst gezeigt hat</div>'))
+
+MARKE = ("Stufe 3 &middot; /loop und /schedule", "green")
 
 # --- 4 ---
 panel("Selbst-Pacing",
-  "Muss ich der Schleife jedes Mal sagen, wie oft sie&nbsp;laufen&nbsp;soll?",
-  ["Nicht zwingend. Ohne Zeitangabe wählt Claude den Abstand&nbsp;selbst.",
-   "Kurz, solange sich gerade etwas tut &#8211; länger, wenn Ruhe ist. Genau das macht tagelanges Weiterlaufen erst praktikabel: niemand muss ständig ein Intervall nachjustieren."],
+  "Und wenn morgen der nächste Absturz gemeldet&nbsp;wird?",
+  ["Dann gib auch den <b>Auslöser</b> ab. <code>/loop</code> wiederholt einen Auftrag in deiner Sitzung: <i>Sieh nach, ob neue Abstürze gemeldet&nbsp;sind.</i>",
+   "Den Takt gibst du vor, etwa <code>/loop&nbsp;30m</code> &#8211; oder du lässt ihn weg. Dann wählt Claude selbst: kurz, solange sich etwas tut, länger, wenn Ruhe&nbsp;ist. Das heißt <b>Auto&#8209;Pacing</b>."],
   breit(human("think",0.78), bean("point",0.78),
     f'''<div class="mini-row">
 {chip("viel los","orange",sub="kurzer Abstand")}
@@ -226,27 +267,44 @@ panel("/loop ohne Auftrag",
     '<div class="rewind">&#8635; im eigenen Takt</div>',
     '<div class="cap">eigene Fassung: <b>.claude/loop.md</b> im Projekt</div>'))
 
-# --- 4b ---
-panel("Ralph-Loop",
-  "Diese Schleife, die einfach immer wieder plant, macht, prüft &#8211; hat das auch einen&nbsp;Namen?",
-  ["Ja &#8211; das nennt man einen <b>Ralph&#8209;Loop</b>: planen, ausführen, prüfen, von&nbsp;vorn.",
-   "Robust, aber roh &#8211; ohne Bremse frisst er Token weiter, auch wenn er längst am&nbsp;Ziel&nbsp;ist. Genau dafür gibt's Auto-Pacing, und die Verifikation, die als Nächstes&nbsp;kommt."],
-  breit(human("point",0.76), bean("hips",0.76),
-    f'''<div class="chain">{chip("Planen","blue")}{AR}{chip("Ausführen","orange")}{AR}{chip("Prüfen","green")}</div>''',
-    '<div class="rewind">&#8635; von vorn, bis fertig</div>',
-    f'''{chip("Ralph-Loop","red",big=True)}''',
-    '<div class="cap c-red">robust, aber ohne Bremse teuer im Token-Verbrauch</div>'))
+# --- 7d: wo es laeuft ---
+panel("/schedule",
+  "Das läuft ja alles auf meinem Rechner &#8211; und wenn ich den Laptop&nbsp;zuklappe?",
+  ["Dann ist Schluss. <code>/loop</code> braucht eine laufende Sitzung und endet spätestens nach 30&nbsp;Tagen. <b>Desktop-Aufgaben</b> brauchen die offene App und einen wachen Rechner. <code>/schedule</code> läuft in der Cloud &#8211; dafür ohne deine lokalen&nbsp;Dateien.",
+   "Willst du beides, Dauerbetrieb <b>und</b> eigene Dateien, nimm einen <b>eigenen Server</b>: Ein Zeitplan startet dort <code>claude&nbsp;-p</code>. Um Rechte und Updates kümmerst du dich dann&nbsp;selbst."],
+  f'''<div class="stage-wide three four">
+<div class="half"><div class="half-title">/loop</div>
+{chip("dein Rechner","blue")}{chip("Sitzung läuft","blue")}{chip("ab 1 Minute","blue")}
+<div class="cap c-blue">zum Danebensitzen</div></div>
+<div class="divider"></div>
+<div class="half"><div class="half-title t-orange">Desktop</div>
+{chip("dein Rechner","orange")}{chip("App ist offen","orange")}{chip("ab 1 Minute","orange")}
+<div class="cap c-orange">mit deinen Dateien</div></div>
+<div class="divider"></div>
+<div class="half"><div class="half-title t-green">/schedule</div>
+{chip("in der Cloud","green")}{chip("Laptop ist zu","green")}{chip("ab 1 Stunde","green")}
+<div class="cap c-green">ohne Aufwand</div></div>
+<div class="divider"></div>
+<div class="half"><div class="half-title t-red">Server</div>
+{chip("immer an","red")}{chip("Cron + claude -p","red")}{chip("ab 1 Minute","red")}
+<div class="cap c-red">Anleitung: eigenes Heft</div></div></div>''')
 
-# --- 4c ---
-panel("/goal",
-  "Und diesen Ralph-Loop &#8211; muss ich den selber&nbsp;bauen?",
-  ["Nein, der ist eingebaut: <code>/goal</code>. Du sagst nicht, <i>wie oft</i> gelaufen wird, sondern <b>woran man merkt, dass es fertig&nbsp;ist</b>.",
-   "Nach jeder Runde liest ein zweites, kleines Modell den Verlauf und fällt ein Urteil: noch nicht, erfüllt, oder gar nicht erreichbar. Nur beim ersten geht es weiter &#8211; das ist die Bremse, die dem Ralph-Loop&nbsp;fehlte."],
-  breit(human("point",0.76), bean("right",0.76),
-    f'''{chip("/goal alle Tests laufen durch","blue",sub="oder nach 20 Runden Schluss",big=True)}''',
-    f'''<div class="chain">{chip("Bedingung","blue")}{AR}{chip("Claude arbeitet eine Runde","orange")}{AR}{chip("Prüfer-Modell urteilt","green")}</div>''',
-    '<div class="rewind">&#8635; noch nicht erfüllt</div>',
-    '<div class="cap c-red">der Prüfer liest nur, was Claude selbst gezeigt hat</div>'))
+MARKE = ("Stufe 4 &middot; proaktiv", "red")
+
+# --- 7e ---
+panel("Proaktive Schleife",
+  "Und die vierte Stufe &#8211; was gebe ich da noch&nbsp;ab?",
+  ["Den <b>Auftrag</b> selbst. Eine Uhrzeit, ein Ereignis auf GitHub oder ein Webhook weckt die Routine, und sie sucht sich ihre Arbeit: Welche Abstürze sind neu? Jeden davon nimmt sie sich&nbsp;vor.",
+   "<code>/schedule</code> liefert den Auslöser, <code>/goal</code> das Ziel, der Auto-Modus die Ruhe vor Rückfragen. Jede Aufgabe endet an ihrem Ziel &#8211; die Routine läuft, bis du sie&nbsp;abschaltest."],
+  f'''{human("happy",0.82)}
+<div class="stage-mid">
+<div class="mini-row">{chip("Uhrzeit","blue")}{chip("GitHub","orange")}{chip("Webhook","red")}</div>
+{AD}
+{chip("/schedule + /goal + Auto-Modus","green",big=True)}
+<div class="cap c-green">findet, behebt und meldet Abstürze ohne dich</div></div>
+{bean("thumbs",0.82)}''')
+
+MARKE = ("Das Handwerk", "blue")
 
 # --- 5 ---
 panel("Verifikation",
@@ -271,7 +329,7 @@ panel("Tuning",
 panel("Hill Climbing",
   "Ist das Nachjustieren von eben auch mit der Zeit systematisch, oder rät man da nur&nbsp;rum?",
   ["Systematisch heißt <b>Hill&nbsp;Climbing</b>: man misst die Qualität mit einer festen Prüfliste &#8211; einem&nbsp;Eval &#8211; und schraubt gezielt an der Routine.",
-   "Kein Rätselraten: jede Änderung wird gegen den Eval getestet, nur was wirklich besser abschneidet bleibt&nbsp;drin."],
+   "Kein Rätselraten: jede Änderung wird gegen den Eval getestet, und nur was wirklich besser abschneidet, bleibt&nbsp;drin."],
   breit(human("think",0.76), bean("point",0.76),
     f'''<div class="chain">{chip("Eval definieren","blue")}{AR}{chip("Routine anpassen","orange")}{AR}{chip("gegen Eval testen","green")}</div>''',
     '<div class="rewind">&#8599; Schritt für Schritt bergauf</div>',
@@ -280,7 +338,7 @@ panel("Hill Climbing",
 # --- 7 ---
 panel("Isolation",
   "Laufen da nicht mehrere Schleifen im selben Ordner&nbsp;durcheinander?",
-  ["Nein &#8211; jede Routine arbeitet in ihrer eigenen Arbeitskopie, einem <b>Worktree</b>.",
+  ["Nicht, wenn jede ihre eigene Arbeitskopie bekommt, einen <b>Worktree</b>. In der Cloud startet jeder Lauf mit einer frischen Kopie, auf deinem Rechner stellst du es&nbsp;ein.",
    "So stören sich parallele Läufe nicht gegenseitig, und ein missratener Versuch reißt nicht den Hauptstand mit&nbsp;runter."],
   breit(human("point",0.78), bean("right",0.78),
     f'''{chip("Hauptprojekt","blue",big=True)}
@@ -302,37 +360,6 @@ panel("Squads & Fleets",
 <div class="mini-row">{chip("Planer","blue")}{AR}{chip("Bauer","orange")}{AR}{chip("Prüfer","green")}</div>
 <div class="cap c-green">wenige, mit verteilten Rollen, an einer Aufgabe</div></div></div>''')
 
-# --- 7d ---
-panel("/schedule",
-  "Das läuft ja alles auf meinem Rechner &#8211; und wenn ich den Laptop&nbsp;zuklappe?",
-  ["Dann ist Schluss. <code>/loop</code> braucht eine laufende Claude-Code-Sitzung und endet spätestens nach 30&nbsp;Tagen.",
-   "Dazwischen liegen <b>Desktop-Aufgaben</b>: lokal, mit deinen Dateien, ohne offene Sitzung &#8211; solange die App läuft. Und <code>/schedule</code> schiebt die Routine in die Cloud &#8211; läuft bei zugeklapptem Laptop, dafür ohne lokale&nbsp;Dateien."],
-  f'''<div class="stage-wide three">
-<div class="half"><div class="half-title">/loop</div>
-{chip("dein Rechner","blue")}{chip("Sitzung läuft","blue")}{chip("ab 1 Minute","blue")}
-<div class="cap c-blue">zum Danebensitzen</div></div>
-<div class="divider"></div>
-<div class="half"><div class="half-title t-orange">Desktop</div>
-{chip("dein Rechner","orange")}{chip("App statt Sitzung","orange")}{chip("ab 1 Minute","orange")}
-<div class="cap c-orange">mit deinen Dateien</div></div>
-<div class="divider"></div>
-<div class="half"><div class="half-title t-green">/schedule</div>
-{chip("in der Cloud","green")}{chip("Laptop darf zu sein","green")}{chip("ab 1 Stunde","green")}
-<div class="cap c-green">für Dauerbetrieb</div></div></div>''')
-
-# --- 7e ---
-panel("Proaktive Schleife",
-  "Und die vierte Stufe &#8211; wenn niemand mehr etwas&nbsp;eintippt?",
-  ["Dann startet die Arbeit von selbst: zur Uhrzeit, bei einem Ereignis auf GitHub, oder wenn ein anderes Programm an der Webhook-Adresse&nbsp;anklopft.",
-   "<code>/schedule</code> liefert den Auslöser, <code>/goal</code> das Ziel, die Verifikation die Bremse, der Auto-Modus die Ruhe vor Rückfragen. Jede Aufgabe endet an ihrem Ziel &#8211; die Routine läuft, bis du sie&nbsp;abschaltest."],
-  f'''{human("happy",0.82)}
-<div class="stage-mid">
-<div class="mini-row">{chip("Uhrzeit","blue")}{chip("GitHub","orange")}{chip("Webhook","red")}</div>
-{AD}
-{chip("/schedule + /goal + Verifikation + Auto-Modus","green",big=True)}
-<div class="cap c-green">niemand tippt mehr etwas ein</div></div>
-{bean("thumbs",0.82)}''')
-
 # --- 7c ---
 panel("Harnesses",
   "Auto-Pacing, Verifikation, Tuning, Isolation &#8211; hat dieses ganze Gerüst auch einen&nbsp;Namen?",
@@ -345,6 +372,8 @@ panel("Harnesses",
 {machine("Claude", 210)}
 <div class="cap">alles zusammen: der <b>Harness</b></div></div>
 {bean("right",0.82)}''')
+
+MARKE = ("", "")
 
 # --- 8 ---
 panel("Die Leiter",
@@ -367,19 +396,19 @@ panel("Fazit",
   f'''<div class="finale">
 <div class="fin-figs">{human("happy")}<div class="bulb">&#128161;</div>{bean("thumbs")}</div>
 <div class="fin-box">
-<div class="fin-line"><b>Vier Schleifen</b> &#8211; Prüfung, Bedingung, Auslöser, Auftrag</div>
-<div class="fin-line"><b>/loop</b> &#8211; der Baustein, wiederholt einen Auftrag</div>
-<div class="fin-line"><b>/loop ohne Auftrag</b> &#8211; eingebaute Wartung, eigene per loop.md</div>
-<div class="fin-line"><b>/goal</b> &#8211; die Bedingung statt des Intervalls</div>
-<div class="fin-line"><b>/schedule</b> &#8211; dieselbe Routine in der Cloud</div>
+<div class="fin-line"><b>Gespräch</b> &#8211; Claude prüft sich selbst, du sagst den nächsten Schritt</div>
 <div class="fin-line"><b>Ralph-Loop</b> &#8211; planen, ausführen, prüfen, von vorn</div>
-<div class="fin-line"><b>Auto-Pacing</b> &#8211; Claude wählt den Abstand selbst</div>
+<div class="fin-line"><b>/goal</b> &#8211; die Bedingung statt des nächsten Zurufs</div>
+<div class="fin-line"><b>/loop</b> &#8211; wiederholt einen Auftrag, auf Wunsch im eigenen Takt</div>
+<div class="fin-line"><b>/loop ohne Auftrag</b> &#8211; eingebaute Wartung, eigene per loop.md</div>
+<div class="fin-line"><b>/schedule</b> &#8211; dieselbe Routine in der Cloud</div>
+<div class="fin-line"><b>Eigener Server</b> &#8211; Dauerbetrieb mit deinen Dateien</div>
+<div class="fin-line"><b>Proaktiv</b> &#8211; die Routine findet ihre Arbeit selbst</div>
 <div class="fin-line"><b>Verifikation</b> &#8211; Tests, Review, erst dann ein Vorschlag</div>
 <div class="fin-line"><b>Hill Climbing</b> &#8211; Tuning mit Eval statt Rätselraten</div>
 <div class="fin-line"><b>Worktree-Isolation</b> &#8211; jede Schleife für sich</div>
 <div class="fin-line"><b>Squad / Fleet</b> &#8211; verteilte Rollen oder viele parallel</div>
 <div class="fin-line"><b>Harness</b> &#8211; Werkzeuge, Rechte, Gedächtnis, Ablaufsteuerung</div>
-<div class="fin-line"><b>Proaktiv</b> &#8211; Auslöser, Ziel, Bremse &#8211; ganz ohne dich</div>
 <div class="fin-line"><b>Loop Engineering</b> &#8211; all das als Werkstatt im Dauerbetrieb</div>
 </div></div>''')
 
@@ -403,6 +432,8 @@ for p in P:
         badge = f'<div class="badge">{n}/{total}</div>'
     else:
         badge = ""
+    if p["marke"][0]:
+        badge += f'<div class="marke m-{p["marke"][1]}">{p["marke"][0]}</div>'
     pages.append(f'<section class="page">{badge}{bubbles(p["q"], p["a"])}'
                  f'<div class="scene">{p["scene"]}</div></section>')
 
@@ -423,6 +454,12 @@ html, body {{ margin:0; padding:0; background:#fff; color:#141414;
   display:flex; flex-direction:column; page-break-after:always; overflow:hidden; }}
 .page:last-child {{ page-break-after:auto; }}
 
+.marke {{ position:absolute; top:4.5mm; left:14mm; color:#fff; border-radius:20px;
+  padding:2px 16px 4px; font-size:18px; letter-spacing:.3px; z-index:5; }}
+.m-blue {{ background:#1a3a8f; }} .m-orange {{ background:#c26a12; }}
+.m-green {{ background:#2a7a3a; }} .m-red {{ background:#c8322b; }}
+.four .chip {{ font-size:20px; padding:6px 9px 8px; }} .four .half-title {{ font-size:23px; }}
+.four .cap {{ font-size:18px; text-align:center; }} .stage-wide.four {{ gap:8px; }}
 .badge {{ position:absolute; top:4.5mm; right:11mm; background:#7a7a7a; color:#fff;
   border-radius:20px; padding:2px 15px 4px; font-size:18px; letter-spacing:.5px; z-index:5; }}
 

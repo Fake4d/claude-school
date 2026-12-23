@@ -141,8 +141,9 @@ AD = '<div class="arw">&#8595;</div>'
 # ------------------------------------------------------------------ Inhalt ---
 
 P = []
+MARKE = ("", "")   # (Text, Farbe) - steht links oben, bis eine neue gesetzt wird
 def panel(title, q, a, scene, num=True):
-    P.append(dict(title=title, q=q, a=a, scene=scene, num=num))
+    P.append(dict(title=title, q=q, a=a, scene=scene, num=num, marke=MARKE))
 
 # --- 1 ---------------------------------------------------------------------
 panel(
@@ -169,42 +170,232 @@ panel(
 </div></div>''',
     num=False)
 
+MARKE = ("Teil 1 &middot; Grundlagen", "blue")
+
+# --- Was ist das ---
+panel("Was ist Claude Code",
+  "Fangen wir ganz vorne an: Was ist Claude Code&nbsp;überhaupt?",
+  ["Ein Claude, der nicht nur redet, sondern auf Deinem Rechner <b>arbeitet</b>: Er liest Deine Dateien, ändert sie, führt Befehle aus und sieht nach, ob es geklappt&nbsp;hat.",
+   "Gebaut ist es für Quelltext. Es räumt aber genauso Ordner auf, wertet Listen aus oder betreut einen Server. Du sagst in normaler Sprache, was Du&nbsp;willst."],
+  breit(human("think",0.78), bean("point",0.78),
+    f'''{chip("Du sagst das Ziel","blue",big=True)}''',
+    AD,
+    f'''<div class="chain">{chip("Dateien lesen","green")}{AR}{chip("ändern","orange")}{AR}{chip("ausführen","blue")}{AR}{chip("prüfen","green")}</div>''',
+    '<div class="cap">auf Deinem Rechner, mit Deinen Dateien</div>'))
+
+# --- Der Weg durchs Heft ---
+panel("Der Weg",
+  "Ich höre ständig neue Begriffe. Wo fange ich da&nbsp;an?",
+  ["Bei den <b>Grundlagen</b>. Damit kannst Du schon richtig arbeiten, und alles andere baut darauf&nbsp;auf.",
+   "Danach bringst Du Claude Neues bei, lässt es allein laufen und ziehst zum Schluss die Grenzen. Oben links steht immer, in welchem Teil Du gerade&nbsp;bist."],
+  breit(human("confused",0.76), bean("right",0.76),
+    '''<div class="ladder">
+<div class="rung c-blue"><b>1 · Grundlagen</b><span>anfangen, fragen, anhalten, merken – ab Seite 1</span></div>
+<div class="rung c-green"><b>2 · Erweitern</b><span>Skills, MCP, Hooks, Subagents – ab Seite 18</span></div>
+<div class="rung c-orange"><b>3 · Automatisieren</b><span>parallel, nach Plan, in Schleife – ab Seite 27</span></div>
+<div class="rung c-red"><b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 33</span></div>
+</div>''',
+    '<div class="cap c-blue">Teil 1 reicht für den Anfang völlig</div>'))
+
+# --- 18 ---
+panel("Überall",
+  "Und wo finde ich das? Nur im&nbsp;Terminal?",
+  ["Längst nicht mehr. Claude Code gibt&#8217;s als Terminal-Befehl, als Desktop-App, im Browser unter <code>claude.ai/code</code> und als Erweiterung für VS&nbsp;Code und JetBrains.",
+   "Dazu Agenten, die im Hintergrund oder in der Cloud weiter&shy;arbeiten, während du etwas anderes machst."],
+  f'''{human("happy",0.86)}
+<div class="stage-mid"><div class="mini-row">{chip("Terminal","blue")}{chip("Desktop-App","red")}{chip("Browser","orange")}{chip("VS&nbsp;Code / JetBrains","green")}</div>
+{machine("Claude",190)}
+{chip("dieselbe Sitzung, überall","blue",big=True)}</div>
+{bean("right",0.86)}''')
+
+# --- Desktop: drei Reiter ---
+panel("Desktop",
+  "Es gibt das alles auch zum Anklicken?",
+  ["Ja. In der Claude-App für den Rechner sind <b>Chat</b> und das frühere <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.",
+   "Es gibt sie für Mac und Windows, für Linux als Beta."],
+  breit(human("think",0.78), bean("right",0.78),
+    '<div class="tabs"><div class="tab">Chat</div><div class="tab on">Code</div></div>',
+    f'''<div class="mini-row">
+{chip("Reden","blue",sub="Fragen, Entwürfe, Ideen")}
+{chip("Arbeiten lassen","green",sub="Dokumente und Ordner")}
+{chip("Entwickeln","orange",sub="Quelltext und Git")}</div>'''))
+
+# --- Cowork oder Code ---
+panel("Die drei Stufen",
+  "Reden, arbeiten lassen, Code &#8211; wann nehme ich denn&nbsp;was?",
+  ["Die Frage ist immer, wie weit Claude an Deine Sachen darf. Beim Arbeiten lassen bekommt Claude einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.",
+   "Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Befehle, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist."],
+  breit(human("think",0.78), bean("point",0.78),
+    f'''<div class="ladder">
+<div class="rung c-blue"><b>1 · Im Gespräch</b><span>nichts einzurichten – Du lädst hoch, Du lädst herunter</span></div>
+<div class="rung c-green"><b>2 · Arbeiten lassen</b><span>früher Cowork: Claude arbeitet in Deinen Ordnern</span></div>
+<div class="rung c-orange"><b>3 · Claude Code</b><span>hier bist Du: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich</span></div>
+</div>''',
+    '<div class="cap c-blue">zu Stufe 1 und 2 gibt es je ein eigenes Heft</div>'))
+
+# --- Erste Aufgabe ---
+panel("Erste Aufgabe",
+  "Und wie probiere ich das aus, ohne etwas kaputt zu&nbsp;machen?",
+  ["Mit einem Übungsordner voller <b>Kopien</b>. Geh im Terminal hinein, tippe <code>claude</code> und sag, was Du brauchst. In der App wählst Du den Ordner&nbsp;aus.",
+   "Nimm etwas, das Du selbst nachprüfen kannst. So merkst Du schnell, was Claude gut kann &#8211; und wie Du fragen&nbsp;musst."],
+  breit(human("point",0.74), bean("thumbs",0.74),
+    f'''<div class="chain">{chip("Ordner kopieren","blue")}{AR}{chip("claude starten","green")}{AR}{chip("Auftrag geben","orange")}{AR}{chip("nachsehen","green")}</div>''',
+    '''<div class="saybox c-green"><div class="say-label">zum Beispiel</div>
+<div class="say-text">&#8222;Benenne die Fotos hier nach ihrem Aufnahmedatum um. Zeig mir vorher fünf Beispiele.&#8220;</div></div>''',
+    '<div class="cap">fünf Minuten, und Du hast das Prinzip verstanden</div>'))
+
+# --- Gut fragen ---
+panel("Gut fragen",
+  "Und wie sage ich es am besten?",
+  ["Sag das Ziel, nicht die einzelnen Schritte – den Weg findet Claude selbst. Sag dazu, woran man merkt, dass es fertig ist.",
+   "Und gib den Zusammenhang mit: für wen das gedacht ist, wozu, und was auf keinen Fall passieren darf. Je klarer der Auftrag, desto weniger Runden."],
+  breit(human("think",0.74), bean("right",0.74),
+    f'''<div class="saybox c-red"><div class="say-label">eher nicht</div>
+<div class="say-text">&#8222;Mach die Tabelle mal schöner.&#8220;</div></div>
+{AD}
+<div class="saybox c-green"><div class="say-label">besser</div>
+<div class="say-text">&#8222;Die Tabelle geht an den Vorstand. Zahlen rechtsbündig, Summenzeile fett, keine Farben. Prüf am Ende, dass die Summen stimmen.&#8220;</div></div>'''))
+
+# --- Berechtigungen ---
+panel("Berechtigungen",
+  "Darf Claude einfach alles auf meinem Rechner?",
+  ["Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor heiklen Schritten ein zweites Modell drauf.",
+   "Umschalten kannst Du jederzeit mit <kbd>Shift</kbd>+<kbd>Tab</kbd>: <b>Manuell</b> fragt wieder vor jedem Eingriff, <b>Plan</b> schaut nur und legt Dir einen Vorschlag hin."],
+  breit(human("confused",0.72), bean("hips",0.72),
+    f'''<div class="ladder">
+<div class="rung c-red"><b>Automatisch</b><span>arbeitet durch – der Prüfer schaut mit, Voreinstellung</span></div>
+<div class="rung c-blue"><b>Manuell</b><span>liest von allein, fragt vor jedem Eingriff</span></div>
+<div class="rung c-green"><b>Änderungen ok</b><span>ändert und verschiebt Dateien, fragt sonst nach</span></div>
+<div class="rung c-orange"><b>Plan</b><span>schaut nur und schlägt vor – ändert nichts</span></div>
+</div>''',
+    '<div class="cap c-blue">umschalten mit Shift + Tab</div>'))
+
+# --- Tastenkuerzel ---
+panel("Kniffe",
+  "Gibt es Abkürzungen, die man kennen sollte?",
+  ["Vier Zeichen sparen die meiste Tipparbeit – und zwei Tasten sind der Notausgang.",
+   "Merk Dir vor allem <kbd>Esc</kbd>: Du musst nicht warten, bis Claude fertig ist. Anhalten, richtigstellen, weitermachen."],
+  breit(human("point",0.78), bean("point",0.78),
+    f'''<div class="cmds">
+<div class="cmd c-blue"><b>@datei</b><span>eine Datei ins Gespräch holen</span></div>
+<div class="cmd c-orange"><b>!befehl</b><span>selbst etwas ausführen</span></div>
+<div class="cmd c-green"><b>/</b><span>das Befehlsmenü öffnen</span></div>
+<div class="cmd c-blue"><b>Shift+Tab</b><span>Berechtigungen umschalten</span></div>
+<div class="cmd c-red"><b>Esc</b><span>Claude sofort anhalten</span></div>
+<div class="cmd c-red"><b>Esc Esc</b><span>zurückspulen</span></div>
+</div>'''))
+
+# --- 16 ---
+panel("Checkpoints",
+  "Und wenn Claude Mist baut? Alles verloren?",
+  ["Nein – bevor Claude Code Dateien bearbeitet, setzt es automatisch Sicherungs&shy;punkte. Zweimal <kbd>Esc</kbd> oder <code>/rewind</code>, und Du spulst zurück: Gespräch, Dateien oder&nbsp;beides.",
+   "Was ein Terminal-Befehl löscht oder verschiebt, holt das <b>nicht</b> zurück. Dafür brauchst Du eine Kopie oder&nbsp;Git."],
+  f'''{human("think",0.84)}
+<div class="stage-mid">
+<div class="chain">{chip("Stand A","green")}{AR}{chip("Stand B","blue")}{AR}{chip("Stand C","red")}</div>
+<div class="cap c-red">hier ging&#8217;s schief</div>
+<div class="rewind">&#8592; &#8592; &#8592;</div>
+{chip("/rewind &#8211; zurück auf Stand&nbsp;B","green",big=True)}</div>
+{bean("thumbs",0.84)}''')
+
+# --- 13 ---
+panel("Slash-Befehle",
+  "Und was sind diese ganzen /irgendwas-Befehle, die alle benutzen?",
+  ["Der Schrägstrich ist das Kurzbefehl-Menü von Claude Code.",
+   "Eingebaut sind zum Beispiel <code>/clear</code> und <code>/compact</code>. Später kommen eigene dazu, aus den Skills in Teil&nbsp;2."],
+  f'''{human("point",0.78)}
+<div class="stage-mid">{machine("/",210)}
+<div class="cmds">
+<div class="cmd c-green"><b>/clear</b><span>neu anfangen</span></div>
+<div class="cmd c-orange"><b>/compact</b><span>Kontext eindampfen</span></div>
+<div class="cmd c-blue"><b>/context</b><span>Wer frisst den Platz?</span></div>
+<div class="cmd c-red"><b>/rewind</b><span>zurückspulen</span></div>
+<div class="cmd c-blue"><b>/model</b><span>Modell wechseln</span></div>
+<div class="cmd c-green"><b>/usage</b><span>Verbrauch ansehen</span></div>
+</div></div>
+{bean("right",0.78)}''')
+
+# --- 14 ---
+panel("Context Window",
+  "Moment – was genau ist eigentlich dieses Kontext&shy;fenster?",
+  ["Das ist Claudes Arbeits&shy;gedächtnis für das laufende Gespräch.",
+   "Deine Eingaben, Claudes Antworten, gelesene Dateien und Werkzeug-Ergebnisse belegen alle Platz darin."],
+  f'''{human("point")}
+<div class="stage-mid"><div class="window"><div class="win-title">Kontextfenster</div>
+<div class="win-grid">{chip("Deine Eingaben","green")}{chip("Claudes Antworten","orange")}{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}</div>
+</div></div>
+{bean("right")}''')
+
+# --- 15 ---
+panel("Kontext voll",
+  "Wenn Leute also sagen &#8222;Claude hat den Faden verloren&#8220; …",
+  ["… dann ist meist so viel zusammen&shy;gekommen, dass nicht mehr alles gleich&shy;zeitig ins Arbeits&shy;gedächtnis passt.",
+   "Claude Code fasst dann automatisch zusammen. Mit <code>/context</code> siehst du, was den Platz belegt, mit <code>/clear</code> fängst du sauber neu an."],
+  f'''{human("point",0.7)}
+<div class="stage-mid"><div class="window full"><div class="win-title">KONTEXTFENSTER</div>
+<div class="win-stack">{chip("Deine Eingaben","green")}{chip("Claudes Antworten","orange")}{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}{chip("Deine Eingaben","green")}</div>
+<div class="spill">{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}{chip("Deine Eingaben","green")}</div>
+</div><div class="arw">&#8595;</div>{chip("Was Claude gerade präsent hat","blue",big=True)}</div>
+{bean("hips",0.7)}''')
+
 # --- 2 ---
 panel("CLAUDE.md",
-  "Fangen wir mit CLAUDE.md an. Warum legt die&nbsp;jeder&nbsp;an?",
-  ["CLAUDE.md ist im Grunde eine Bedienungs&shy;anleitung, die du Claude gibst.",
-   "Da steht drin, wie dein Projekt funktioniert, welche Regeln gelten – und was Claude auf keinen Fall tun soll."],
+  "Muss ich dann jedes Mal alles neu&nbsp;erklären?",
+  ["Nein, dafür gibt es <b>CLAUDE.md</b> &#8211; die Bedienungs&shy;anleitung, die Du Claude gibst: wie Dein Projekt funktioniert, welche Regeln gelten, was es lassen&nbsp;soll.",
+   "Claude liest sie bei jedem Start von selbst. Es gibt sie global in <code>~/.claude/</code>, im Projekt&shy;ordner und pro Unter&shy;ordner. <code>/init</code> schreibt Dir eine erste&nbsp;Fassung."],
   f'''{human("think")}
 <div class="stage-mid">{doc("CLAUDE.md","blue",4)}
 <div class="mini-row">{chip("Projekt&shy;struktur","blue")}{chip("Regeln","green")}{chip("Verboten!","red")}</div></div>
 {bean("right")}''')
 
-# --- 3 ---
-panel("CLAUDE.md wird geladen",
-  "Ich muss also nicht in jeder Sitzung dasselbe&nbsp;erklären?",
-  ["Genau. Claude liest die Datei automatisch, sobald du im Projekt startest.",
-   "Es gibt sogar drei Ebenen: global in <code>~/.claude/</code>, im Projekt&shy;ordner und pro Unter&shy;ordner. <code>/init</code> schreibt dir eine erste Fassung."],
-  f'''{human("think",0.86)}
-<div class="stage-mid">{doc("CLAUDE.md","blue",3)}{machine("Claude", 195)}
-<div class="mini-row">{chip("Nutze diesen Stil","blue")}{chip("Führe diese Tests aus","red")}{chip("Ordner nie ändern","orange")}</div>
-{chip("Claude hält sich an die Projektregeln","green")}</div>
-{bean("point",0.86)}''')
+# --- 17 ---
+panel("Memory",
+  "Merkt sich Claude auch etwas über eine Sitzung hinaus?",
+  ["Ja – dafür gibt es das Gedächtnis: kleine Notiz&shy;dateien, die Claude selbst schreibt und beim nächsten Start wieder liest.",
+   "Deine Vorlieben, Projekt&shy;stände, wiederkehrende Entscheidungen. Anders als CLAUDE.md pflegt Claude das selbst."],
+  f'''{human("think")}
+<div class="stage-mid">{machine("Claude",210)}
+<div class="mini-row">{AD}{AD}</div>
+<div class="mini-row">{doc("MEMORY.md","blue",3)}{doc("notiz.md","green",3)}</div>
+<div class="cap c-blue">bleibt über Sitzungen hinweg erhalten</div></div>
+{bean("point")}''')
+
+# --- 19 ---
+panel("Modelle",
+  "Und welches Modell arbeitet da eigentlich?",
+  ["Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.6</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.6</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
+   "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Fable&nbsp;5.2 und Opus&nbsp;5.5 bis zu 2,5-mal schneller, das kostet extra. Für Opus&nbsp;5.6 gibt es das noch nicht."],
+  breit(human("think",0.74), bean("right",0.74),
+    f'''<div class="models">
+<div class="model c-red"><b>Fable 5.2</b><span>lange Agentenläufe</span><i>1 Mio. Kontext</i></div>
+<div class="model c-blue"><b>Opus 5.6</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i></div>
+<div class="model c-green"><b>Sonnet 5.6</b><span>der Alltag</span><i>1 Mio. Kontext</i></div>
+<div class="model c-orange"><b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>1 Mio. Kontext</i></div>
+</div>''',
+    '<div class="cap c-blue">wechseln mit /model</div>'))
+
+# --- Denkaufwand ---
+panel("Denkaufwand",
+  "Und wie gründlich es dabei arbeitet – kann ich das auch sagen?",
+  ["Ja, das ist die zweite Stellschraube neben dem Modell: <code>/effort</code>. Erst das Modell nach der Schwierigkeit wählen, dann den Aufwand nach der gewünschten Gründlichkeit.",
+   "Voreingestellt ist <b>medium</b>. Runter heißt schneller und sparsamer, hoch heißt mehr Nachdenken, mehr Werkzeug&shy;aufrufe, längere Läufe."],
+  breit(human("think",0.64), bean("point",0.64),
+    f'''<div class="ladder">
+<div class="rung c-green"><b>low</b><span>kurze, einfache Aufgaben – am schnellsten</span></div>
+<div class="rung c-blue"><b>medium</b><span>die Voreinstellung</span></div>
+<div class="rung c-green"><b>high</b><span>für alles Anspruchsvolle</span></div>
+<div class="rung c-orange"><b>xhigh</b><span>Agentenläufe über Stunden</span></div>
+<div class="rung c-red"><b>max</b><span>alles geben, ohne Rücksicht auf den Verbrauch</span></div>
+</div>''',
+    '<div class="cap c-blue">einstellen mit /effort</div>'))
+
+MARKE = ("Teil 2 &middot; Erweitern", "green")
 
 # --- 4 ---
 panel("Skills",
   "Okay. Und was sind dann Skills?",
   ["Ein Skill bringt Claude bei, <b>wie</b> eine bestimmte Aufgabe richtig läuft.",
-   "Statt jedes Mal deinen ganzen Ablauf zu erklären, machst du daraus einen wieder&shy;verwendbaren Skill."],
-  f'''{human("think")}
-<div class="stage-mid"><div class="scatter">{doc("Ablauf","blue",2)}{doc("Notiz","red",2)}{doc("Regel","orange",2)}{doc("Vorlage","green",2)}</div>
-<div class="arw">&#8595;</div>{chip("SKILL","blue",big=True)}</div>
-{bean("right")}''')
-
-# --- 5 ---
-panel("Skill-Beispiel",
-  "Gib mir mal ein Beispiel.",
-  ["Sagen wir, du willst jede Woche denselben Auswertungs&shy;bericht.",
-   "Deine Anweisungen, dein Ablauf, deine Beispiele – daraus wird ein Skill, den du nur noch aufrufst."],
+   "Nimm den Bericht, den Du jede Woche brauchst: Anweisungen, Ablauf und Beispiele einmal aufschreiben &#8211; danach rufst Du ihn nur noch&nbsp;auf."],
   f'''{human("think")}
 <div class="stage-mid"><div class="mini-row">{doc("Deine Anweisungen","blue",3)}{doc("Dein Ablauf","orange",3)}{doc("Beispiele","green",3)}</div>
 <div class="arw">&#8595;</div>{machine("Claude",230)}<div class="arw">&#8595;</div>
@@ -222,21 +413,10 @@ panel("SKILL.md",
 <div class="arw">&#8595;</div>{chip("Wieder&shy;verwendbarer Claude-Ablauf","blue",big=True)}</div>
 {bean("right")}''')
 
-# --- 7 ---
-panel("Plugins",
-  "Und Plugins? Sind das nicht auch einfach&nbsp;Skills?",
-  ["Nicht ganz. Ein Skill ist <b>eine</b> Fähigkeit.",
-   "Ein Plugin ist eher ein <b>Paket</b>: Skills + Hooks + Subagents + MCP-Server + eigene Befehle in einem Rutsch. Installiert wird&#8217;s über einen Marktplatz mit <code>/plugin</code>."],
-  f'''{human("think")}
-<div class="stage-mid"><div class="pkg"><div class="pkg-label">PLUGIN</div>
-<div class="pkg-grid">{chip("Skills","blue")}{chip("Hooks","red")}{chip("Subagents","orange")}{chip("MCP-Server","green")}</div></div>
-<div class="pkg-side">{chip("Skill","blue",big=True)}</div></div>
-{bean("right")}''')
-
 # --- 8 ---
 panel("MCP",
-  "Moment – MCP-Server. Was ist das?",
-  ["MCP ist im Grunde die Art, wie Claude sich mit Dingen <b>außerhalb</b> von Claude verbindet.",
+  "Und wie kommt Claude an GitHub, Slack oder meinen&nbsp;Kalender?",
+  ["Über <b>MCP</b>. Das ist im Grunde die Art, wie Claude sich mit Dingen außerhalb von Claude&nbsp;verbindet.",
    "Ein einheitlicher Stecker für fremde Programme und Dienste."],
   f'''{human("point")}
 <div class="stage-mid">{machine("Claude",250)}<div class="arw">&#8595;</div>{chip("MCP","blue",big=True)}
@@ -263,7 +443,7 @@ panel("Hooks",
   ["Hooks sind anders, weil <b>nicht Claude</b> entscheidet, ob sie passieren.",
    "Sie laufen automatisch los, sobald ein bestimmtes Ereignis eintritt. Eingerichtet in <code>settings.json</code>, ansehen kannst Du sie mit <code>/hooks</code>."],
   f'''{human("think")}
-<div class="stage-mid">{machine("Claude",210)}</div>
+<div class="stage-mid">{machine("Claude",140)}</div>
 <div class="stage-mid">{chip("Ereignis passiert","red",big=True)}<div class="arw">&#8595;</div>
 {chip("löst automatisch den Hook aus","blue")}<div class="arw">&#8595;</div>{chip("Hook läuft","green",big=True)}</div>
 {bean("point")}''')
@@ -292,127 +472,36 @@ panel("Subagents",
 <div class="cap c-blue">Ergebnisse zurück an Claude</div></div>
 {bean("point")}''')
 
-# --- 13 ---
-panel("Slash-Befehle",
-  "Und was sind diese ganzen /irgendwas-Befehle, die alle benutzen?",
-  ["Der Schrägstrich ist das Kurzbefehl-Menü von Claude Code.",
-   "Es gibt eingebaute wie <code>/clear</code> und <code>/compact</code> – und Skills bringen eigene Befehle mit, die du selbst aufrufen kannst."],
-  f'''{human("point",0.78)}
-<div class="stage-mid">{machine("/",210)}
-<div class="cmds">
-<div class="cmd c-green"><b>/clear</b><span>neu anfangen</span></div>
-<div class="cmd c-orange"><b>/compact</b><span>Kontext eindampfen</span></div>
-<div class="cmd c-blue"><b>/context</b><span>Wer frisst den Platz?</span></div>
-<div class="cmd c-red"><b>/rewind</b><span>zurückspulen</span></div>
-<div class="cmd c-blue"><b>/model</b><span>Modell wechseln</span></div>
-<div class="cmd c-green"><b>/usage</b><span>Verbrauch ansehen</span></div>
-</div></div>
-{bean("right",0.78)}''')
-
-# --- Berechtigungen ---
-panel("Berechtigungen",
-  "Darf Claude einfach alles auf meinem Rechner?",
-  ["Im Terminal und in VS Code startet Claude Code inzwischen im <b>Auto-Modus</b>: Es arbeitet durch, und statt Dir schaut vor heiklen Schritten ein zweites Modell drauf.",
-   "Umschalten kannst Du jederzeit mit <kbd>Shift</kbd>+<kbd>Tab</kbd>: <b>Manuell</b> fragt wieder vor jedem Eingriff, <b>Plan</b> schaut nur und legt Dir einen Vorschlag hin."],
-  breit(human("confused",0.72), bean("hips",0.72),
-    f'''<div class="ladder">
-<div class="rung c-red"><b>Automatisch</b><span>arbeitet durch – der Prüfer schaut mit, Voreinstellung</span></div>
-<div class="rung c-blue"><b>Manuell</b><span>liest von allein, fragt vor jedem Eingriff</span></div>
-<div class="rung c-green"><b>Änderungen ok</b><span>darf Dateien anfassen, der Rest bleibt Rückfrage</span></div>
-<div class="rung c-orange"><b>Plan</b><span>schaut nur und schlägt vor – ändert nichts</span></div>
-</div>''',
-    '<div class="cap c-blue">umschalten mit Shift + Tab</div>'))
-
-# --- Tastenkuerzel ---
-panel("Kniffe",
-  "Gibt es Abkürzungen, die man kennen sollte?",
-  ["Vier Zeichen sparen die meiste Tipparbeit – und zwei Tasten sind der Notausgang.",
-   "Merk Dir vor allem <kbd>Esc</kbd>: Du musst nicht warten, bis Claude fertig ist. Anhalten, richtigstellen, weitermachen."],
-  breit(human("point",0.78), bean("point",0.78),
-    f'''<div class="cmds">
-<div class="cmd c-blue"><b>@datei</b><span>eine Datei ins Gespräch holen</span></div>
-<div class="cmd c-orange"><b>!befehl</b><span>selbst etwas ausführen</span></div>
-<div class="cmd c-green"><b>/</b><span>das Befehlsmenü öffnen</span></div>
-<div class="cmd c-blue"><b>Shift+Tab</b><span>Berechtigungen umschalten</span></div>
-<div class="cmd c-red"><b>Esc</b><span>Claude sofort anhalten</span></div>
-<div class="cmd c-red"><b>Esc Esc</b><span>zurückspulen</span></div>
-</div>'''))
-
-# --- 14 ---
-panel("Context Window",
-  "Moment – was genau ist eigentlich dieses Kontext&shy;fenster?",
-  ["Das ist Claudes Arbeits&shy;gedächtnis für das laufende Gespräch.",
-   "Deine Eingaben, Claudes Antworten, gelesene Dateien und Werkzeug-Ergebnisse belegen alle Platz darin."],
-  f'''{human("point")}
-<div class="stage-mid"><div class="window"><div class="win-title">Kontextfenster</div>
-<div class="win-grid">{chip("Deine Eingaben","green")}{chip("Claudes Antworten","orange")}{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}</div>
-</div></div>
+# --- 7 ---
+panel("Plugins",
+  "Und Plugins? Sind das nicht auch einfach&nbsp;Skills?",
+  ["Nicht ganz. Ein Skill ist <b>eine</b> Fähigkeit.",
+   "Ein Plugin ist eher ein <b>Paket</b>: Skills + Hooks + Subagents + MCP-Server + eigene Befehle in einem Rutsch. Installiert wird&#8217;s über einen Marktplatz mit <code>/plugin</code>."],
+  f'''{human("think")}
+<div class="stage-mid"><div class="pkg"><div class="pkg-label">PLUGIN</div>
+<div class="pkg-grid">{chip("Skills","blue")}{chip("Hooks","red")}{chip("Subagents","orange")}{chip("MCP-Server","green")}</div></div>
+<div class="pkg-side">{chip("Skill","blue",big=True)}</div></div>
 {bean("right")}''')
 
-# --- 15 ---
-panel("Kontext voll",
-  "Wenn Leute also sagen &#8222;Claude hat den Faden verloren&#8220; …",
-  ["… dann ist meist so viel zusammen&shy;gekommen, dass nicht mehr alles gleich&shy;zeitig ins Arbeits&shy;gedächtnis passt.",
-   "Claude Code fasst dann automatisch zusammen. Mit <code>/context</code> siehst du, was den Platz belegt, mit <code>/clear</code> fängst du sauber neu an."],
-  f'''{human("point",0.7)}
-<div class="stage-mid"><div class="window full"><div class="win-title">KONTEXTFENSTER</div>
-<div class="win-stack">{chip("Deine Eingaben","green")}{chip("Claudes Antworten","orange")}{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}{chip("Deine Eingaben","green")}</div>
-<div class="spill">{chip("Gelesene Dateien","blue")}{chip("Werkzeug-Ergebnisse","red")}{chip("Deine Eingaben","green")}</div>
-</div><div class="arw">&#8595;</div>{chip("Was Claude gerade präsent hat","blue",big=True)}</div>
-{bean("hips",0.7)}''')
-
-# --- 16 ---
-panel("Checkpoints",
-  "Und wenn Claude Mist baut? Alles verloren?",
-  ["Nein – Claude Code setzt automatisch Sicherungs&shy;punkte, bevor es Dateien ändert.",
-   "Zweimal <kbd>Esc</kbd> oder <code>/rewind</code>, und du spulst zurück: nur das Gespräch, nur die Dateien oder beides."],
-  f'''{human("think",0.84)}
-<div class="stage-mid">
-<div class="chain">{chip("Stand A","green")}{AR}{chip("Stand B","blue")}{AR}{chip("Stand C","red")}</div>
-<div class="cap c-red">hier ging&#8217;s schief</div>
-<div class="rewind">&#8592; &#8592; &#8592;</div>
-{chip("/rewind &#8211; zurück auf Stand&nbsp;B","green",big=True)}</div>
-{bean("thumbs",0.84)}''')
-
-# --- 17 ---
-panel("Memory",
-  "Merkt sich Claude auch etwas über eine Sitzung hinaus?",
-  ["Ja – dafür gibt es das Gedächtnis: kleine Notiz&shy;dateien, die Claude selbst schreibt und beim nächsten Start wieder liest.",
-   "Deine Vorlieben, Projekt&shy;stände, wiederkehrende Entscheidungen. Anders als CLAUDE.md pflegt Claude das selbst."],
-  f'''{human("think")}
-<div class="stage-mid">{machine("Claude",210)}
-<div class="mini-row">{AD}{AD}</div>
-<div class="mini-row">{doc("MEMORY.md","blue",3)}{doc("notiz.md","green",3)}</div>
-<div class="cap c-blue">bleibt über Sitzungen hinweg erhalten</div></div>
-{bean("point")}''')
-
-# --- 18 ---
-panel("Überall",
-  "Und das läuft alles nur im Terminal?",
-  ["Längst nicht mehr. Claude Code gibt&#8217;s als Terminal-Befehl, als Desktop-App, im Browser unter <code>claude.ai/code</code> und als Erweiterung für VS&nbsp;Code und JetBrains.",
-   "Dazu Agenten, die im Hintergrund oder in der Cloud weiter&shy;arbeiten, während du etwas anderes machst."],
-  f'''{human("happy",0.86)}
-<div class="stage-mid"><div class="mini-row">{chip("Terminal","blue")}{chip("Desktop-App","red")}{chip("Browser","orange")}{chip("VS&nbsp;Code / JetBrains","green")}</div>
-{machine("Claude",190)}
-{chip("dieselbe Sitzung, überall","blue",big=True)}</div>
-{bean("right",0.86)}''')
-
-# --- Desktop: drei Reiter ---
-panel("Desktop",
-  "Es gibt das alles auch zum Anklicken?",
-  ["Ja. In der Claude-App für den Rechner sind <b>Chat</b> und das frühere <b>Cowork</b> inzwischen eins – reden oder arbeiten lassen, im selben Gespräch. Daneben liegt der Reiter <b>Code</b>: Claude Code mit Oberfläche.",
-   "Es gibt sie für Mac und Windows, für Linux als Beta."],
-  breit(human("think",0.78), bean("right",0.78),
-    '<div class="tabs"><div class="tab">Chat</div><div class="tab on">Code</div></div>',
+# --- Entwerfen ---
+panel("Entwerfen",
+  "Und wenn ich noch gar nicht weiß, wie es aussehen soll?",
+  ["Dann fang mit <code>/design</code> an. Claude legt Dir mehrere Entwürfe als Blätter auf eine Zeichenfläche – anklicken, verschieben, Text direkt ändern.",
+   "Die Fläche landet als Artifact auf claude.ai. Stimmt die Richtung, baut Claude Code sie Dir."],
+  breit(human("confused",0.76), bean("point",0.76),
+    f'''<div class="chain">{chip("beschreiben","blue")}{AR}{chip("Entwürfe ansehen","orange")}{AR}{chip("selbst nachziehen","green")}{AR}{chip("bauen lassen","blue")}</div>''',
+    AD,
     f'''<div class="mini-row">
-{chip("Reden","blue",sub="Fragen, Entwürfe, Ideen")}
-{chip("Arbeiten lassen","green",sub="Dokumente und Ordner")}
-{chip("Entwickeln","orange",sub="Quelltext und Git")}</div>'''))
+{chip("mehrere Vorschläge nebeneinander","orange")}
+{chip("anklicken statt beschreiben","green")}</div>''',
+    '<div class="cap">landet als Artifact auf claude.ai – zum Teilen</div>'))
+
+MARKE = ("Teil 3 &middot; Automatisieren", "orange")
 
 # --- Desktop: parallele Sitzungen ---
 panel("Parallele Sitzungen",
-  "Was kann die App, was das Terminal nicht kann?",
-  ["Mehrere Sitzungen nebeneinander – auf Wunsch jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.",
+  "Kann ich Claude auch an mehreren Sachen gleichzeitig arbeiten&nbsp;lassen?",
+  ["In der Desktop-App liegen mehrere Sitzungen nebeneinander, auf Wunsch jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.",
    "Dazu Editor, Terminal, Vorschau und die Durchsicht der Änderungen im selben Fenster. Losschicken kannst Du eine Sitzung sogar vom Handy."],
   breit(human("point",0.78), bean("point",0.78),
     f'''<div class="mini-row">
@@ -437,44 +526,6 @@ panel("Großer Umbau",
 {chip("Agent 3","blue",sub="eigene Kopie")}
 {chip("und so weiter","red",sub="bis zu dreißig")}</div>''',
     '<div class="cap c-blue">je ein Vorschlag zum Durchsehen</div>'))
-
-# --- Cowork: was ist das ---
-panel("Cowork",
-  "Und was heißt dann „arbeiten lassen“?",
-  ["Dieselbe Technik wie Claude Code – nur in der ganz normalen Claude-App, ohne Einrichten. Heute steckt es in jedem Gespräch.",
-   "Du gibst Ordner frei, beschreibst das Ziel, und Claude arbeitet los: Tabellen mit echten Formeln, Präsentationen, fertige Dokumente."],
-  breit(human("think",0.78), bean("right",0.78),
-    f'''<div class="mini-row">{chip("Deine Ordner","blue")}{chip("Deine Zugänge","blue")}</div>''',
-    AD,
-    f'''{chip("ARBEITEN LASSEN","green",big=True)}''',
-    AD,
-    f'''<div class="mini-row">{doc("Tabelle","green",3)}{doc("Präsentation","orange",3)}{doc("Bericht","blue",3)}</div>'''))
-
-# --- Cowork: konkret ---
-panel("Cowork konkret",
-  "Was macht es denn so?",
-  ["Einen Ordner voller Belegfotos in eine Abrechnung verwandeln. Aus einem Stapel Notizen einen Bericht schreiben. Eine Ablage aufräumen. Dafür bedient es notfalls auch Chrome – klicken, tippen, Formulare ausfüllen.",
-   "Wie viel es allein entscheiden darf, legst Du fest."],
-  breit(human("happy",0.78), bean("thumbs",0.78),
-    f'''<div class="mini-row">
-{chip("Belege &#8594; Abrechnung","green")}{chip("Notizen &#8594; Bericht","orange")}{chip("Ablage aufräumen","blue")}</div>''',
-    '<div class="cap">und wenn nötig direkt im Browser</div>',
-    f'''<div class="mini-row">
-{chip("Manuell","blue",sub="fragt, bevor es handelt")}
-{chip("Automatisch","green",sub="prüft vor den meisten Schritten")}</div>'''))
-
-# --- Cowork oder Code ---
-panel("Die drei Stufen",
-  "Wann nehme ich denn was?",
-  ["Die Frage ist immer, wie weit Claude an Deine Sachen darf. Beim Arbeiten lassen bekommt Claude einzelne Ordner, läuft abgeschottet und braucht keine Einrichtung.",
-   "Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Hooks, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist."],
-  breit(human("think",0.78), bean("point",0.78),
-    f'''<div class="ladder">
-<div class="rung c-blue"><b>1 · Im Gespräch</b><span>nichts einzurichten – Du lädst hoch, Du lädst herunter</span></div>
-<div class="rung c-green"><b>2 · Arbeiten lassen</b><span>früher Cowork: Claude arbeitet in Deinen Ordnern</span></div>
-<div class="rung c-orange"><b>3 · Claude Code</b><span>hier bist Du: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich</span></div>
-</div>''',
-    '<div class="cap c-blue">erledigen lassen → Stufe 2 · Werkzeuge bauen, die von allein laufen → Code</div>'))
 
 # --- Routinen ---
 panel("Routinen",
@@ -531,59 +582,30 @@ panel("Schleife oder Routine",
 {chip("in der Cloud","blue")}{chip("Rechner darf aus sein","blue")}{chip("frische Kopie des Projekts","blue")}
 <div class="cap c-blue">für jede Woche</div></div></div>''')
 
-# --- Entwerfen ---
-panel("Entwerfen",
-  "Und wenn ich noch gar nicht weiß, wie es aussehen soll?",
-  ["Dann fang mit <code>/design</code> an. Claude legt Dir mehrere Entwürfe als Blätter auf eine Zeichenfläche – anklicken, verschieben, Text direkt ändern.",
-   "Die Fläche landet als Artifact auf claude.ai. Stimmt die Richtung, baut Claude Code sie Dir."],
-  breit(human("confused",0.76), bean("point",0.76),
-    f'''<div class="chain">{chip("beschreiben","blue")}{AR}{chip("Entwürfe ansehen","orange")}{AR}{chip("selbst nachziehen","green")}{AR}{chip("bauen lassen","blue")}</div>''',
-    AD,
-    f'''<div class="mini-row">
-{chip("mehrere Vorschläge nebeneinander","orange")}
-{chip("anklicken statt beschreiben","green")}</div>''',
-    '<div class="cap">landet als Artifact auf claude.ai – zum Teilen</div>'))
+MARKE = ("Teil 4 &middot; Sicher arbeiten", "red")
 
-# --- 19 ---
-panel("Modelle",
-  "Und welches Modell arbeitet da eigentlich?",
-  ["Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.6</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.6</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
-   "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Fable&nbsp;5.2 und Opus&nbsp;5.5 bis zu 2,5-mal schneller, das kostet extra. Für Opus&nbsp;5.6 gibt es das noch nicht."],
-  breit(human("think",0.74), bean("right",0.74),
-    f'''<div class="models">
-<div class="model c-red"><b>Fable 5.2</b><span>lange Agentenläufe</span><i>1 Mio. Kontext</i></div>
-<div class="model c-blue"><b>Opus 5.6</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i></div>
-<div class="model c-green"><b>Sonnet 5.6</b><span>der Alltag</span><i>1 Mio. Kontext</i></div>
-<div class="model c-orange"><b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>1 Mio. Kontext</i></div>
+# --- Grenzen setzen ---
+panel("Grenzen setzen",
+  "Wenn das alles allein läuft &#8211; wie ziehe ich dann feste&nbsp;Grenzen?",
+  ["Mit Regeln, die nicht Claude einhält, sondern das Programm erzwingt: <code>/permissions</code>. Verbieten, nachfragen, erlauben &#8211; und <b>verbieten gewinnt&nbsp;immer</b>.",
+   "Ein Satz in CLAUDE.md ist nur eine Bitte. Was auf keinen Fall passieren darf, gehört in eine Regel oder einen Hook. <code>/sandbox</code> engt auf Mac und Linux zusätzlich ein, was Befehle&nbsp;dürfen."],
+  breit(human("think",0.74), bean("hips",0.74),
+    '''<div class="ladder">
+<div class="rung c-red"><b>Verbieten</b><span>Read(./.env) – Claude öffnet die Datei nicht</span></div>
+<div class="rung c-orange"><b>Nachfragen</b><span>Bash(git push *) – erst nach Deinem Ja</span></div>
+<div class="rung c-green"><b>Erlauben</b><span>Bash(npm test *) – darf ohne Rückfrage laufen</span></div>
 </div>''',
-    '<div class="cap c-blue">wechseln mit /model</div>'))
+    '<div class="cap c-blue">geprüft wird von oben nach unten, der erste Treffer zählt</div>'))
 
-# --- Denkaufwand ---
-panel("Denkaufwand",
-  "Und wie gründlich es dabei arbeitet – kann ich das auch sagen?",
-  ["Ja, das ist die zweite Stellschraube neben dem Modell: <code>/effort</code>. Erst das Modell nach der Schwierigkeit wählen, dann den Aufwand nach der gewünschten Gründlichkeit.",
-   "Voreingestellt ist <b>medium</b>. Runter heißt schneller und sparsamer, hoch heißt mehr Nachdenken, mehr Werkzeug&shy;aufrufe, längere Läufe."],
-  breit(human("think",0.64), bean("point",0.64),
-    f'''<div class="ladder">
-<div class="rung c-green"><b>low</b><span>kurze, einfache Aufgaben – am schnellsten</span></div>
-<div class="rung c-blue"><b>medium</b><span>die Voreinstellung</span></div>
-<div class="rung c-green"><b>high</b><span>für alles Anspruchsvolle</span></div>
-<div class="rung c-orange"><b>xhigh</b><span>Agentenläufe über Stunden</span></div>
-<div class="rung c-red"><b>max</b><span>alles geben, ohne Rücksicht auf den Verbrauch</span></div>
-</div>''',
-    '<div class="cap c-blue">einstellen mit /effort</div>'))
-
-# --- Gut fragen ---
-panel("Gut fragen",
-  "Und wie sage ich es am besten?",
-  ["Sag das Ziel, nicht die einzelnen Schritte – den Weg findet Claude selbst. Sag dazu, woran man merkt, dass es fertig ist.",
-   "Und gib den Zusammenhang mit: für wen das gedacht ist, wozu, und was auf keinen Fall passieren darf. Je klarer der Auftrag, desto weniger Runden."],
-  breit(human("think",0.74), bean("right",0.74),
-    f'''<div class="saybox c-red"><div class="say-label">eher nicht</div>
-<div class="say-text">&#8222;Mach die Tabelle mal schöner.&#8220;</div></div>
-{AD}
-<div class="saybox c-green"><div class="say-label">besser</div>
-<div class="say-text">&#8222;Die Tabelle geht an den Vorstand. Zahlen rechtsbündig, Summenzeile fett, keine Farben. Prüf am Ende, dass die Summen stimmen.&#8220;</div></div>'''))
+# --- Fremde Inhalte ---
+panel("Fremde Inhalte",
+  "Und wenn in einer Datei steht &#8222;lösche alles&#8220;?",
+  ["Gute Frage – genau da liegt die Stolperfalle. Claude liest Webseiten, Mails, Tickets und fremden Quelltext. Nichts davon ist ein Auftrag von Dir.",
+   "Aufträge kommen von Dir, aus Deinen Projektregeln und aus dem, was Du erlaubst. Alles andere ist Material zum Lesen – deshalb sind die Berechtigungen keine Schikane."],
+  breit(human("confused",0.76), bean("hips",0.76),
+    f'''<div class="mini-row">{chip("Deine Anweisung","green",sub="zählt")}{chip("CLAUDE.md","green",sub="zählt")}</div>''',
+    f'''<div class="mini-row">{chip("Webseite","red",sub="nur Material")}{chip("E-Mail","red",sub="nur Material")}{chip("fremdes Ticket","red",sub="nur Material")}</div>''',
+    '<div class="cap c-blue">Je weiter Claude nach draußen darf, desto enger halte die Leine</div>'))
 
 # --- Nachpruefen ---
 panel("Nachprüfen",
@@ -599,15 +621,7 @@ panel("Nachprüfen",
 {chip("Im Zweifel zurückspulen","red",sub="Esc Esc kostet nichts")}</div>''',
     '<div class="cap">Vertrauen ist gut. Nachsehen ist schneller als Reparieren.</div>'))
 
-# --- Fremde Inhalte ---
-panel("Fremde Inhalte",
-  "Und wenn in einer Datei steht &#8222;lösche alles&#8220;?",
-  ["Gute Frage – genau da liegt die Stolperfalle. Claude liest Webseiten, Mails, Tickets und fremden Quelltext. Nichts davon ist ein Auftrag von Dir.",
-   "Aufträge kommen von Dir, aus Deinen Projektregeln und aus dem, was Du erlaubst. Alles andere ist Material zum Lesen – deshalb sind die Berechtigungen keine Schikane."],
-  breit(human("confused",0.76), bean("hips",0.76),
-    f'''<div class="mini-row">{chip("Deine Anweisung","green",sub="zählt")}{chip("CLAUDE.md","green",sub="zählt")}</div>''',
-    f'''<div class="mini-row">{chip("Webseite","red",sub="nur Material")}{chip("E-Mail","red",sub="nur Material")}{chip("fremdes Ticket","red",sub="nur Material")}</div>''',
-    '<div class="cap c-blue">Je weiter Claude nach draußen darf, desto enger halte die Leine</div>'))
+MARKE = ("", "")
 
 # --- 20 ---
 panel("Fazit",
@@ -617,19 +631,19 @@ panel("Fazit",
 <div class="fin-figs">{human("happy")}<div class="bulb">&#128161;</div>{bean("thumbs")}</div>
 <div class="fin-box">
 <div class="fin-line"><b>CLAUDE.md</b> &#8211; die Regeln deines Projekts</div>
+<div class="fin-line"><b>Kontextfenster</b> &#8211; das Arbeitsgedächtnis</div>
+<div class="fin-line"><b>Checkpoints &amp; Memory</b> &#8211; zurückspulen und behalten</div>
+<div class="fin-line"><b>Denkaufwand</b> &#8211; wie gründlich gearbeitet werden soll</div>
 <div class="fin-line"><b>Skills</b> &#8211; wie eine Aufgabe richtig läuft</div>
-<div class="fin-line"><b>Plugins</b> &#8211; alles davon als ein Paket</div>
 <div class="fin-line"><b>MCP</b> &#8211; die Verbindung nach draußen</div>
 <div class="fin-line"><b>Hooks</b> &#8211; laufen automatisch bei Ereignissen</div>
 <div class="fin-line"><b>Subagents</b> &#8211; Helfer mit eigenem Kopf</div>
-<div class="fin-line"><b>Kontextfenster</b> &#8211; das Arbeitsgedächtnis</div>
-<div class="fin-line"><b>Checkpoints &amp; Memory</b> &#8211; zurückspulen und behalten</div>
-<div class="fin-line"><b>Arbeiten lassen</b> &#8211; früher Cowork, Deine Ordner ohne Terminal</div>
-<div class="fin-line"><b>Geplante Aufgaben</b> &#8211; laufen nach Plan in der Cloud</div>
-<div class="fin-line"><b>Berechtigungen</b> &#8211; heute automatisch, jederzeit strenger</div>
-<div class="fin-line"><b>Denkaufwand</b> &#8211; wie gründlich gearbeitet werden soll</div>
-<div class="fin-line"><b>/loop &amp; /batch</b> &#8211; wiederholen, oder auf viele aufteilen</div>
+<div class="fin-line"><b>Plugins</b> &#8211; alles davon als ein Paket</div>
 <div class="fin-line"><b>/design</b> &#8211; erst entwerfen, dann bauen lassen</div>
+<div class="fin-line"><b>Geplante Aufgaben</b> &#8211; laufen nach Plan in der Cloud</div>
+<div class="fin-line"><b>/loop &amp; /batch</b> &#8211; wiederholen, oder auf viele aufteilen</div>
+<div class="fin-line"><b>Berechtigungen</b> &#8211; heute automatisch, jederzeit strenger</div>
+<div class="fin-line"><b>/permissions</b> &#8211; feste Grenzen, die das Programm durchsetzt</div>
 </div></div>''')
 
 # ------------------------------------------------------------------- Bau ----
@@ -652,6 +666,8 @@ for p in P:
         badge = f'<div class="badge">{n}/{total}</div>'
     else:
         badge = ""
+    if p["marke"][0]:
+        badge += f'<div class="marke m-{p["marke"][1]}">{p["marke"][0]}</div>'
     pages.append(f'<section class="page">{badge}{bubbles(p["q"], p["a"])}'
                  f'<div class="scene">{p["scene"]}</div></section>')
 
@@ -672,6 +688,10 @@ html, body {{ margin:0; padding:0; background:#fff; color:#141414;
   display:flex; flex-direction:column; page-break-after:always; overflow:hidden; }}
 .page:last-child {{ page-break-after:auto; }}
 
+.marke {{ position:absolute; top:4.5mm; left:14mm; color:#fff; border-radius:20px;
+  padding:2px 16px 4px; font-size:18px; letter-spacing:.3px; z-index:5; }}
+.m-blue {{ background:#1a3a8f; }} .m-orange {{ background:#c26a12; }}
+.m-green {{ background:#2a7a3a; }} .m-red {{ background:#c8322b; }}
 .badge {{ position:absolute; top:4.5mm; right:11mm; background:#7a7a7a; color:#fff;
   border-radius:20px; padding:2px 15px 4px; font-size:18px; letter-spacing:.5px; z-index:5; }}
 

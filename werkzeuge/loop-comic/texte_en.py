@@ -322,4 +322,100 @@ TEXTE = {
 'keine Tests? Dann zwei unabhängige Wege<span class="chip-sub">so sicherte Claude 2026 eine Physik-Rechnung mit neun Schleifen ab</span>':
     'no tests? Then two independent routes<span class="chip-sub">how Claude backed up a nine-loop physics calculation in 2026</span>',
 
+
+# --- 23.12.2026: vier Stufen der Reihe nach, eigener Server ---
+'Anthropic nennt sie <i>turn-based &middot; goal-based &middot; time-based &middot; proactive</i> &#8211; erst gehen wir sie der Reihe nach durch, danach kommt das Handwerk':
+    'Anthropic calls them <i>turn-based &middot; goal-based &middot; time-based &middot; proactive</i> &#8211; first we take them one by one, then comes the craft',
+'Stufe 1 &middot; Gespräch':
+    'Stage 1 &middot; Conversation',
+'Dann fang vorne an. Was ist an einem Gespräch denn schon eine&nbsp;Schleife?':
+    'Start at the beginning, then. What makes a conversation a&nbsp;loop?',
+'Mehr, als man sieht. Du sagst: <i>Behebe den Absturz beim Speichern.</i> Claude liest, ändert, testet &#8211; und dreht noch eine Runde, wenn der Test&nbsp;scheitert.':
+    'More than you can see. You say: <i>Fix the crash on save.</i> Claude reads, edits, tests &#8211; and goes round again if the test&nbsp;fails.',
+'Aus der Hand gibst du hier die <b>Prüfung</b>. Je genauer du sagst, wie geprüft wird, desto seltener musst du selbst nachsehen. Den nächsten Schritt sagst weiterhin&nbsp;du.':
+    'What you hand over here is the <b>check</b>. The more precisely you say how to check, the less often you have to look yourself. The next step is still up to&nbsp;you.',
+'&#8222;Behebe den Absturz beim Speichern.&#8220;':
+    '&#8220;Fix the crash on save.&#8221;',
+'lesen':
+    'read',
+'ändern':
+    'edit',
+'testen':
+    'test',
+'&#8635; bis der Test durchläuft':
+    '&#8635; until the test passes',
+'an diesem Absturz hangeln wir uns jetzt durch alle vier Stufen':
+    'this crash will now take us through all four stages',
+'Stufe 2 &middot; /goal':
+    'Stage 2 &middot; /goal',
+'Und wenn der Absturz nach einer Runde immer noch da&nbsp;ist?':
+    'And if the crash is still there after one&nbsp;round?',
+'Dann schickst du Claude immer wieder los: planen, ausführen, prüfen, von&nbsp;vorn. Das hat sogar einen Namen: <b>Ralph&#8209;Loop</b>.':
+    'Then you send Claude off again and again: plan, execute, check, start&nbsp;over. It even has a name: the <b>Ralph&nbsp;loop</b>.',
+'Robust, aber roh &#8211; ohne Bremse frisst er Token weiter, auch wenn er längst am&nbsp;Ziel&nbsp;ist. Es fehlt jemand, der sagt: fertig.':
+    'Robust but crude &#8211; without a brake it keeps burning tokens long after it has reached its&nbsp;goal. Someone has to say: done.',
+'Nein, der ist eingebaut, samt Bremse: <code>/goal</code>. Du sagst nicht, <i>wie oft</i> gelaufen wird, sondern <b>woran man merkt, dass es fertig&nbsp;ist</b>.':
+    'No, it is built in, brake included: <code>/goal</code>. You don&#8217;t say <i>how often</i> to run, but <b>how to tell that it is&nbsp;done</b>.',
+'/goal der Absturz ist weg, alle Tests laufen<span class="chip-sub">oder nach 20 Runden Schluss</span>':
+    '/goal the crash is gone, all tests pass<span class="chip-sub">or stop after 20 rounds</span>',
+'Stufe 3 &middot; /loop und /schedule':
+    'Stage 3 &middot; /loop and /schedule',
+'Und wenn morgen der nächste Absturz gemeldet&nbsp;wird?':
+    'And if the next crash is reported&nbsp;tomorrow?',
+'Dann gib auch den <b>Auslöser</b> ab. <code>/loop</code> wiederholt einen Auftrag in deiner Sitzung: <i>Sieh nach, ob neue Abstürze gemeldet&nbsp;sind.</i>':
+    'Then hand over the <b>trigger</b> as well. <code>/loop</code> repeats a task in your session: <i>Check whether new crashes have been&nbsp;reported.</i>',
+'Den Takt gibst du vor, etwa <code>/loop&nbsp;30m</code> &#8211; oder du lässt ihn weg. Dann wählt Claude selbst: kurz, solange sich etwas tut, länger, wenn Ruhe&nbsp;ist. Das heißt <b>Auto&#8209;Pacing</b>.':
+    'You set the rhythm, <code>/loop&nbsp;30m</code> for instance &#8211; or leave it out. Then Claude picks it: short while things are moving, longer when it is&nbsp;quiet. That is <b>auto&#8209;pacing</b>.',
+'Dann ist Schluss. <code>/loop</code> braucht eine laufende Sitzung und endet spätestens nach 30&nbsp;Tagen. <b>Desktop-Aufgaben</b> brauchen nur die offene App, <code>/schedule</code> läuft in der Cloud &#8211; dafür ohne deine lokalen&nbsp;Dateien.':
+    'Then it&#8217;s over. <code>/loop</code> needs a running session and ends after 30&nbsp;days at the latest. <b>Desktop tasks</b> only need the open app, <code>/schedule</code> runs in the cloud &#8211; but without your local&nbsp;files.',
+'Willst du beides, Dauerbetrieb <b>und</b> eigene Dateien, nimm einen <b>eigenen Server</b>: Ein Zeitplan startet dort <code>claude&nbsp;-p</code>. Um Rechte und Updates kümmerst du dich dann&nbsp;selbst.':
+    'If you want both, round-the-clock running <b>and</b> your own files, take a <b>server of your own</b>: a schedule starts <code>claude&nbsp;-p</code> there. Permissions and updates are then your&nbsp;job.',
+'App ist offen':
+    'app is open',
+'Laptop ist zu':
+    'laptop is shut',
+'ohne Aufwand':
+    'no upkeep',
+'Server':
+    'Server',
+'immer an':
+    'always on',
+'Cron + claude -p':
+    'cron + claude -p',
+'Anleitung: eigenes Heft':
+    'has its own guide',
+'Stufe 4 &middot; proaktiv':
+    'Stage 4 &middot; proactive',
+'Und die vierte Stufe &#8211; was gebe ich da noch&nbsp;ab?':
+    'And the fourth stage &#8211; what is left to hand&nbsp;over?',
+'Den <b>Auftrag</b> selbst. Eine Uhrzeit, ein Ereignis auf GitHub oder ein Webhook weckt die Routine, und sie sucht sich ihre Arbeit: Welche Abstürze sind neu? Jeden davon nimmt sie sich&nbsp;vor.':
+    'The <b>task</b> itself. A time of day, an event on GitHub or a webhook wakes the routine, and it finds its own work: which crashes are new? It takes on each one of&nbsp;them.',
+'<code>/schedule</code> liefert den Auslöser, <code>/goal</code> das Ziel, der Auto-Modus die Ruhe vor Rückfragen. Jede Aufgabe endet an ihrem Ziel &#8211; die Routine läuft, bis du sie&nbsp;abschaltest.':
+    '<code>/schedule</code> supplies the trigger, <code>/goal</code> the goal, auto mode the peace from prompts. Each task ends at its goal &#8211; the routine runs until you switch it&nbsp;off.',
+'/schedule + /goal + Auto-Modus':
+    '/schedule + /goal + auto mode',
+'findet, behebt und meldet Abstürze ohne dich':
+    'finds, fixes and reports crashes without you',
+'Das Handwerk':
+    'The craft',
+'<b>Gespräch</b> &#8211; Claude prüft sich selbst, du sagst den nächsten Schritt':
+    '<b>Conversation</b> &#8211; Claude checks itself, you name the next step',
+'<b>/goal</b> &#8211; die Bedingung statt des nächsten Zurufs':
+    '<b>/goal</b> &#8211; the condition instead of the next prompt',
+'<b>/loop</b> &#8211; wiederholt einen Auftrag, auf Wunsch im eigenen Takt':
+    '<b>/loop</b> &#8211; repeats a task, at its own pace if you like',
+'<b>Eigener Server</b> &#8211; Dauerbetrieb mit deinen Dateien':
+    '<b>Your own server</b> &#8211; round the clock, with your files',
+'<b>Proaktiv</b> &#8211; die Routine findet ihre Arbeit selbst':
+    '<b>Proactive</b> &#8211; the routine finds its own work',
+
+# --- 23.12.2026: Nachpruefung an der Doku ---
+'Nicht, wenn jede ihre eigene Arbeitskopie bekommt, einen <b>Worktree</b>. In der Cloud startet jeder Lauf mit einer frischen Kopie, auf deinem Rechner stellst du es&nbsp;ein.':
+    'Not if each one gets its own copy of the project, a <b>worktree</b>. In the cloud every run starts from a fresh copy, on your computer you switch it&nbsp;on.',
+'Kein Rätselraten: jede Änderung wird gegen den Eval getestet, und nur was wirklich besser abschneidet, bleibt&nbsp;drin.':
+    'No guesswork: every change gets tested against the eval, and only what actually scores better stays&nbsp;in.',
+'Dann ist Schluss. <code>/loop</code> braucht eine laufende Sitzung und endet spätestens nach 30&nbsp;Tagen. <b>Desktop-Aufgaben</b> brauchen die offene App und einen wachen Rechner. <code>/schedule</code> läuft in der Cloud &#8211; dafür ohne deine lokalen&nbsp;Dateien.':
+    'Then it&#8217;s over. <code>/loop</code> needs a running session and ends after 30&nbsp;days at the latest. <b>Desktop tasks</b> need the open app and a computer that is awake. <code>/schedule</code> runs in the cloud &#8211; but without your local&nbsp;files.',
+'Manchmal reicht ein Tag, manchmal braucht es mehrere Anläufe, bis der Ablauf zuverlässig sitzt. Das ist eingeplant, kein Fehlschlag.':
+    'Sometimes one day is enough, sometimes it takes several attempts before the routine works reliably. That&#8217;s expected, not a failure.',
 }

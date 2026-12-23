@@ -22,12 +22,20 @@ selbst ist die Quelle und wird direkt bearbeitet. Sie liegt unter
 `~/claude/server-setup-quelle/anleitung-v3.html` (bis 28.08.2026 `~/claude/florian/` —
 die erste Ausgabe war für einen Bekannten geschrieben, der Ordner trug lange dessen
 Namen; beim Aufräumen umbenannt). Beim Veröffentlichen wird sie in
-`KI-Server-Assistent-Ausgabe-4.*` umbenannt (Ausgabe 4 seit 13.11.2026; die Quelldatei heißt weiter `anleitung-v3.html`); die Umbenennung erledigt
+`KI-Server-Assistent-Ausgabe-5.*` umbenannt (Ausgabe 5 seit 23.12.2026; die Quelldatei heißt weiter `anleitung-v3.html`); die Umbenennung erledigt
 `zielname_von()` im Veröffentlichungsskript.
 
-**Bei einer neuen Ausgabe** sind es fünf Stellen: `<title>`, die Fußzeile in `@page`,
-der Titelkasten, der Kasten „Was in dieser Ausgabe neu ist" — und `zielname_von()`
-im Veröffentlichungsskript, sonst landet die neue Ausgabe unter dem alten Dateinamen.
+**Bei einer neuen Ausgabe** anfassen: `<title>`, die Fußzeile in `@page`, der Titelkasten,
+Anhang C „Was sich geändert hat“, die Köpfe der vier Prompt-Dateien, `TITEL`/`FUSS_MITTE` in
+`texte_en.py`, die Ersetzungen in `uebersetze.py` — und im Veröffentlichungsskript `zielname_von()`,
+die Zeitstempel-Liste und die Erreichbarkeitsprüfung. Dazu READMEs, Webseite und eine Weiterleitung in
+`web/htaccess`; die alten Dateien danach vom Webserver löschen.
+
+**Aufbau seit Ausgabe 5:** Grundstrecke (Teil 1–5) → Betrieb (6) → freiwilliger Ausbau (7–10) → Anhang.
+Der Bootstrap-Prompt legt den Dienst nur an (`enable`, nicht `start`), weil sonst zwei Claudes am selben
+Gespräch hingen; der eine Neustart in Teil 5 ist Erststart und Probe zugleich (Testwort). Alles
+Freiwillige steht in `setup-prompt-ausbau.txt` / `setup-prompt-extras-en.txt` (Quelle `setup-ausbau*.txt`)
+in vier einzeln kopierbaren Blöcken.
 
 ## Chromium auf diesem Server (Snap)
 
@@ -117,7 +125,7 @@ dem sie entsteht. Daraus folgt zweierlei.
 **Was hier gelernt wird, gehört hinein.** Beispiel: Dass dem Systemdienst
 `--continue` fehlte und er nach jedem Neustart bei null anfing, fiel im Alltag auf —
 in Ausgabe 3 steht es. Ebenso Ausgabe 4: Der Mailcheck dieses Servers lief bis 13.11.2026
-mit `python3` und unbeschränktem Lesen — jetzt zeigt Teil 6, wie man den Lauf hart begrenzt. Wer am Setup etwas verbessert, sollte prüfen, ob die Anleitung
+mit `python3` und unbeschränktem Lesen — jetzt zeigt Anhang B (bis Ausgabe 4: Teil 6), wie man den Lauf hart begrenzt. Wer am Setup etwas verbessert, sollte prüfen, ob die Anleitung
 nachzuziehen ist.
 
 **Nichts Persönliches darf hinein.** Vor jeder Veröffentlichung prüfen: echte
@@ -211,7 +219,7 @@ Zwei Dinge, die beim Umbau aufgefallen sind:
 Die englischen Dateinamen sind fest und werden von `zielname_von()` im
 Veröffentlichungsskript vergeben: `Claude-Code-Command-Reference.*`,
 `claude-code-comic-en.*`, `cowork-comic-en.*`, `loop-comic-en.*`,
-`AI-Server-Assistant-Edition-4.*`, `setup-prompt-en.txt`. Auf der Webseite liegen sie **im selben Ordner** wie die
+`AI-Server-Assistant-Edition-5.*`, `setup-prompt-en.txt`, `setup-prompt-extras-en.txt`. Auf der Webseite liegen sie **im selben Ordner** wie die
 deutschen; die Projektseiten bleiben deutsch und bekommen nur eine Zeile mit dem
 Verweis darauf.
 
@@ -288,6 +296,16 @@ hinter „Selbst-Pacing“ (eingebauter Wartungsauftrag, eigene Fassung per `loo
 offene Sitzung, solange die App läuft), Cloud — und die Verifikations-Seite nennt „zwei
 unabhängige Wege“ für Arbeit ohne Tests (Anlass: Anthropic-Artikel „Yes, Claude can do
 Nine Loops“ vom 25.09.2026 — dort sind Feynman-Schleifen gemeint, keine Agenten-Schleifen).
+
+**Am 23.12.2026 neu geordnet, 19 Seiten:** Das Heft geht die vier Stufen jetzt wirklich der Reihe nach
+durch, immer am selben Beispiel (ein Absturz beim Speichern), erst danach kommt das Handwerk. „Proaktiv“
+heißt überall: auch der **Auftrag** wird abgegeben. Der eigene Server (Cron + `claude -p`) steht als vierter
+Weg neben `/loop`, Desktop und Cloud.
+
+**Das Claude-Code-Heft hat seit 23.12.2026 vier Teile** (Grundlagen, Erweitern, Automatisieren, Sicher
+arbeiten) bei weiter 37 Seiten; oben links steht der Teil (`MARKE` im Bauskript, gilt für alle folgenden
+`panel()`-Aufrufe). Die Seite „Der Weg“ nennt feste Startseiten — beim Verschieben von Seiten mitziehen. Die beiden
+Cowork-Seiten sind entfallen, das deckt Heft 2 ab.
 
 ## Verschwundene Slash-Befehle sind fast immer ein Auslesefehler
 

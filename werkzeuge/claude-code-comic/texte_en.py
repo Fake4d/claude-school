@@ -564,6 +564,122 @@ TEXTE = {
     "getting things done → level 2 · building tools that run by themselves → Code",
 "<b>Arbeiten lassen</b> &#8211; früher Cowork, Deine Ordner ohne Terminal":
     "<b>Letting it work</b> &#8211; formerly Cowork, your folders without a terminal",
+
+# --- 23.12.2026: vier Teile, neuer Einstieg ---
+'Fangen wir ganz vorne an: Was ist Claude Code&nbsp;überhaupt?':
+    'Let&#8217;s start at the very beginning: what is Claude Code,&nbsp;anyway?',
+'Ein Claude, der nicht nur redet, sondern auf Deinem Rechner <b>arbeitet</b>: Er liest Deine Dateien, ändert sie, führt Befehle aus und sieht nach, ob es geklappt&nbsp;hat.':
+    'A Claude that does not just talk but <b>works</b> on your computer: it reads your files, changes them, runs commands and checks whether it&nbsp;worked.',
+'Gebaut ist es für Quelltext. Es räumt aber genauso Ordner auf, wertet Listen aus oder betreut einen Server. Du sagst in normaler Sprache, was Du&nbsp;willst.':
+    'It was built for source code. But it tidies folders, evaluates lists or looks after a server just as well. You say what you want in plain&nbsp;language.',
+'Du sagst das Ziel':
+    'You name the goal',
+'Dateien lesen':
+    'read files',
+'ändern':
+    'change',
+'ausführen':
+    'run',
+'prüfen':
+    'check',
+'auf Deinem Rechner, mit Deinen Dateien':
+    'on your computer, with your files',
+'Ich höre ständig neue Begriffe. Wo fange ich da&nbsp;an?':
+    'I keep hearing new terms. Where do I even&nbsp;start?',
+'Bei den <b>Grundlagen</b>. Damit kannst Du schon richtig arbeiten, und alles andere baut darauf&nbsp;auf.':
+    'With the <b>basics</b>. They are enough to get real work done, and everything else builds on&nbsp;them.',
+'Danach bringst Du Claude Neues bei, lässt es allein laufen und ziehst zum Schluss die Grenzen. Oben links steht immer, in welchem Teil Du gerade&nbsp;bist.':
+    'After that you teach Claude new things, let it run on its own and finally draw the lines. The top left corner always tells you which part you are&nbsp;in.',
+'<b>1 · Grundlagen</b><span>anfangen, fragen, anhalten, merken – ab Seite 1</span>':
+    '<b>1 · Basics</b><span>starting, asking, stopping, remembering – from page 1</span>',
+'<b>2 · Erweitern</b><span>Skills, MCP, Hooks, Subagents – ab Seite 18</span>':
+    '<b>2 · Extending</b><span>skills, MCP, hooks, subagents – from page 18</span>',
+'<b>3 · Automatisieren</b><span>parallel, nach Plan, in Schleife – ab Seite 27</span>':
+    '<b>3 · Automating</b><span>in parallel, on schedule, in a loop – from page 27</span>',
+'<b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 33</span>':
+    '<b>4 · Working safely</b><span>limits, outside content, checking – from page 33</span>',
+'Teil 1 reicht für den Anfang völlig':
+    'Part 1 is all you need to begin with',
+'Und wie probiere ich das aus, ohne etwas kaputt zu&nbsp;machen?':
+    'And how do I try it out without breaking&nbsp;anything?',
+'Mit einem Übungsordner voller <b>Kopien</b>. Geh im Terminal hinein, tippe <code>claude</code> und sag, was Du brauchst. In der App wählst Du den Ordner&nbsp;aus.':
+    'With a practice folder full of <b>copies</b>. Go there in the terminal, type <code>claude</code> and say what you need. In the app you pick the&nbsp;folder.',
+'Nimm etwas, das Du selbst nachprüfen kannst. So merkst Du schnell, was Claude gut kann &#8211; und wie Du fragen&nbsp;musst.':
+    'Choose something you can check yourself. That way you quickly learn what Claude is good at &#8211; and how to&nbsp;ask.',
+'Ordner kopieren':
+    'copy a folder',
+'claude starten':
+    'start claude',
+'Auftrag geben':
+    'give the task',
+'nachsehen':
+    'take a look',
+'zum Beispiel':
+    'for example',
+'&#8222;Benenne die Fotos hier nach ihrem Aufnahmedatum um. Zeig mir vorher fünf Beispiele.&#8220;':
+    '&#8220;Rename the photos in here by the date they were taken. Show me five examples first.&#8221;',
+'fünf Minuten, und Du hast das Prinzip verstanden':
+    'five minutes, and you have got the idea',
+'Wenn das alles allein läuft &#8211; wie ziehe ich dann feste&nbsp;Grenzen?':
+    'If all of this runs by itself &#8211; how do I draw firm&nbsp;lines?',
+'Mit Regeln, die nicht Claude einhält, sondern das Programm erzwingt: <code>/permissions</code>. Verbieten, nachfragen, erlauben &#8211; und <b>verbieten gewinnt&nbsp;immer</b>.':
+    'With rules that the program enforces rather than Claude: <code>/permissions</code>. Deny, ask, allow &#8211; and <b>deny always&nbsp;wins</b>.',
+'Ein Satz in CLAUDE.md ist nur eine Bitte. Was auf keinen Fall passieren darf, gehört in eine Regel oder einen Hook. <code>/sandbox</code> engt auf Mac und Linux zusätzlich ein, was Befehle&nbsp;dürfen.':
+    'A sentence in CLAUDE.md is only a request. What must never happen belongs in a rule or a hook. On Mac and Linux, <code>/sandbox</code> also narrows down what commands may&nbsp;do.',
+'<b>Verbieten</b><span>Read(./.env) – Zugangsdaten bleiben zu</span>':
+    '<b>Deny</b><span>Read(./.env) – credentials stay closed</span>',
+'<b>Nachfragen</b><span>Bash(git push *) – erst nach Deinem Ja</span>':
+    '<b>Ask</b><span>Bash(git push *) – only after your yes</span>',
+'<b>Erlauben</b><span>Bash(npm test *) – darf ohne Rückfrage laufen</span>':
+    '<b>Allow</b><span>Bash(npm test *) – may run without asking</span>',
+'geprüft wird von oben nach unten, der erste Treffer zählt':
+    'checked from top to bottom, the first match counts',
+'Und wo finde ich das? Nur im&nbsp;Terminal?':
+    'And where do I find it? Only in the&nbsp;terminal?',
+'Reden, arbeiten lassen, Code &#8211; wann nehme ich denn&nbsp;was?':
+    'Talk, let it work, code &#8211; when do I use&nbsp;which?',
+'zu Stufe 1 und 2 gibt es je ein eigenes Heft':
+    'stages 1 and 2 each have a comic of their own',
+'Muss ich dann jedes Mal alles neu&nbsp;erklären?':
+    'Do I have to explain everything again each time,&nbsp;then?',
+'Nein, dafür gibt es <b>CLAUDE.md</b> &#8211; die Bedienungs&shy;anleitung, die Du Claude gibst: wie Dein Projekt funktioniert, welche Regeln gelten, was es lassen&nbsp;soll.':
+    'No, that is what <b>CLAUDE.md</b> is for &#8211; the manual you give Claude: how your project works, which rules apply, what to leave&nbsp;alone.',
+'Claude liest sie bei jedem Start von selbst. Es gibt sie global in <code>~/.claude/</code>, im Projekt&shy;ordner und pro Unter&shy;ordner. <code>/init</code> schreibt Dir eine erste&nbsp;Fassung.':
+    'Claude reads it by itself at every start. It can be global in <code>~/.claude/</code>, in the project folder and per subfolder. <code>/init</code> writes you a first&nbsp;version.',
+'Nimm den Bericht, den Du jede Woche brauchst: Anweisungen, Ablauf und Beispiele einmal aufschreiben &#8211; danach rufst Du ihn nur noch&nbsp;auf.':
+    'Take the report you need every week: write down instructions, procedure and examples once &#8211; from then on you just call&nbsp;it.',
+'Und wie kommt Claude an GitHub, Slack oder meinen&nbsp;Kalender?':
+    'And how does Claude get to GitHub, Slack or my&nbsp;calendar?',
+'Über <b>MCP</b>. Das ist im Grunde die Art, wie Claude sich mit Dingen außerhalb von Claude&nbsp;verbindet.':
+    'Via <b>MCP</b>. That is basically how Claude connects to things outside of&nbsp;Claude.',
+'Kann ich Claude auch an mehreren Sachen gleichzeitig arbeiten&nbsp;lassen?':
+    'Can I have Claude work on several things at the same&nbsp;time?',
+'In der Desktop-App liegen mehrere Sitzungen nebeneinander, auf Wunsch jede in ihrer eigenen Git-Arbeitskopie. So kommen sie sich nicht in die Quere, auch wenn sie an derselben Stelle werkeln.':
+    'In the desktop app several sessions sit side by side, each in its own Git working copy if you like. That way they don&#8217;t get in each other&#8217;s way, even when they tinker with the same spot.',
+'<b>/permissions</b> &#8211; feste Grenzen, die das Programm durchsetzt':
+    '<b>/permissions</b> &#8211; firm limits that the program enforces',
+'Teil 1 &middot; Grundlagen':
+    'Part 1 &middot; Basics',
+'Teil 2 &middot; Erweitern':
+    'Part 2 &middot; Extending',
+'Teil 3 &middot; Automatisieren':
+    'Part 3 &middot; Automating',
+'Teil 4 &middot; Sicher arbeiten':
+    'Part 4 &middot; Working safely',
+
+# --- 23.12.2026: Nachpruefung an der Doku ---
+'Nein – bevor Claude Code Dateien bearbeitet, setzt es automatisch Sicherungs&shy;punkte. Zweimal <kbd>Esc</kbd> oder <code>/rewind</code>, und Du spulst zurück: Gespräch, Dateien oder&nbsp;beides.':
+    'No – before Claude Code edits files, it sets checkpoints automatically. <kbd>Esc</kbd> twice or <code>/rewind</code>, and you roll back: conversation, files or&nbsp;both.',
+'Was ein Terminal-Befehl löscht oder verschiebt, holt das <b>nicht</b> zurück. Dafür brauchst Du eine Kopie oder&nbsp;Git.':
+    'What a terminal command deletes or moves does <b>not</b> come back this way. For that you need a copy or&nbsp;Git.',
+'<b>Verbieten</b><span>Read(./.env) – Claude öffnet die Datei nicht</span>':
+    '<b>Deny</b><span>Read(./.env) – Claude does not open the file</span>',
+'Claude Code bekommt den ganzen Rechner. Hier baust Du ihm eigene Werkzeuge – Befehle, Skripte, ganze Dienste –, die auch laufen, wenn Du weg bist.':
+    'Claude Code gets the whole machine. Here you build it tools of your own – commands, scripts, whole services – that keep running when you are away.',
+'Eingebaut sind zum Beispiel <code>/clear</code> und <code>/compact</code>. Später kommen eigene dazu, aus den Skills in Teil&nbsp;2.':
+    '<code>/clear</code> and <code>/compact</code>, for example, are built in. Later you add your own, from the skills in part&nbsp;2.',
+"<b>Änderungen ok</b><span>ändert und verschiebt Dateien, fragt sonst nach</span>":
+    "<b>Accept edits</b><span>changes and moves files, otherwise asks</span>",
 }
 
 # Seitentitel und Sprachkennung des Dokuments.
