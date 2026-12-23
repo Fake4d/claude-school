@@ -237,6 +237,7 @@ SLASH = {
 "setup-vertex": "Google Vertex AI neu einrichten.",
 "skill-doctor": "Zeigen, welche geladenen Skills ungenutzt Kontext kosten.",
 "skills": "Verfügbare Skills auflisten.",
+"snow": "Schnee aus- oder einschalten.",
 "status": "Zustand anzeigen: Version, Modell, Konto, Anbindung.",
 "statusline": "Statuszeile einrichten.",
 "stickers": "Claude-Code-Aufkleber bestellen.",

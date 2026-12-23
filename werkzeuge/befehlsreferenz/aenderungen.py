@@ -7,21 +7,19 @@ die andere mit. Reines HTML, wie es im Kasten steht (<p>…</p>).
 """
 
 DE = """
-<p>Gegenüber {vorg}: <b>Neu ist <code>/letter</code>. Zwei Artifact-Befehle stehen nicht mehr in jedem Menü.</b></p>
+<p>Gegenüber {vorg}: <b>Neu ist <code>/snow</code>. Sonst hat sich in der Referenz nichts geändert.</b></p>
 <ul>
-<li>Neu: <code>/letter</code> öffnet deinen Brief vom Claude-Code-Team. Im Changelog ist der Befehl nicht erwähnt.</li>
-<li><code>/artifact-capabilities</code> und <code>/artifact-diagramming</code> fehlen im Menü der geprüften Installation. Das Programm verweist aber weiter auf beide, und der Changelog nennt keinen Wegfall. Deshalb bleiben sie in dieser Liste.</li>
-<li>Laut Changelog sind Opus 5.6 und Sonnet 5.6 jetzt in den meisten Tarifen der Standard ihrer Modellreihe.</li>
-<li>Optionen und Unterbefehle sind unverändert – jetzt 142 statt 141 Slash-Befehle.</li>
+<li>Neu: <code>/snow</code> schaltet den Schnee aus oder ein. Im Changelog ist der Befehl nicht erwähnt – er nennt nur Fehlerbehebungen und Verbesserungen der Zuverlässigkeit.</li>
+<li>Kein Befehl ist weggefallen, keine Beschreibung wurde geändert.</li>
+<li>Optionen und Unterbefehle sind unverändert – jetzt 143 statt 142 Slash-Befehle.</li>
 </ul>
 """
 
 EN = """
-<p>Compared with {vorg}: <b><code>/letter</code> is new. Two Artifact commands no longer appear in every menu.</b></p>
+<p>Compared with {vorg}: <b><code>/snow</code> is new. Nothing else in the reference has changed.</b></p>
 <ul>
-<li>New: <code>/letter</code> opens your letter from the Claude Code team. The changelog does not mention the command.</li>
-<li><code>/artifact-capabilities</code> and <code>/artifact-diagramming</code> are missing from the menu of the installation checked. The program still refers to both, though, and the changelog mentions no removal. That is why they stay in this list.</li>
-<li>According to the changelog, Opus 5.6 and Sonnet 5.6 are now the default of their model family on most plans.</li>
-<li>Options and subcommands are unchanged – now 142 slash commands instead of 141.</li>
+<li>New: <code>/snow</code> turns the snow off or on. The changelog does not mention the command – it only lists bug fixes and reliability improvements.</li>
+<li>No command was removed and no description was changed.</li>
+<li>Options and subcommands are unchanged – now 143 slash commands instead of 142.</li>
 </ul>
 """

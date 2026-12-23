@@ -1211,6 +1211,16 @@
   "verfuegbar": true
  },
  {
+  "name": "snow",
+  "typ": "laufzeit",
+  "desc": "Turn the snow off or on",
+  "variabel": false,
+  "hint": "",
+  "aliases": [],
+  "enabled": "laufzeit",
+  "verfuegbar": true
+ },
+ {
   "name": "status",
   "typ": "local-jsx",
   "desc": "Show version, account, model, MCP servers, and setup warnings",
