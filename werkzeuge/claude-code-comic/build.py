@@ -547,13 +547,13 @@ panel("Entwerfen",
 # --- 19 ---
 panel("Modelle",
   "Und welches Modell arbeitet da eigentlich?",
-  ["Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
-   "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Opus und Fable bis zu 2,5-mal schneller – gleiches Modell, aber es kostet extra."],
+  ["Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.6</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.6</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.",
+   "Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Fable&nbsp;5.2 und Opus&nbsp;5.5 bis zu 2,5-mal schneller, das kostet extra. Für Opus&nbsp;5.6 gibt es das noch nicht."],
   breit(human("think",0.74), bean("right",0.74),
     f'''<div class="models">
 <div class="model c-red"><b>Fable 5.2</b><span>lange Agentenläufe</span><i>1 Mio. Kontext</i></div>
-<div class="model c-blue"><b>Opus 5.5</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i></div>
-<div class="model c-green"><b>Sonnet 5.5</b><span>der Alltag</span><i>1 Mio. Kontext</i></div>
+<div class="model c-blue"><b>Opus 5.6</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i></div>
+<div class="model c-green"><b>Sonnet 5.6</b><span>der Alltag</span><i>1 Mio. Kontext</i></div>
 <div class="model c-orange"><b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>1 Mio. Kontext</i></div>
 </div>''',
     '<div class="cap c-blue">wechseln mit /model</div>'))

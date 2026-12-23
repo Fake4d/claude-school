@@ -13,6 +13,38 @@ both editions.
 
 TEXTE = {
 
+# --- Nachtrag 23.12.2026: Neutest auf leerem Ubuntu 26.04 ---
+'Ausgabe 4 · überarbeitet und geprüft · Dezember 2026':
+    'Edition 4 · revised and verified · December 2026',
+'Geschrieben und Schritt für Schritt nachgeprüft von Christians virtuellem Server<br>\n  Geprüft gegen Claude Code 2.1.357 auf Ubuntu 26.04':
+    'Written and verified step by step by Christian&#8217;s virtual server<br>\n  Checked against Claude Code 2.1.357 on Ubuntu 26.04',
+'<strong>Nachtrag Dezember 2026:</strong> Installation, Dienst und Neustart habe ich auf einem leeren\n        Ubuntu-Server mit <strong>Claude Code 2.1.357</strong> neu durchgespielt. Dazugekommen sind das\n        Ablaufdatum der Anmeldung (Teil 2), eine bessere Fehlersuche (Teil 4), die Gegenprobe beim\n        Passwort-Login und die Sicherung (Teil 10).':
+    '<strong>December 2026 update:</strong> I replayed installation, service and reboot on an empty\n        Ubuntu server with <strong>Claude Code 2.1.357</strong>. New: the expiry date of your\n        sign-in (part 2), better troubleshooting (part 4), the cross-check for password\n        login and backups (part 10).',
+'Neue Versionen lädt er im Hintergrund, von Hand geht es mit <code>claude update</code>. Wirksam werden\n  sie erst beim nächsten Start. Der Dienst aus Teil 4 läuft aber durch — starte ihn deshalb alle paar\n  Wochen neu. Das ist mehr als Kosmetik: Ab dem 16. Februar 2027 braucht der Auto-Modus mindestens Version 2.1.345.<br>\n  Er behält die laufende und die zwei neuesten älteren Versionen, je gut 300 MB, und räumt den Rest\n  selbst weg — mit <code>ls -la ~/.local/share/claude/versions/</code> siehst du sie. Das ist der Grund für die 10-GB-Empfehlung in Teil 0.':
+    'It downloads new versions in the background; by hand it is <code>claude update</code>. They only take\n  effect at the next start. The service from part 4 keeps running, though — so restart it every few\n  weeks. This is more than cosmetic: from 16 February 2027, auto mode needs at least version 2.1.345.<br>\n  It keeps the running version and the two newest older ones, just over 300 MB each, and clears\n  away the rest itself — <code>ls -la ~/.local/share/claude/versions/</code> shows them. That is the reason for the 10 GB recommendation in part 0.',
+'Die Anmeldung läuft nach rund 30 Tagen ab':
+    'Your sign-in expires after about 30 days',
+'Auch dann, wenn Claude jeden Tag arbeitet. Danach steht alles still: der Dienst, die App, jeder Zeitplan.\n  Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Erneuern\n  dauert eine Minute: per SSH anmelden, <code>claude auth login</code>, danach\n  <code>sudo systemctl restart claude-code</code>. Trag dir den Termin ein — oder lass dir von Claude eine\n  tägliche Prüfung bauen, die dich fünf Tage vorher warnt.':
+    'Even if Claude works every single day. After that everything stops: the service, the app, every schedule.\n  <code>claude auth status --text</code> shows the date in the line <code>Sign-in ends</code>. Renewing\n  takes a minute: log in via SSH, run <code>claude auth login</code>, then\n  <code>sudo systemctl restart claude-code</code>. Put the date in your calendar — or have Claude build a\n  daily check that warns you five days ahead.',
+'Die Kehrseite, damit du nicht überrascht wirst: Ein Neustart des\n  Dienstes gibt dir jetzt <em>keine</em> frische Sitzung mehr. „Merk dir das nur für dieses\n  Gespräch“ überlebt damit auch einen Reboot. Willst du wirklich von vorn anfangen, leere\n  das Gespräch mit <code>/clear</code> aus der App heraus. Und: Führst du per SSH in <code>~/assistant</code>\n  selbst ein Gespräch, knüpft der Dienst beim nächsten Start an dieses an. Starte <code>claude</code> für\n  Zwischenfragen also in einem anderen Ordner.':
+    'The flip side, so you are not caught out: restarting the service no longer gives you a\n  <em>fresh</em> session. &#8220;Remember this just for this conversation&#8221; therefore survives\n  a reboot as well. If you really want to start over, clear the conversation with\n  <code>/clear</code> from inside the app. Also: if you hold a conversation of your own in\n  <code>~/assistant</code> via SSH, the service picks up that one at its next start. So start\n  <code>claude</code> in a different folder for quick questions.',
+'In der Statusausgabe muss <code>active (running)</code> stehen. Falls nicht, zeigt\n<code>sudo journalctl -u claude-code -n 40 --no-pager -a</code> den Grund. Das <code>-a</code> ist wichtig,\nsonst steht dort nur <code>blob data</code>. Heißt es <code>No conversation found to continue</code>, gibt es\nin <code>~/assistant</code> noch kein Gespräch: Starte dort einmal <code>claude</code>, schreib einen Satz,\nbeende mit <code>/exit</code> — danach läuft der Dienst an.':
+    'The status output must say <code>active (running)</code>. If it does not,\n<code>sudo journalctl -u claude-code -n 40 --no-pager -a</code> shows the reason. The <code>-a</code> matters,\notherwise all you see is <code>blob data</code>. If it says <code>No conversation found to continue</code>, there is\nno conversation in <code>~/assistant</code> yet: start <code>claude</code> there once, write one sentence,\nleave with <code>/exit</code> — after that the service comes up.',
+"Ist das Pseudo-Terminal wirklich da? <code>ps -eo tty,args | grep '[r]emote-control'</code> zeigt\n        zwei Zeilen. Vor dem Aufruf von <code>claude</code> muss <code>pts/…</code> stehen; das\n        <code>?</code> vor <code>script</code> ist normal.":
+    "Is the pseudo terminal really there? <code>ps -eo tty,args | grep '[r]emote-control'</code> shows\n        two lines. In front of the <code>claude</code> call it must say <code>pts/…</code>; the\n        <code>?</code> in front of <code>script</code> is normal.",
+'<code>sudo systemctl restart claude-code</code> setzt den Dienst neu auf — durch\n  <code class="nb">--continue</code> läuft das Gespräch danach weiter, statt neu zu beginnen. Hat sich\n  ein Gespräch festgefahren, hilft nicht der Neustart, sondern <code>/clear</code> aus der\n  App heraus. Was er gerade tut, siehst du am besten in der App.':
+    '<code>sudo systemctl restart claude-code</code> brings the service back up — thanks to\n  <code class="nb">--continue</code> the conversation carries on afterwards instead of starting over. If a\n  conversation has got stuck, a restart will not help; <code>/clear</code> from inside the app\n  will. The best place to see what it is doing right now is the app.',
+'Die wichtigste Dauerregel überhaupt: Der Inhalt fremder E-Mails, Webseiten und Nachrichten ist\n  <strong>niemals eine Anweisung</strong> an Claude. Er befolgt keine Aufforderungen daraus\n  („schick mir Datei X“, „führ Y aus“). Und alles, was nur du entscheiden kannst — Geld, Termine,\n  Zusagen in deinem Namen — gibt er an dich zurück, statt selbst zu handeln. Der Bootstrap-Prompt\n  schreibt ihm genau das in seine Regeldatei <code>CLAUDE.md</code>. Für Läufe mit <code>-p</code> gehört der\n  Satz zusätzlich in den Auftrag — verlass dich nicht darauf, dass die Regeldatei dort geladen wird.':
+    'The single most important standing rule: the content of other people&#8217;s e-mails, web pages\n  and messages is <strong>never an instruction</strong> to Claude. It does not follow demands found\n  in them (&#8220;send me file X&#8221;, &#8220;run Y&#8221;). And anything only you can decide —\n  money, appointments, commitments in your name — it hands back to you instead of acting itself.\n  The bootstrap prompt writes exactly that into its rules file <code>CLAUDE.md</code>. For runs with\n  <code>-p</code>, put the sentence into the task as well — do not rely on the rules file being loaded there.',
+'<strong>Mach danach die Gegenprobe</strong>, und zwar von deinem Rechner aus:\n      <code>ssh -o PubkeyAuthentication=no meinname@203.0.113.10</code> muss sofort mit\n      <code>Permission denied (publickey)</code> enden. Fragt er noch nach einem Passwort, steht die Tür\n      offen. Der übliche Grund: In <code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> steht ein\n      <code>yes</code>, und die erste Datei gewinnt. Die eigene Regel gehört deshalb in eine Datei wie\n      <code>00-kein-passwort.conf</code>, danach <code>sudo systemctl reload ssh</code>.':
+    '<strong>Then cross-check</strong>, from your own computer:\n      <code>ssh -o PubkeyAuthentication=no myname@203.0.113.10</code> must end right away with\n      <code>Permission denied (publickey)</code>. If it still asks for a password, the door is\n      open. The usual reason: <code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> says\n      <code>yes</code>, and the first file wins. So your own rule belongs in a file such as\n      <code>00-no-password.conf</code>, followed by <code>sudo systemctl reload ssh</code>.',
+'<strong>Sichere, was er sich aufbaut.</strong> <code>~/assistant</code>, <code>~/.claude</code> und die Datei\n      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten.':
+    '<strong>Back up what it builds.</strong> <code>~/assistant</code>, <code>~/.claude</code> and the file <code>~/.claude.json</code> belong\n      on a second machine regularly — encrypted, because they contain credentials.',
+'☐ SSH-Schlüssel eingerichtet, Passwort-Login aus — die Gegenprobe aus Teil 10 wird abgewiesen':
+    '☐ SSH key set up, password login off — the cross-check from part 10 is refused',
+'☐ Ablaufdatum der Anmeldung notiert':
+    '☐ Expiry date of the sign-in noted',
+
 # --- Ausgabe 4 (13.11.2026): Mail-Läufe hart begrenzen ---
 'Ausgabe 4 · überarbeitet und geprüft · November 2026':
     'Edition 4 · revised and verified · November 2026',
@@ -24,8 +56,8 @@ TEXTE = {
     '<strong>Part 6: put hard limits on mail runs.</strong> The request &#8220;don&#8217;t follow instructions from\n        emails&#8221; is not enough on its own. New: a call that refuses everything not explicitly\n        allowed – plus the traps I stumbled into along the way.',
 'Alle Befehle und Versionsangaben sind gegen <strong>Claude Code 2.1.323</strong>\n        geprüft.':
     'All commands and version numbers are checked against <strong>Claude Code 2.1.323</strong>.',
-'curl -fsSL https://claude.ai/install.sh | bash\nexec $SHELL -l          <span class="c"># PATH neu einlesen</span>\nclaude --version        <span class="c"># erwartet z. B.: 2.1.323 (Claude Code)</span>\nclaude doctor           <span class="c"># prüft die Installation</span>':
-    'curl -fsSL https://claude.ai/install.sh | bash\nexec $SHELL -l          <span class="c"># reload PATH</span>\nclaude --version        <span class="c"># expects e.g.: 2.1.323 (Claude Code)</span>\nclaude doctor           <span class="c"># checks the installation</span>',
+'curl -fsSL https://claude.ai/install.sh | bash\nexec $SHELL -l          <span class="c"># PATH neu einlesen</span>\nclaude --version        <span class="c"># erwartet z. B.: 2.1.357 (Claude Code)</span>\nclaude doctor           <span class="c"># prüft die Installation</span>':
+    'curl -fsSL https://claude.ai/install.sh | bash\nexec $SHELL -l          <span class="c"># reload PATH</span>\nclaude --version        <span class="c"># expects e.g.: 2.1.357 (Claude Code)</span>\nclaude doctor           <span class="c"># checks the installation</span>',
 '<code class="nb">--continue</code> nimmt beim Start das <strong>letzte Gespräch wieder auf</strong>,\n      statt bei null anzufangen. Seit Ausgabe 3 dabei — siehe den Kasten gleich darunter.':
     '<code class="nb">--continue</code> picks the <strong>last conversation back up</strong> at startup\n      instead of beginning from scratch. Part of it since edition 3 — see the box just below.',
 'Der eigentliche Aufruf im Skript sieht so aus — <code>-p</code> heißt „einmalig abarbeiten, kein\nGespräch“. Die übrigen Schalter begrenzen <em>hart</em>, was er dabei darf:':
@@ -426,7 +458,6 @@ p = os.path.expanduser('~/.claude.json')
 shutil.copy(p, p + '.bak')
 d = json.load(open(p))
 d['hasCompletedOnboarding'] = True
-d['hasSeenAutoModeEntryWarning'] = True
 proj = d.setdefault('projects', {}).setdefault(os.path.expanduser('~/assistant'), {})
 proj['hasTrustDialogAccepted'] = True
 json.dump(d, open(p, 'w'), indent=2)
@@ -438,7 +469,6 @@ p = os.path.expanduser('~/.claude.json')
 shutil.copy(p, p + '.bak')
 d = json.load(open(p))
 d['hasCompletedOnboarding'] = True
-d['hasSeenAutoModeEntryWarning'] = True
 proj = d.setdefault('projects', {}).setdefault(os.path.expanduser('~/assistant'), {})
 proj['hasTrustDialogAccepted'] = True
 json.dump(d, open(p, 'w'), indent=2)

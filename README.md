@@ -21,7 +21,7 @@ permanent operation).
 | [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 37 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
 | [**Loop Engineering as a comic**](loop-comic/loop-comic-en.pdf) | 18 pages | Special — bonus issue for stage 3: `/loop`, `/goal` and `/schedule` as one package, up to the proactive loop |
 | [**Command reference**](befehlsreferenz/Claude-Code-Command-Reference.pdf) | 10 pages | Looking things up — every terminal command, option and slash command |
-| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-4.pdf) | 11 pages | Building it yourself — from an empty rented server to Claude running around the clock |
+| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-4.pdf) | 12 pages | Building it yourself — from an empty rented server to Claude running around the clock |
 
 The German editions live next to them in the same folders; the
 [German README](README.de.md) lists them.

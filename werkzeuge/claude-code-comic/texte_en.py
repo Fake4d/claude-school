@@ -403,16 +403,16 @@ TEXTE = {
 
 # --- Modelle ---
 "Und welches Modell arbeitet da eigentlich?": "And which model is actually doing the work?",
-"Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.5</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.5</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.":
-    "As of December 2026: <b>Fable&nbsp;5.2</b> is the strongest and built for long runs, <b>Opus&nbsp;5.5</b> is the default and takes the heavy lifting, <b>Sonnet&nbsp;5.5</b> the everyday work, <b>Haiku&nbsp;5.5</b> the fast and cheap jobs.",
+"Stand Dezember 2026: <b>Fable&nbsp;5.2</b> ist das stärkste und für lange Läufe gebaut, <b>Opus&nbsp;5.6</b> ist voreingestellt und nimmt die schweren Sachen, <b>Sonnet&nbsp;5.6</b> den Alltag, <b>Haiku&nbsp;5.5</b> das Schnelle und Günstige.":
+    "As of December 2026: <b>Fable&nbsp;5.2</b> is the strongest and built for long runs, <b>Opus&nbsp;5.6</b> is the default and takes the heavy lifting, <b>Sonnet&nbsp;5.6</b> the everyday work, <b>Haiku&nbsp;5.5</b> the fast and cheap jobs.",
 "<b>Fable 5.2</b><span>lange Agentenläufe</span><i>1 Mio. Kontext</i>":
     "<b>Fable 5.2</b><span>long agent runs</span><i>1M context</i>",
-"Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Opus und Fable bis zu 2,5-mal schneller – gleiches Modell, aber es kostet extra.":
-    "Switch with <code>/model</code>. With <code>/fast</code> Opus and Fable answer up to 2.5 times faster – same model, but it costs extra.",
-"<b>Opus 5.5</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i>":
-    "<b>Opus 5.5</b><span>the default</span><i>1M context</i>",
-"<b>Sonnet 5.5</b><span>der Alltag</span><i>1 Mio. Kontext</i>":
-    "<b>Sonnet 5.5</b><span>everyday work</span><i>1M context</i>",
+"Umschalten mit <code>/model</code>. Mit <code>/fast</code> antworten Fable&nbsp;5.2 und Opus&nbsp;5.5 bis zu 2,5-mal schneller, das kostet extra. Für Opus&nbsp;5.6 gibt es das noch nicht.":
+    "Switch with <code>/model</code>. With <code>/fast</code> Fable&nbsp;5.2 and Opus&nbsp;5.5 answer up to 2.5 times faster, at extra cost. Opus&nbsp;5.6 can&#8217;t do that yet.",
+"<b>Opus 5.6</b><span>die Voreinstellung</span><i>1 Mio. Kontext</i>":
+    "<b>Opus 5.6</b><span>the default</span><i>1M context</i>",
+"<b>Sonnet 5.6</b><span>der Alltag</span><i>1 Mio. Kontext</i>":
+    "<b>Sonnet 5.6</b><span>everyday work</span><i>1M context</i>",
 "<b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>1 Mio. Kontext</i>":
     "<b>Haiku 5.5</b><span>fast &amp; cheap</span><i>1M context</i>",
 "wechseln mit /model": "switch with /model",

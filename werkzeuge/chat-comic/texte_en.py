@@ -274,10 +274,10 @@ TEXTE = {
     "If a job is genuinely hard, take a stronger model. If it just has to be quick, take the small one. As of December 2026 they are called:",
 "<b>Fable 5.2</b><span>das stärkste</span><i>nicht überall enthalten</i>":
     "<b>Fable 5.2</b><span>the strongest</span><i>not on every plan</i>",
-"<b>Opus 5.5</b><span>die schweren Sachen</span><i>denkt gründlich</i>":
-    "<b>Opus 5.5</b><span>the heavy jobs</span><i>thinks thoroughly</i>",
-"<b>Sonnet 5.5</b><span>der Alltag</span><i>die Voreinstellung</i>":
-    "<b>Sonnet 5.5</b><span>everyday work</span><i>the default</i>",
+"<b>Opus 5.6</b><span>die schweren Sachen</span><i>denkt gründlich</i>":
+    "<b>Opus 5.6</b><span>the heavy jobs</span><i>thinks thoroughly</i>",
+"<b>Sonnet 5.6</b><span>der Alltag</span><i>die Voreinstellung</i>":
+    "<b>Sonnet 5.6</b><span>everyday work</span><i>the default</i>",
 "<b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>für Kurzes</i>":
     "<b>Haiku 5.5</b><span>fast &amp; cheap</span><i>for short things</i>",
 "im Zweifel: einfach lassen": "when in doubt: leave it alone",

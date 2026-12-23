@@ -367,8 +367,8 @@ panel("Modelle",
   breit(human("think",0.74), bean("right",0.74),
     f'''<div class="models">
 <div class="model c-red"><b>Fable 5.2</b><span>das stärkste</span><i>nicht überall enthalten</i></div>
-<div class="model c-blue"><b>Opus 5.5</b><span>die schweren Sachen</span><i>denkt gründlich</i></div>
-<div class="model c-green"><b>Sonnet 5.5</b><span>der Alltag</span><i>die Voreinstellung</i></div>
+<div class="model c-blue"><b>Opus 5.6</b><span>die schweren Sachen</span><i>denkt gründlich</i></div>
+<div class="model c-green"><b>Sonnet 5.6</b><span>der Alltag</span><i>die Voreinstellung</i></div>
 <div class="model c-orange"><b>Haiku 5.5</b><span>schnell &amp; günstig</span><i>für Kurzes</i></div>
 </div>''',
     '<div class="cap">im Zweifel: einfach lassen</div>'))

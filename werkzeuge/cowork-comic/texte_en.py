@@ -164,8 +164,8 @@ TEXTE = {
     "You say phone – can I kick something off&nbsp;while I&#8217;m out?",
 "Ja – tipp die Aufgabe einfach in die Handy-App. Die Arbeit läuft in der Cloud weiter, Dein Rechner darf dabei aus sein.":
     "Yes – just type the task into the phone app. The work carries on in the cloud, your computer may be switched off.",
-"Nur wenn Claude an Deine Ordner auf dem Rechner muss, braucht es ihn wach und die Claude-App offen. Das frühere <b>Dispatch</b> bekommen Neue nicht mehr.":
-    "Only if Claude needs your folders on the computer does it have to be awake with the Claude app open. The former <b>Dispatch</b> is no longer offered to new users.",
+"Nur wenn Claude an Deine Ordner auf dem Rechner muss, braucht es ihn wach und die Claude-App offen. Das frühere <b>Dispatch</b> ist eingestellt.":
+    "Only if Claude needs your folders on the computer does it have to be awake with the Claude app open. The former <b>Dispatch</b> has been retired.",
 "Unterwegs": "On the go",
 "Auftrag tippen": "Type the task",
 "Claude arbeitet": "Claude works",
@@ -237,14 +237,14 @@ TEXTE = {
 "Darf es dann einfach alles machen?": "So may it simply do anything?",
 "Du entscheidest, wie weit die Leine ist. Es gibt zwei Stufen. Bei Pro, Max, Ultra und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.":
     "You decide how long the leash is. There are two levels. On Pro, Max, Ultra and Team it starts on <b>Automatic</b>, on Enterprise on <b>Manual</b>.",
-"Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe, die <i>alle</i> Kontrollen abschaltet – nur, wenn Du genau weißt, warum.":
-    "You switch levels in the chat box. The old Cowork still has a third level that switches <i>all</i> the checks off – only if you know exactly why.",
+"Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe <i>fast ohne</i> Kontrollen – nur, wenn Du genau weißt, warum.":
+    "You switch levels in the chat box. The old Cowork still has a third level that switches <i>almost all</i> the checks off – only if you know exactly why.",
 "<b>Manuell</b><span>fragt, bevor es handelt – Voreinstellung bei Enterprise</span>":
     "<b>Manual</b><span>asks before it acts – the default on Enterprise</span>",
 "<b>Automatisch</b><span>arbeitet durch, prüft vor den meisten Schritten auf Sicherheit – Voreinstellung bei Pro, Max, Ultra, Team</span>":
     "<b>Automatic</b><span>works straight through, safety-checks most steps first – the default on Pro, Max, Ultra, Team</span>",
-"<b>Ohne Rückfrage</b><span>nur im alten Cowork: nichts prüft mit</span>":
-    "<b>No questions</b><span>old Cowork only: nothing checks along</span>",
+"<b>Ohne Rückfrage</b><span>nur im alten Cowork: fast nichts prüft mit</span>":
+    "<b>No questions</b><span>old Cowork only: almost nothing checks along</span>",
 "In Deinen Ordnern endgültig löschen: nur nach Deinem ausdrücklichen Ja":
     "Deleting for good in your folders: only after your explicit yes",
 

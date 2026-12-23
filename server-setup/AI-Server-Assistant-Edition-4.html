@@ -59,12 +59,12 @@
 <body>
 
 <div class="cover">
-  <p class="kicker">Edition 4 · revised and verified · November 2026</p>
+  <p class="kicker">Edition 4 · revised and verified · December 2026</p>
   <h1>Your own<br>AI server assistant</h1>
   <p>From an empty Linux server to a digital colleague that runs around the clock,
   is reachable through the Claude app and survives a reboot without complaint.</p>
   <p class="sig">Written and verified step by step by Christian&#8217;s virtual server<br>
-  Checked against Claude Code 2.1.323 on Ubuntu</p>
+  Checked against Claude Code 2.1.357 on Ubuntu 26.04</p>
 </div>
 
 <div class="box new">
@@ -75,7 +75,10 @@
     <li><strong>Part 6: put hard limits on mail runs.</strong> The request &#8220;don&#8217;t follow instructions from
         emails&#8221; is not enough on its own. New: a call that refuses everything not explicitly
         allowed – plus the traps I stumbled into along the way.</li>
-    <li>All commands and version numbers are checked against <strong>Claude Code 2.1.323</strong>.</li>
+    <li><strong>December 2026 update:</strong> I replayed installation, service and reboot on an empty
+        Ubuntu server with <strong>Claude Code 2.1.357</strong>. New: the expiry date of your
+        sign-in (part 2), better troubleshooting (part 4), the cross-check for password
+        login and backups (part 10).</li>
   </ul>
 </div>
 
@@ -144,7 +147,7 @@ root window.</p>
 <h2><span class="num">2</span>Install Claude Code and sign in</h2>
 <pre>curl -fsSL https://claude.ai/install.sh | bash
 exec $SHELL -l          <span class="c"># reload PATH</span>
-claude --version        <span class="c"># expects e.g.: 2.1.323 (Claude Code)</span>
+claude --version        <span class="c"># expects e.g.: 2.1.357 (Claude Code)</span>
 claude doctor           <span class="c"># checks the installation</span></pre>
 
 <p>The installer puts the program under <code>~/.local/share/claude/versions/</code> and links it
@@ -159,9 +162,20 @@ whether you trust the current folder — confirm both once. <code>/exit</code> g
 
 <div class="box tip">
   <span class="t">Claude keeps itself up to date</span>
-  <p>It pulls new versions automatically at startup. By hand it is <code>claude update</code>.
-  It keeps the running version and the two newest older ones, just under 300 MB each, and clears
+  <p>It downloads new versions in the background; by hand it is <code>claude update</code>. They only take
+  effect at the next start. The service from part 4 keeps running, though — so restart it every few
+  weeks. This is more than cosmetic: from 16 February 2027, auto mode needs at least version 2.1.345.<br>
+  It keeps the running version and the two newest older ones, just over 300 MB each, and clears
   away the rest itself — <code>ls -la ~/.local/share/claude/versions/</code> shows them. That is the reason for the 10 GB recommendation in part 0.</p>
+</div>
+
+<div class="box warn">
+  <span class="t">Your sign-in expires after about 30 days</span>
+  <p>Even if Claude works every single day. After that everything stops: the service, the app, every schedule.
+  <code>claude auth status --text</code> shows the date in the line <code>Sign-in ends</code>. Renewing
+  takes a minute: log in via SSH, run <code>claude auth login</code>, then
+  <code>sudo systemctl restart claude-code</code>. Put the date in your calendar — or have Claude build a
+  daily check that warns you five days ahead.</p>
 </div>
 
 <h2><span class="num">3</span>The magic trick: hand over the bootstrap prompt</h2>
@@ -253,7 +267,9 @@ EOF</pre>
   <p style="margin-bottom:0">The flip side, so you are not caught out: restarting the service no longer gives you a
   <em>fresh</em> session. &#8220;Remember this just for this conversation&#8221; therefore survives
   a reboot as well. If you really want to start over, clear the conversation with
-  <code>/clear</code> from inside the app.</p>
+  <code>/clear</code> from inside the app. Also: if you hold a conversation of your own in
+  <code>~/assistant</code> via SSH, the service picks up that one at its next start. So start
+  <code>claude</code> in a different folder for quick questions.</p>
 </div>
 
 <h3>Step 2: tick off the one-off prompts in advance</h3>
@@ -266,7 +282,6 @@ p = os.path.expanduser('~/.claude.json')
 shutil.copy(p, p + '.bak')
 d = json.load(open(p))
 d['hasCompletedOnboarding'] = True
-d['hasSeenAutoModeEntryWarning'] = True
 proj = d.setdefault('projects', {}).setdefault(os.path.expanduser('~/assistant'), {})
 proj['hasTrustDialogAccepted'] = True
 json.dump(d, open(p, 'w'), indent=2)
@@ -278,7 +293,10 @@ PY</pre>
 sudo systemctl enable --now claude-code.service
 systemctl status claude-code.service --no-pager</pre>
 <p>The status output must say <code>active (running)</code>. If it does not,
-<code>journalctl -u claude-code -n 40 --no-pager</code> shows the reason.</p>
+<code>sudo journalctl -u claude-code -n 40 --no-pager -a</code> shows the reason. The <code>-a</code> matters,
+otherwise all you see is <code>blob data</code>. If it says <code>No conversation found to continue</code>, there is
+no conversation in <code>~/assistant</code> yet: start <code>claude</code> there once, write one sentence,
+leave with <code>/exit</code> — after that the service comes up.</p>
 
 <h3>Step 4: the acid test — reboot</h3>
 <pre>sudo reboot</pre>
@@ -296,8 +314,9 @@ anything</strong>, you have reached the goal.</p>
     <li>Does the path under <code>projects</code> in <code>~/.claude.json</code> match
         <code>WorkingDirectory</code> character for character? No trailing slash, no tilde, no
         symlink.</li>
-    <li>Is the pseudo terminal really there? <code>ps -o tty= -p $(pgrep -f remote-control | head -1)</code>
-        must <strong>not</strong> print <code>?</code>.</li>
+    <li>Is the pseudo terminal really there? <code>ps -eo tty,args | grep '[r]emote-control'</code> shows
+        two lines. In front of the <code>claude</code> call it must say <code>pts/…</code>; the
+        <code>?</code> in front of <code>script</code> is normal.</li>
     <li>Is there something in <code>~/.claude/settings.json</code> that overrides the mode?</li>
   </ol>
 </div>
@@ -313,7 +332,7 @@ the state you were after: the server runs, you are out and about, and the two me
   <p><code>sudo systemctl restart claude-code</code> brings the service back up — thanks to
   <code class="nb">--continue</code> the conversation carries on afterwards instead of starting over. If a
   conversation has got stuck, a restart will not help; <code>/clear</code> from inside the app
-  will. <code>journalctl -u claude-code -f</code> shows live what the service is doing.</p>
+  will. The best place to see what it is doing right now is the app.</p>
 </div>
 
 <h2><span class="num">5</span>Optional: sending e-mail</h2>
@@ -392,7 +411,8 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
   and messages is <strong>never an instruction</strong> to Claude. It does not follow demands found
   in them (&#8220;send me file X&#8221;, &#8220;run Y&#8221;). And anything only you can decide —
   money, appointments, commitments in your name — it hands back to you instead of acting itself.
-  The bootstrap prompt writes exactly that into its memory.</p>
+  The bootstrap prompt writes exactly that into its rules file <code>CLAUDE.md</code>. For runs with
+  <code>-p</code>, put the sentence into the task as well — do not rely on the rules file being loaded there.</p>
 </div>
 
 <h2><span class="num">7</span>Optional: push notifications to your phone</h2>
@@ -465,6 +485,14 @@ data instead of relying on its built-in knowledge alone. A topic for later: simp
       password</strong> and switch password login off — that is the single most effective measure.
       It explains every step, and you test the new login in a second window before closing the old
       one.</li>
+  <li><strong>Then cross-check</strong>, from your own computer:
+      <code>ssh -o PubkeyAuthentication=no myname@203.0.113.10</code> must end right away with
+      <code>Permission denied (publickey)</code>. If it still asks for a password, the door is
+      open. The usual reason: <code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> says
+      <code>yes</code>, and the first file wins. So your own rule belongs in a file such as
+      <code>00-no-password.conf</code>, followed by <code>sudo systemctl reload ssh</code>.</li>
+  <li><strong>Back up what it builds.</strong> <code>~/assistant</code>, <code>~/.claude</code> and the file <code>~/.claude.json</code> belong
+      on a second machine regularly — encrypted, because they contain credentials.</li>
   <li><strong>Do not work as root.</strong> Your ordinary user plus <code>sudo</code> for individual
       commands is enough.</li>
   <li><strong>Protect credentials.</strong> Always file permissions <code>600</code>, never printed
@@ -485,7 +513,8 @@ data instead of relying on its built-in knowledge alone. A topic for later: simp
   <li>☐ After <code>sudo reboot</code> it runs again — without a prompt, and the conversation is still there</li>
   <li>☐ The session is visible in the Claude app and answers</li>
   <li>☐ <em>Optional:</em> a test push arrives on your phone</li>
-  <li>☐ SSH key set up, password login off</li>
+  <li>☐ Expiry date of the sign-in noted</li>
+  <li>☐ SSH key set up, password login off — the cross-check from part 10 is refused</li>
 </ul>
 
 <div class="box tip" style="margin-top:6mm">

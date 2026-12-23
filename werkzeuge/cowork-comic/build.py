@@ -282,7 +282,7 @@ panel("Läuft weiter",
 panel("Vom Handy",
   "Du sagst Handy – kann ich auch von unterwegs etwas&nbsp;anstoßen?",
   ["Ja – tipp die Aufgabe einfach in die Handy-App. Die Arbeit läuft in der Cloud weiter, Dein Rechner darf dabei aus sein.",
-   "Nur wenn Claude an Deine Ordner auf dem Rechner muss, braucht es ihn wach und die Claude-App offen. Das frühere <b>Dispatch</b> bekommen Neue nicht mehr."],
+   "Nur wenn Claude an Deine Ordner auf dem Rechner muss, braucht es ihn wach und die Claude-App offen. Das frühere <b>Dispatch</b> ist eingestellt."],
   breit(human("point",0.78), bean("right",0.78),
     f'''<div class="chain">{chip("Unterwegs","blue")}{AR}{chip("Auftrag tippen","green")}{AR}{chip("Claude arbeitet","orange")}{AR}{chip("Ergebnis abholen","blue")}</div>''',
     f'''<div class="saybox c-green"><div class="say-label">Zum Beispiel unterwegs getippt:</div>
@@ -343,12 +343,12 @@ panel("Im Browser",
 panel("Berechtigungen",
   "Darf es dann einfach alles machen?",
   ["Du entscheidest, wie weit die Leine ist. Es gibt zwei Stufen. Bei Pro, Max, Ultra und Team steht sie anfangs auf <b>Automatisch</b>, bei Enterprise auf <b>Manuell</b>.",
-   "Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe, die <i>alle</i> Kontrollen abschaltet – nur, wenn Du genau weißt, warum."],
+   "Umschalten kannst Du im Chatfenster. Das alte Cowork kennt noch eine dritte Stufe <i>fast ohne</i> Kontrollen – nur, wenn Du genau weißt, warum."],
   breit(human("confused",0.78), bean("hips",0.78),
     f'''<div class="ladder">
 <div class="rung c-blue"><b>Manuell</b><span>fragt, bevor es handelt – Voreinstellung bei Enterprise</span></div>
 <div class="rung c-green"><b>Automatisch</b><span>arbeitet durch, prüft vor den meisten Schritten auf Sicherheit – Voreinstellung bei Pro, Max, Ultra, Team</span></div>
-<div class="rung c-red"><b>Ohne Rückfrage</b><span>nur im alten Cowork: nichts prüft mit</span></div>
+<div class="rung c-red"><b>Ohne Rückfrage</b><span>nur im alten Cowork: fast nichts prüft mit</span></div>
 </div>''',
     '<div class="cap c-green">In Deinen Ordnern endgültig löschen: nur nach Deinem ausdrücklichen Ja</div>'))
 
