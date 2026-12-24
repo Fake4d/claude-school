@@ -30,7 +30,7 @@ The German editions live next to them in the same folders; the
 
 The **command reference** is not copied from the documentation but read straight out
 of the installed build: `claude --help`, the help of every subcommand, and the command
-definitions inside the program itself. As of version 2.1.356 — 67 options,
+definitions inside the program itself. As of version 2.1.357 — 67 options,
 140 available slash commands, 3 present but switched off. A scheduled job keeps it
 current on every new release of the program.
 
