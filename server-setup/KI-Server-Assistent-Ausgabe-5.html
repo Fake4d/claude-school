@@ -359,6 +359,10 @@ Push und Web stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <
 SMTP-Server, Port, Adresse und Passwort. Am besten bekommt er ein <strong>eigenes</strong> Postfach und nicht deins. Kopiere
 <strong>Block A</strong> aus dem Ausbau-Prompt.</p>
 <p>Er installiert <code>msmtp</code>, legt die Zugangsdaten mit strengen Dateirechten ab und verschickt mit dir eine Testmail.</p>
+<p><strong>Deine Adresse gehört in eine Datei, nicht in die Skripte.</strong> Claude Code hat einen Datenschutz-Schutz eingebaut.
+Steht deine Adresse fest in einem Skript, kann er Claude das Lesen und Starten dieses Skripts verweigern. Das merkst du oft
+erst Wochen später. Liegt sie in einer eigenen Datei, tritt das Problem gar nicht erst auf, und bei einem Adresswechsel
+änderst du nur eine Stelle. Block A sorgt dafür.</p>
 
 <h2><span class="num">8</span>Autonom: er arbeitet, während du schläfst</h2>
 <p>Ein Zeitplan-Auftrag („Cronjob“) schaut regelmäßig nach, ob es etwas zu tun gibt — etwa neue Post — und startet nur dann

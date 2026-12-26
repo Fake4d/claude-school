@@ -24,6 +24,10 @@ to me in the clear afterwards and never invent credentials. Then we send a
 short test mail to me together. Add the rule to CLAUDE.md that you ask first
 before sending mail to other people.
 
+I will enter my own e-mail address myself as well, in a small file with
+permissions 600. Never write it into a script; have every script read it from
+there. Put that down as a rule in CLAUDE.md.
+
 ------------------------- BLOCK A: COPY UNTIL HERE ---------------------------
 
 

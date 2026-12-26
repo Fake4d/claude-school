@@ -355,6 +355,10 @@ push and web are in <code>setup-prompt-extras-en.txt</code>. Always copy only <s
 address and password. Ideally it gets a mailbox of its <strong>own</strong>, not yours. Copy <strong>block A</strong> from the
 extras prompt.</p>
 <p>It installs <code>msmtp</code>, stores the credentials with strict file permissions and sends a test mail together with you.</p>
+<p><strong>Your address belongs in a file, not in the scripts.</strong> Claude Code has a built-in privacy safeguard. If your
+address is written into a script, it can refuse to let Claude read or start that script. Often you only notice weeks
+later. If the address sits in a file of its own, the problem never comes up, and when your address changes you only
+edit one place. Block A takes care of it.</p>
 
 <h2><span class="num">8</span>Autonomous: it works while you sleep</h2>
 <p>A scheduled job (a “cron job”) checks regularly whether there is anything to do — new mail, for instance — and only then

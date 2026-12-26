@@ -24,6 +24,10 @@ mir danach nie im Klartext an und erfinde niemals Zugangsdaten. Danach schicken
 wir gemeinsam eine kurze Testmail an mich. Ergänze in CLAUDE.md die Regel, dass
 du vor Mails an andere Leute erst nachfragst.
 
+Meine eigene Mailadresse trage ich ebenfalls selbst in eine kleine Datei mit
+Rechten 600 ein. Schreib sie nie fest in ein Skript, sondern lass jedes Skript
+sie von dort lesen. Halte das als Regel in CLAUDE.md fest.
+
 ------------------------- BLOCK A: BIS HIER KOPIEREN -------------------------
 
 
