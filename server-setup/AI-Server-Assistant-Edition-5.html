@@ -112,6 +112,7 @@ set a password for the new user. Skip the questions about name and phone number 
 <pre><span class="c"># ---------- as root, right after the first login ----------</span>
 apt update &amp;&amp; apt full-upgrade -y
 apt install -y curl git ufw jq python3 ripgrep
+timedatectl set-timezone Europe/London   <span class="c"># use your own time zone</span>
 
 <span class="c"># 1) create your own user (asks for a password)</span>
 adduser myname
@@ -305,6 +306,7 @@ server. Your session is called <code>vps-main</code> there. Ask it:</p>
   <li>☐ Daily backup switched on at the provider, if they offer one</li>
   <li>☐ Own user created, <code>sudo -n true</code> runs without a password</li>
   <li>☐ Firewall active, only SSH open</li>
+  <li>☐ <code>date</code> shows your local time, otherwise schedules run at the wrong hour</li>
   <li>☐ <code>claude --version</code> shows a version</li>
   <li>☐ Password and root login off, both cross-checks from part 3 are refused</li>
   <li>☐ Bootstrap prompt completed, memory and rules in place</li>
@@ -567,7 +569,7 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
 <h2><span class="num">C</span>What has changed</h2>
 <ul>
   <li><strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.
-      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the provider&#8217;s backup and current prices were added.</li>
+      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the time zone, the provider&#8217;s backup and current prices were added.</li>
   <li><strong>Editions 4 and 3:</strong> mail runs are strictly limited instead of merely asked, the service picks the conversation back up after a reboot, and the assistant can send push messages.</li>
 </ul>
 

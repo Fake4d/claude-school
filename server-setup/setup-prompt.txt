@@ -61,6 +61,10 @@ nach ab und fasse nach jedem kurz zusammen, was du getan hast.
    permitrootlogin "no" zeigt. Sag mir in einfachen Worten, ob alles in
    Ordnung ist. Steht dort noch "yes", sag mir, dass Teil 3 des Hefts noch
    fehlt, und warte mit Punkt 5, bis das erledigt ist.
+   Prüfe außerdem mit "timedatectl", ob die Zeitzone zu meinem Wohnort passt,
+   und frag mich, wenn du ihn nicht kennst. Viele Server laufen auf Weltzeit
+   (UTC), dann kämen spätere Zeitpläne zur falschen Stunde. Stell sie nach
+   meinem Ja um, bevor du mit Punkt 5 anfängst.
 
 5) BEREITE DEN DAUERBETRIEB VOR.
    Du sollst dauerhaft laufen, über die Claude-App erreichbar sein und nach

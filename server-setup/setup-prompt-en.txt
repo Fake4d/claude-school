@@ -61,6 +61,10 @@ points in order and briefly summarise after each one what you did.
    kbdinteractiveauthentication AND permitrootlogin. Tell me in plain words
    whether everything is in order. If it still says "yes", tell me that part 3
    of the guide is still missing, and wait with point 5 until that is done.
+   Also check with "timedatectl" whether the time zone matches where I live,
+   and ask me if you do not know. Many servers run on universal time (UTC),
+   and later schedules would then run at the wrong hour. Change it once I say
+   yes, before you start point 5.
 
 5) PREPARE CONTINUOUS OPERATION.
    You should run permanently, be reachable through the Claude app and come

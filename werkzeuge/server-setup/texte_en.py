@@ -72,8 +72,8 @@ TEXTE = {
     '<strong>No passwords in files the run may read</strong> — not in its memory\n        either.',
 'Wiederhole den Köder-Test aus Teil 8 nach größeren Updates. Anthropic hat angekündigt, dass <code>-p</code> künftig von sich aus\n        im Modus <code class="nb">--bare</code> starten soll, und der nutzt die Anmeldung mit deinem Abo nicht.':
     'Repeat the bait test from part 8 after larger updates. Anthropic has announced that <code>-p</code> will one day start in\n        <code class="nb">--bare</code> mode by default, and that mode does not use your subscription sign-in.',
-'<strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.\n      Am 27. Dezember auf einem leeren Server erneut durchgespielt: Der root-Login wird mit abgeschaltet, die Fernsteuerung vor dem Neustart bestätigt, dazu kamen das Backup beim Anbieter und aktuelle Preise.':
-    '<strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.\n      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the provider&#8217;s backup and current prices were added.',
+'<strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.\n      Am 27. Dezember auf einem leeren Server erneut durchgespielt: Der root-Login wird mit abgeschaltet, die Fernsteuerung vor dem Neustart bestätigt, dazu kamen die Zeitzone, das Backup beim Anbieter und aktuelle Preise.':
+    '<strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.\n      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the time zone, the provider&#8217;s backup and current prices were added.',
 
 # --- Nachtrag 23.12.2026: Neutest auf leerem Ubuntu 26.04 ---
 'Ausgabe 4 · überarbeitet und geprüft · Dezember 2026':
@@ -397,6 +397,7 @@ TEXTE = {
 "☐ Eigener Benutzer angelegt, <code>sudo -n true</code> läuft ohne Passwort":
     "☐ Own user created, <code>sudo -n true</code> runs without a password",
 "☐ Firewall aktiv, nur SSH offen": "☐ Firewall active, only SSH open",
+"☐ <code>date</code> zeigt deine Uhrzeit, sonst laufen Zeitpläne zur falschen Stunde": "☐ <code>date</code> shows your local time, otherwise schedules run at the wrong hour",
 "☐ <code>claude --version</code> zeigt eine Version":
     "☐ <code>claude --version</code> shows a version",
 "☐ Bootstrap-Prompt durchlaufen, Gedächtnis steht":
@@ -428,6 +429,7 @@ TEXTE = {
 """<span class="c"># ---------- als root, direkt nach dem ersten Login ----------</span>
 apt update &amp;&amp; apt full-upgrade -y
 apt install -y curl git ufw jq python3 ripgrep
+timedatectl set-timezone Europe/Berlin
 
 <span class="c"># 1) eigenen Benutzer anlegen (fragt nach einem Passwort)</span>
 adduser meinname
@@ -444,6 +446,7 @@ ufw --force enable""":
 """<span class="c"># ---------- as root, right after the first login ----------</span>
 apt update &amp;&amp; apt full-upgrade -y
 apt install -y curl git ufw jq python3 ripgrep
+timedatectl set-timezone Europe/London   <span class="c"># use your own time zone</span>
 
 <span class="c"># 1) create your own user (asks for a password)</span>
 adduser myname

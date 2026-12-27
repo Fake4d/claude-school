@@ -112,6 +112,7 @@ vergibst du ein Passwort für den neuen Benutzer. Die Fragen nach Name und Telef
 <pre><span class="c"># ---------- als root, direkt nach dem ersten Login ----------</span>
 apt update &amp;&amp; apt full-upgrade -y
 apt install -y curl git ufw jq python3 ripgrep
+timedatectl set-timezone Europe/Berlin
 
 <span class="c"># 1) eigenen Benutzer anlegen (fragt nach einem Passwort)</span>
 adduser meinname
@@ -309,6 +310,7 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
   <li>☐ Tägliches Backup beim Anbieter eingeschaltet, falls er es anbietet</li>
   <li>☐ Eigener Benutzer angelegt, <code>sudo -n true</code> läuft ohne Passwort</li>
   <li>☐ Firewall aktiv, nur SSH offen</li>
+  <li>☐ <code>date</code> zeigt deine Uhrzeit, sonst laufen Zeitpläne zur falschen Stunde</li>
   <li>☐ <code>claude --version</code> zeigt eine Version</li>
   <li>☐ Passwort- und root-Login aus, beide Gegenproben aus Teil 3 werden abgewiesen</li>
   <li>☐ Bootstrap-Prompt durchlaufen, Gedächtnis und Regeln stehen</li>
@@ -573,7 +575,7 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
 <h2><span class="num">C</span>Was sich geändert hat</h2>
 <ul>
   <li><strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.
-      Am 27. Dezember auf einem leeren Server erneut durchgespielt: Der root-Login wird mit abgeschaltet, die Fernsteuerung vor dem Neustart bestätigt, dazu kamen das Backup beim Anbieter und aktuelle Preise.</li>
+      Am 27. Dezember auf einem leeren Server erneut durchgespielt: Der root-Login wird mit abgeschaltet, die Fernsteuerung vor dem Neustart bestätigt, dazu kamen die Zeitzone, das Backup beim Anbieter und aktuelle Preise.</li>
   <li><strong>Ausgabe 4 und 3:</strong> Mail-Läufe werden hart begrenzt statt nur gebeten, der Dienst nimmt das Gespräch nach einem Neustart wieder auf, und der Assistent kann sich per Push melden.</li>
 </ul>
 
