@@ -189,7 +189,7 @@ ssh-copy-id meinname@203.0.113.10</pre>
 type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh meinname@203.0.113.10 "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</pre>
 <p>Fragt der erste Befehl <code>Overwrite (y/n)?</code>, antworte <code>n</code>: Du hast schon einen Schlüssel, nimm den.
 Ein Kennwort für den Schlüssel ist sinnvoll, falls dein Rechner einmal wegkommt. Jetzt die Probe:</p>
-<pre>ssh -o PasswordAuthentication=no meinname@203.0.113.10</pre>
+<pre>ssh -o PreferredAuthentications=publickey -o ControlPath=none meinname@203.0.113.10</pre>
 <p>Kommst du damit hinein, passt der Schlüssel. <strong>Erst dann geht es weiter.</strong></p>
 <h3>Schritt 2: Claude schaltet Passwort und root-Login ab</h3>
 <p>Lege auf dem Server den Arbeitsordner deines Assistenten an und starte ihn dort:</p>

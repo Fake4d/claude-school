@@ -186,7 +186,7 @@ ssh-copy-id myname@203.0.113.10</pre>
 type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh myname@203.0.113.10 "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"</pre>
 <p>If the first command asks <code>Overwrite (y/n)?</code>, answer <code>n</code>: you already have a key, use that one.
 A passphrase for the key makes sense in case your computer ever goes missing. Now the test:</p>
-<pre>ssh -o PasswordAuthentication=no myname@203.0.113.10</pre>
+<pre>ssh -o PreferredAuthentications=publickey -o ControlPath=none myname@203.0.113.10</pre>
 <p>If that lets you in, the key works. <strong>Only then carry on.</strong></p>
 <h3>Step 2: Claude switches off password and root login</h3>
 <p>On the server, create your assistant’s working folder and start it there:</p>

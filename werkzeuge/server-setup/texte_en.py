@@ -631,8 +631,8 @@ every send into a log file.""",
     'ssh-keygen -t ed25519\ntype $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh myname@203.0.113.10 "mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys"',
 'Fragt der erste Befehl <code>Overwrite (y/n)?</code>, antworte <code>n</code>: Du hast schon einen Schlüssel, nimm den.\nEin Kennwort für den Schlüssel ist sinnvoll, falls dein Rechner einmal wegkommt. Jetzt die Probe:':
     'If the first command asks <code>Overwrite (y/n)?</code>, answer <code>n</code>: you already have a key, use that one.\nA passphrase for the key makes sense in case your computer ever goes missing. Now the test:',
-'ssh -o PasswordAuthentication=no meinname@203.0.113.10':
-    'ssh -o PasswordAuthentication=no myname@203.0.113.10',
+'ssh -o PreferredAuthentications=publickey -o ControlPath=none meinname@203.0.113.10':
+    'ssh -o PreferredAuthentications=publickey -o ControlPath=none myname@203.0.113.10',
 'Kommst du damit hinein, passt der Schlüssel. <strong>Erst dann geht es weiter.</strong>':
     'If that lets you in, the key works. <strong>Only then carry on.</strong>',
 'Schritt 2: Claude schaltet das Passwort ab':
