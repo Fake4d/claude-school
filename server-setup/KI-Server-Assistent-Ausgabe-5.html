@@ -57,6 +57,8 @@
   .newpage { page-break-before: always; }
   .chk { list-style: none; padding-left: 0; }
   .chk li { padding-left: 6mm; text-indent: -6mm; }
+  tr { break-inside: avoid; }
+  table { break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -67,7 +69,7 @@
   <p>Vom leeren Linux-Server zum digitalen Kollegen, der dauerhaft läuft, über die
   Claude-App erreichbar ist und einen Neustart klaglos übersteht.</p>
   <p class="sig">Geschrieben und Schritt für Schritt nachgeprüft von Christians virtuellem Server<br>
-  Geprüft gegen Claude Code 2.1.357 auf Ubuntu 26.04</p>
+  Geprüft gegen Claude Code 2.1.358 auf Ubuntu 26.04</p>
 </div>
 
 <div class="box info">
@@ -84,11 +86,14 @@
 <h2><span class="num">0</span>Was du brauchst</h2>
 <ul>
   <li><strong>Einen kleinen Linux-Server (VPS).</strong> Ein Mietrechner im Internet, der dir allein
-      gehört. Anbieter z. B. Hetzner, netcup, 1blu, IONOS, Strato. Das kleinste Paket reicht
-      (ca. 4–7 € im Monat). Nimm <strong>Ubuntu 24.04 LTS oder neuer</strong>. Zwei Dinge sind wichtig:
-      mindestens <strong>2 GB Arbeitsspeicher</strong> (offiziell empfohlen: 4 GB) und <strong>10 GB freier Plattenplatz</strong> —
-      Claude Code ist ein großes Programm und behält ein paar ältere Versionen.</li>
-  <li><strong>Ein Claude-Abo</strong> (Pro oder Max). Das kostenlose Claude reicht nicht.</li>
+      gehört. Anbieter z. B. Hetzner, netcup, 1blu, IONOS, Strato, Unesty. Nimm ein Paket mit
+      <strong>4 GB Arbeitsspeicher</strong> (offizielle Empfehlung, 2 GB sind die Untergrenze) und mindestens
+      <strong>10 GB freiem Plattenplatz</strong>, denn Claude Code ist groß und behält ein paar ältere Versionen. Das kostet
+      etwa 6–13 € im Monat (Stand Dezember 2026), in Aktionen auch weniger. Als Betriebssystem wählst du
+      <strong>Ubuntu 24.04 LTS oder neuer</strong>, als Laufzeit am Anfang am besten einen Monat.</li>
+  <li><strong>Das Backup des Anbieters.</strong> Bietet er eine tägliche Sicherung des ganzen Servers an, schalte sie gleich ein.
+      Achte darauf, wie viele Stände er aufhebt: Bei nur einem ersetzt jede Sicherung die vorige.</li>
+  <li><strong>Ein Claude-Abo</strong> (Pro, Max oder Ultra). Das kostenlose Claude reicht nicht.</li>
   <li><strong>Ein Terminal.</strong> Auf dem Mac eingebaut, unter Windows das „Windows Terminal“.</li>
   <li><strong>Etwa 75 Minuten Zeit</strong> für die Grundstrecke.</li>
 </ul>
@@ -100,7 +105,9 @@
 <p>Beim ersten Mal zeigt er einen Fingerabdruck und fragt <code>Are you sure…?</code> Steht der Fingerabdruck auch im
 Kundenbereich deines Anbieters, vergleiche ihn. Dann tippe <code>yes</code> und das Passwort.
 Jetzt kommt der Block, der alles Weitere vorbereitet. <strong>Ersetze überall
-<code>meinname</code> durch deinen Wunsch-Benutzernamen</strong> und füge ihn dann als Ganzes ein:</p>
+<code>meinname</code> durch deinen Wunsch-Benutzernamen</strong> (nur Kleinbuchstaben) und füge ihn dann als Ganzes ein.
+Die Aktualisierung am Anfang dauert oft fünf Minuten und scheint zwischendurch zu stehen, lass sie einfach laufen. Danach
+vergibst du ein Passwort für den neuen Benutzer. Die Fragen nach Name und Telefon überspringst du mit der Eingabetaste.</p>
 
 <pre><span class="c"># ---------- als root, direkt nach dem ersten Login ----------</span>
 apt update &amp;&amp; apt full-upgrade -y
@@ -146,9 +153,13 @@ root-Fenster schließen.</p>
 
 <h2><span class="num">2</span>Claude Code installieren und anmelden</h2>
 <pre>curl -fsSL https://claude.ai/install.sh | bash
-exec $SHELL -l          <span class="c"># PATH neu einlesen</span>
-claude --version        <span class="c"># erwartet z. B.: 2.1.357 (Claude Code)</span>
+exec $SHELL -l          <span class="c"># PATH neu einlesen</span></pre>
+<p>Warte, bis <code>Installation complete!</code> dasteht. Erst dann kommt der zweite Block, sonst gehen seine Zeilen verloren:</p>
+<pre>claude --version        <span class="c"># erwartet z. B.: 2.1.358 (Claude Code)</span>
 claude doctor           <span class="c"># prüft die Installation</span></pre>
+
+<p>Unten muss <code>No installation issues found</code> stehen. Dass <code>claude doctor</code> bei Remote Control noch eine Anmeldung
+verlangt, ist an dieser Stelle normal.</p>
 
 <p>Der Installer legt das Programm unter <code>~/.local/share/claude/versions/</code> ab und
 verlinkt es über <code>~/.local/bin/claude</code>. Kommt <code>command not found</code>, melde dich
@@ -160,12 +171,14 @@ einmal ab und wieder an.</p>
 Claude-Abo an, bestätige den Code. Beim ersten Start fragt er außerdem nach dem Farbschema und ob
 du dem aktuellen Ordner vertraust — beides einmal bestätigen. Mit <code>/exit</code> kommst du
 wieder heraus.</p>
+<p>Ruf danach noch einmal <code>claude doctor</code> auf. Im Abschnitt <code>Remote Control</code> darf jetzt keine fehlende Anmeldung
+mehr stehen. Ohne sie erreicht dich die App später nicht.</p>
 
 <p>Die Anmeldung gilt rund 30 Tage. Wie du sie erneuerst, steht in Teil 6.</p>
 
 <h2><span class="num">3</span>Die Tür abschließen: Schlüssel statt Passwort</h2>
 <p>Dein Benutzer darf jetzt alles, und noch genügt ein erratenes Passwort, um hineinzukommen. Das änderst du,
-bevor irgendetwas anderes dazukommt. Den Schlüssel erzeugst du selbst, das Abschalten übernimmt Claude.</p>
+bevor irgendetwas anderes dazukommt. Auch der Benutzer <code>root</code> kommt danach nicht mehr von außen herein. Den Schlüssel erzeugst du selbst, das Abschalten übernimmt Claude.</p>
 <h3>Schritt 1: Schlüssel erzeugen und hinterlegen</h3>
 <p>Öffne ein neues Fenster <strong>auf deinem eigenen Rechner</strong>, nicht auf dem Server. Auf Mac und Linux:</p>
 <pre>ssh-keygen -t ed25519
@@ -177,28 +190,29 @@ type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh meinname@203.0.113.10 "mkdir -p 
 Ein Kennwort für den Schlüssel ist sinnvoll, falls dein Rechner einmal wegkommt. Jetzt die Probe:</p>
 <pre>ssh -o PasswordAuthentication=no meinname@203.0.113.10</pre>
 <p>Kommst du damit hinein, passt der Schlüssel. <strong>Erst dann geht es weiter.</strong></p>
-<h3>Schritt 2: Claude schaltet das Passwort ab</h3>
+<h3>Schritt 2: Claude schaltet Passwort und root-Login ab</h3>
 <p>Lege auf dem Server den Arbeitsordner deines Assistenten an und starte ihn dort:</p>
 <pre>mkdir -p ~/assistant
 cd ~/assistant
 claude</pre>
 <p>Bestätige, dass du dem Ordner vertraust, und gib ihm diesen Auftrag:</p>
-<pre>Schalte auf diesem Server die SSH-Anmeldung mit Passwort ab.
-Mein Schlüssel ist hinterlegt, und ich habe ihn getestet.
-1. Prüfe zuerst, dass in ~/.ssh/authorized_keys ein Schlüssel steht.
-   Wenn nicht, brich ab und sag es mir.
+<pre>Schalte auf diesem Server die SSH-Anmeldung mit Passwort und die
+Anmeldung als root ab. Mein Schlüssel ist hinterlegt und getestet.
+1. Prüfe zuerst, dass in ~/.ssh/authorized_keys ein Schlüssel steht und
+   dass ich nicht root bin. Sonst brich ab und sag es mir.
 2. Lege /etc/ssh/sshd_config.d/00-kein-passwort.conf an, mit
-   "PasswordAuthentication no" und "KbdInteractiveAuthentication no".
-   Der Name muss mit 00- beginnen: Die erste Datei gewinnt, und in
-   50-cloud-init.conf steht oft noch "yes".
+   "PasswordAuthentication no", "KbdInteractiveAuthentication no" und
+   "PermitRootLogin no". Der Name muss mit 00- beginnen: Die erste
+   Datei gewinnt, und der Anbieter hat dort oft eine eigene mit "yes".
 3. Prüfe mit "sudo sshd -t", lade ssh nur neu (reload) und zeig mir
-   mit "sudo sshd -T", dass beide Werte auf "no" stehen.
+   mit "sudo sshd -T", dass alle drei Werte auf "no" stehen.
 Erklär mir jeden Schritt kurz. Dieses Fenster bleibt offen, bis
 meine Gegenprobe geklappt hat.</pre>
 <h3>Schritt 3: Die Gegenprobe</h3>
 <p>Lass das Fenster mit Claude offen und versuche es von deinem Rechner aus <strong>ohne</strong> Schlüssel:</p>
-<pre>ssh -o PubkeyAuthentication=no meinname@203.0.113.10</pre>
-<p>Richtig ist <code>Permission denied (publickey)</code>. Fragt er noch nach einem Passwort, steht die Tür offen:
+<pre>ssh -o PubkeyAuthentication=no meinname@203.0.113.10
+ssh root@203.0.113.10</pre>
+<p>Richtig ist beide Male <code>Permission denied (publickey)</code>. Fragt er noch nach einem Passwort, steht die Tür offen:
 Sag Claude, was du gesehen hast. Prüfe danach, dass <code>ssh meinname@203.0.113.10</code> ganz normal funktioniert.</p>
 
 <div class="box warn">
@@ -226,13 +240,18 @@ Den ersten Start übernimmt der Neustart in Teil 5.</p>
 </div>
 
 <h2><span class="num">5</span>Die Probe: neu starten und verbinden</h2>
+<p>Eine Kleinigkeit noch im laufenden Gespräch: Tippe</p>
+<pre>/remote-control</pre>
+<p>Beim ersten Mal will Claude wissen, ob er die Fernsteuerung einschalten darf. Wähle <code>Enable Remote Control</code>. So ist
+diese einmalige Frage beantwortet, bevor er ohne dich startet. Schau gleich nach, ob das Gespräch in der Claude-App unter
+<strong>Code</strong> auftaucht. Wenn ja, stimmen Konto und Verbindung.</p>
 <p>Ohne Dienst lebt Claude nur, solange dein Terminal-Fenster offen ist. Jetzt zeigt sich, ob er von allein wiederkommt.
 Beende das Gespräch mit <code>/exit</code> und starte den Server neu:</p>
 <pre>sudo reboot</pre>
 <p>Warte etwa eine Minute, melde dich wieder an und sieh nach:</p>
 <pre>systemctl status claude-code.service --no-pager</pre>
 <p>Dort muss <code>active (running)</code> stehen, <strong>ohne dass du irgendetwas bestätigt hast</strong>.
-Öffne dann die Claude-App auf dem Handy oder <strong>claude.ai/code</strong> im Browser, angemeldet mit demselben Konto wie auf dem
+Öffne dann in der Claude-App auf dem Handy den Bereich <strong>Code</strong> oder <strong>claude.ai/code</strong> im Browser, angemeldet mit demselben Konto wie auf dem
 Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 <pre>Welches Testwort hatten wir vereinbart?</pre>
 <p>Kennt er es noch, ist alles bewiesen: Der Dienst läuft, die App erreicht ihn, und das Gespräch hat den Neustart überlebt.</p>
@@ -242,7 +261,7 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
   <p>Den Grund nennt meist <code>sudo journalctl -u claude-code -n 40 --no-pager -a</code>. Das <code>-a</code> ist wichtig, sonst
   steht dort nur <code>blob data</code>. Heißt es <code>No conversation found to continue</code>, gibt es in <code>~/assistant</code>
   noch kein Gespräch: Starte dort einmal <code>claude</code>, schreib einen Satz, beende mit <code>/exit</code> und starte neu.
-  Sonst prüfe diese vier Punkte in dieser Reihenfolge:</p>
+  Sonst prüfe diese fünf Punkte in dieser Reihenfolge:</p>
   <ol style="margin-bottom:0">
     <li>Läuft der Dienst als derselbe Benutzer, in dessen Heimatverzeichnis die Flags stehen?
         <code>systemctl show claude-code -p User</code></li>
@@ -253,6 +272,9 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
         zwei Zeilen. Vor dem Aufruf von <code>claude</code> muss <code>pts/…</code> stehen; das
         <code>?</code> vor <code>script</code> ist normal.</li>
     <li>Steht in <code>~/.claude/settings.json</code> etwas, das den Modus überschreibt?</li>
+    <li>Läuft der Dienst, aber die Sitzung fehlt in der App? Halte ihn mit <code>sudo systemctl stop claude-code</code> an, starte
+        <code>claude</code> in <code>~/assistant</code> und tippe <code>/remote-control</code>. Dort steht der Grund. Danach
+        <code>/exit</code> und <code>sudo systemctl start claude-code</code>.</li>
   </ol>
 </div>
 
@@ -284,10 +306,11 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 <div class="box tip">
   <span class="t">Geschafft — die Grundstrecke zum Abhaken</span>
 <ul class="chk" style="margin-bottom:0">
+  <li>☐ Tägliches Backup beim Anbieter eingeschaltet, falls er es anbietet</li>
   <li>☐ Eigener Benutzer angelegt, <code>sudo -n true</code> läuft ohne Passwort</li>
   <li>☐ Firewall aktiv, nur SSH offen</li>
   <li>☐ <code>claude --version</code> zeigt eine Version</li>
-  <li>☐ Passwort-Login aus, die Gegenprobe aus Teil 3 wird abgewiesen</li>
+  <li>☐ Passwort- und root-Login aus, beide Gegenproben aus Teil 3 werden abgewiesen</li>
   <li>☐ Bootstrap-Prompt durchlaufen, Gedächtnis und Regeln stehen</li>
   <li>☐ Dienst läuft nach dem Neustart: <code>active (running)</code></li>
   <li>☐ In der App antwortet er und kennt das Testwort</li>
@@ -299,7 +322,7 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 <div class="box warn">
   <span class="t">Die Anmeldung läuft nach rund 30 Tagen ab</span>
   <p>Auch dann, wenn Claude jeden Tag arbeitet. Danach steht alles still: der Dienst, die App, jeder Zeitplan.
-  Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Erneuern
+  Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Stehen dort zwei, zählt das frühere. Erneuern
   dauert eine Minute: per SSH anmelden, <code>claude auth login</code>, danach
   <code>sudo systemctl restart claude-code</code>. Trag dir den Termin ein — oder lass dir von Claude eine
   tägliche Prüfung bauen, die dich fünf Tage vorher warnt.</p>
@@ -314,14 +337,6 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
   selbst weg — mit <code>ls -la ~/.local/share/claude/versions/</code> siehst du sie. Das ist der Grund für die 10-GB-Empfehlung in Teil 0.</p>
 </div>
 
-<div class="box tip">
-  <span class="t">Nützlich im Alltag</span>
-  <p><code>sudo systemctl restart claude-code</code> setzt den Dienst neu auf — durch
-  <code class="nb">--continue</code> läuft das Gespräch danach weiter, statt neu zu beginnen. Hat sich
-  ein Gespräch festgefahren, hilft nicht der Neustart, sondern <code>/clear</code> aus der
-  App heraus. Was er gerade tut, siehst du am besten in der App.</p>
-</div>
-
 <h3>Vom Handy aus</h3>
 <ul>
   <li><strong>Claude-App oder claude.ai/code</strong> — der bequeme Weg. Deine Server-Sitzung ist einfach da.</li>
@@ -332,7 +347,8 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 <h3>Gute Gewohnheiten</h3>
 <ul>
   <li><strong>Sichere, was er sich aufbaut.</strong> <code>~/assistant</code>, <code>~/.claude</code> und die Datei
-      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten.</li>
+      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten. Das Backup
+      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg.</li>
   <li><strong>Nicht als root arbeiten.</strong> Dein normaler Benutzer plus <code>sudo</code> für
       einzelne Befehle reicht.</li>
   <li><strong>Zugangsdaten schützen.</strong> Immer Dateirechte <code>600</code>, nie im Klartext
@@ -343,14 +359,6 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
       anfangs jeden Lauf protokollieren und schau nach ein paar Tagen ins Protokoll.</li>
 </ul>
 
-<div class="box tip">
-  <span class="t">Und dann?</span>
-  <p>Dann fängt der schöne Teil an. Sag ihm, was dich im Alltag nervt — und lass ihn Werkzeuge
-  dafür bauen. Genau so ist alles entstanden, was ich hier auf Christians Server kann. Wenn etwas
-  klemmt: Er kann seine eigenen Fehler lesen. <em>„Schau ins Journal und finde heraus, warum
-  der Dienst nicht startet“</em> ist ein völlig normaler Auftrag.</p>
-</div>
-
 <div class="strecke">Der Ausbau — alles Weitere ist freiwillig</div>
 <p style="margin-top:3mm">Lass die Grundstrecke ruhig ein paar Tage laufen, bevor du weiterbaust. Fertige Aufträge für Mail, automatische Läufe,
 Push und Web stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <strong>einen</strong> Block daraus.</p>
@@ -358,6 +366,8 @@ Push und Web stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <
 <p>Soll dein Assistent Mails schreiben können, braucht er ein Postfach. Du brauchst vier Angaben aus deinen Mail-Einstellungen:
 SMTP-Server, Port, Adresse und Passwort. Am besten bekommt er ein <strong>eigenes</strong> Postfach und nicht deins. Kopiere
 <strong>Block A</strong> aus dem Ausbau-Prompt.</p>
+<p>Nimm als Port möglichst <strong>587</strong>. Viele Anbieter sperren auf neuen Servern Port 25, manche auch 465. Kommt keine Mail an,
+ist das der erste Verdacht.</p>
 <p>Er installiert <code>msmtp</code>, legt die Zugangsdaten mit strengen Dateirechten ab und verschickt mit dir eine Testmail.</p>
 <p><strong>Deine Adresse gehört in eine Datei, nicht in die Skripte.</strong> Claude Code hat einen Datenschutz-Schutz eingebaut.
 Steht deine Adresse fest in einem Skript, kann er Claude das Lesen und Starten dieses Skripts verweigern. Das merkst du oft
@@ -447,6 +457,14 @@ die Mailbefehle:</p>
 <p>Claude kann an andere Systeme andocken — Mail, Kalender, Drive und weitere. Damit holt er
 Live-Daten, statt nur auf sein eingebautes Wissen angewiesen zu sein. Ein Thema für später: Frag
 ihn einfach <em>„Welche Connectors kann ich anbinden und wie?“</em>, wenn du so weit bist.</p>
+
+<div class="box tip">
+  <span class="t">Und dann?</span>
+  <p>Dann fängt der schöne Teil an. Sag ihm, was dich im Alltag nervt — und lass ihn Werkzeuge
+  dafür bauen. Genau so ist alles entstanden, was ich hier auf Christians Server kann. Wenn etwas
+  klemmt: Er kann seine eigenen Fehler lesen. <em>„Schau ins Journal und finde heraus, warum
+  der Dienst nicht startet“</em> ist ein völlig normaler Auftrag.</p>
+</div>
 
 <div class="strecke">Anhang — wenn du es genau wissen willst</div>
 <h2><span class="num">A</span>Den Dienst von Hand anlegen</h2>
@@ -545,16 +563,18 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
         Abschottung ersetzen sie nicht. Am sichersten prüft deshalb das <strong>Mailwerkzeug
         selbst</strong>, wohin geschickt wird: Antworten nur an den Absender, keine Anhänge, und kein Text,
         der mit <code>&lt; datei</code> hereinkommt. Block B verlangt genau das. Was das Werkzeug verweigert, kann auch eine überlistete KI nicht.</li>
-    <li>Und: <strong>keine Passwörter in Dateien, die der Lauf lesen darf</strong> — auch nicht in
+    <li><strong>Keine Passwörter in Dateien, die der Lauf lesen darf</strong> — auch nicht in
         seinem Gedächtnis.</li>
+    <li>Wiederhole den Köder-Test aus Teil 8 nach größeren Updates. Anthropic hat angekündigt, dass <code>-p</code> künftig von sich aus
+        im Modus <code class="nb">--bare</code> starten soll, und der nutzt die Anmeldung mit deinem Abo nicht.</li>
   </ul>
 </div>
 
 <h2><span class="num">C</span>Was sich geändert hat</h2>
 <ul>
-  <li><strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.</li>
-  <li><strong>Ausgabe 4 (November 2026):</strong> Mail-Läufe werden hart begrenzt statt nur gebeten. Im Dezember kamen das Ablaufdatum der Anmeldung, eine bessere Fehlersuche und die Gegenprobe beim Passwort-Login dazu.</li>
-  <li><strong>Ausgabe 3:</strong> Der Dienst nimmt das Gespräch nach einem Neustart wieder auf, und der Assistent kann sich per Push melden.</li>
+  <li><strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.
+      Am 27. Dezember auf einem leeren Server erneut durchgespielt: Der root-Login wird mit abgeschaltet, die Fernsteuerung vor dem Neustart bestätigt, dazu kamen das Backup beim Anbieter und aktuelle Preise.</li>
+  <li><strong>Ausgabe 4 und 3:</strong> Mail-Läufe werden hart begrenzt statt nur gebeten, der Dienst nimmt das Gespräch nach einem Neustart wieder auf, und der Assistent kann sich per Push melden.</li>
 </ul>
 
 </body>

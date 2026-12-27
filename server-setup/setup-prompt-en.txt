@@ -1,6 +1,6 @@
 ========================================================================
   BOOTSTRAP PROMPT FOR A NEW CLAUDE SERVER ASSISTANT
-  Edition 5 — matching the guide, checked against Claude Code 2.1.357, December 2026
+  Edition 5 — matching the guide, checked against Claude Code 2.1.358, December 2026
   ------------------------------------------------------------------------
   How to use this file:
    1. Work through parts 1 to 3 of the guide: server, Claude Code, access.
@@ -57,10 +57,10 @@ points in order and briefly summarise after each one what you did.
 
 4) CHECK THE BASIC SECURITY (only check and propose, change nothing).
    Look at whether the firewall is running and only SSH is open, and whether
-   "sudo sshd -T" shows "no" for passwordauthentication AND
-   kbdinteractiveauthentication. Tell me in plain words whether everything is
-   in order. If it still says "yes", tell me that part 3 of the guide is still
-   missing, and wait with point 5 until that is done.
+   "sudo sshd -T" shows "no" for passwordauthentication,
+   kbdinteractiveauthentication AND permitrootlogin. Tell me in plain words
+   whether everything is in order. If it still says "yes", tell me that part 3
+   of the guide is still missing, and wait with point 5 until that is done.
 
 5) PREPARE CONTINUOUS OPERATION.
    You should run permanently, be reachable through the Claude app and come
@@ -106,8 +106,8 @@ points in order and briefly summarise after each one what you did.
    you still know it, the conversation has survived.
 
    Then give me a short overview of what is set up, and remind me of the next
-   steps: leave this conversation with /exit, then "sudo reboot", then carry
-   on with part 5 of the guide.
+   steps from part 5 of the guide: type /remote-control once and confirm,
+   leave this conversation with /exit, then "sudo reboot".
 
 Start with point 1.
 

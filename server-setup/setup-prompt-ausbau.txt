@@ -17,7 +17,8 @@
 ------------------------- BLOCK A: AB HIER KOPIEREN --------------------------
 
 Bitte richte ein, dass du E-Mails verschicken kannst, zum Beispiel mit
-"msmtp". Frag mich nach SMTP-Server, Port und Adresse. Das Passwort schreibe
+"msmtp". Frag mich nach SMTP-Server, Port und Adresse. Schlag Port 587 vor und
+prüfe zuerst, ob er von hier aus erreichbar ist. Das Passwort schreibe
 ich NICHT hier ins Gespräch: Lege die Konfigurationsdatei mit Rechten 600 und
 einem Platzhalter an und sag mir, wie ich das Passwort selbst eintrage. Zeig es
 mir danach nie im Klartext an und erfinde niemals Zugangsdaten. Danach schicken

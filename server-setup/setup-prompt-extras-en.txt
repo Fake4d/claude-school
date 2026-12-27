@@ -17,7 +17,8 @@
 ------------------------- BLOCK A: COPY FROM HERE ----------------------------
 
 Please set yourself up so that you can send e-mail, with "msmtp" for example.
-Ask me for the SMTP server, port and address. I will NOT write the password
+Ask me for the SMTP server, port and address. Suggest port 587 and check first
+that it can be reached from here. I will NOT write the password
 here in the conversation: create the configuration file with permissions 600
 and a placeholder, and tell me how to enter the password myself. Never show it
 to me in the clear afterwards and never invent credentials. Then we send a

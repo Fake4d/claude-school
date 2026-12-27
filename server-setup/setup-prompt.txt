@@ -1,6 +1,6 @@
 ========================================================================
   BOOTSTRAP-PROMPT FÜR EINEN NEUEN CLAUDE-SERVER-ASSISTENTEN
-  Ausgabe 5 — passend zum Heft, geprüft gegen Claude Code 2.1.357, Dezember 2026
+  Ausgabe 5 — passend zum Heft, geprüft gegen Claude Code 2.1.358, Dezember 2026
   ------------------------------------------------------------------------
   So benutzt du diese Datei:
    1. Teile 1 bis 3 des Hefts durcharbeiten: Server, Claude Code, Zugang.
@@ -56,11 +56,11 @@ nach ab und fasse nach jedem kurz zusammen, was du getan hast.
    (f) Bei Unsicherheit lieber fragen.
 
 4) PRÜFE DIE GRUNDSICHERHEIT (nur prüfen und vorschlagen, nichts ändern).
-   Sieh nach, ob die Firewall läuft und nur SSH offen ist, und ob
-   "sudo sshd -T" bei passwordauthentication UND kbdinteractiveauthentication
-   "no" zeigt. Sag mir in einfachen Worten, ob alles in Ordnung ist. Steht
-   dort noch "yes", sag mir, dass Teil 3 des Hefts noch fehlt, und warte mit
-   Punkt 5, bis das erledigt ist.
+   Sieh nach, ob die Firewall läuft und nur SSH offen ist, und ob "sudo sshd
+   -T" bei passwordauthentication, kbdinteractiveauthentication UND
+   permitrootlogin "no" zeigt. Sag mir in einfachen Worten, ob alles in
+   Ordnung ist. Steht dort noch "yes", sag mir, dass Teil 3 des Hefts noch
+   fehlt, und warte mit Punkt 5, bis das erledigt ist.
 
 5) BEREITE DEN DAUERBETRIEB VOR.
    Du sollst dauerhaft laufen, über die Claude-App erreichbar sein und nach
@@ -105,8 +105,9 @@ nach ab und fasse nach jedem kurz zusammen, was du getan hast.
    frage ich dich danach: Kennst du es noch, hat das Gespräch überlebt.
 
    Gib mir danach eine kurze Übersicht, was eingerichtet ist, und erinnere
-   mich an die nächsten Schritte: dieses Gespräch mit /exit beenden, dann
-   "sudo reboot", dann weiter mit Teil 5 des Hefts.
+   mich an die nächsten Schritte aus Teil 5 des Hefts: einmal
+   /remote-control tippen und bestätigen, dieses Gespräch mit /exit beenden,
+   dann "sudo reboot".
 
 Leg los mit Punkt 1.
 
