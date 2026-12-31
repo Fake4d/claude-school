@@ -335,6 +335,17 @@ panel("Hill Climbing",
     '<div class="rewind">&#8599; Schritt für Schritt bergauf</div>',
     '<div class="cap">nur behalten, was der Eval bestätigt &#8211; das ist Hill Climbing</div>'))
 
+# --- 6c Ziel mit einer Zahl (31.12.2026) ---
+panel("Ziel mit einer Zahl",
+  "Und wenn meine App einfach nur <b>schneller</b> werden&nbsp;soll?",
+  ["Dann gib dem Ziel eine <b>Zahl</b>. &#8222;Mach sie schneller&#8220; ist nie fertig, &#8222;lädt in unter 500&nbsp;Millisekunden&#8220; schon. Claude misst, ändert und misst wieder, bis der Wert&nbsp;stimmt.",
+   "Denk an den Prüfer von <code>/goal</code>: Er liest nur mit. Also muss Claude den Messwert nach jeder Runde <b>zeigen</b>. Und die Bremse bleibt&nbsp;drin."],
+  breit(human("think",0.72), bean("right",0.72),
+    f'''{chip("/goal die Startseite lädt in unter 500 ms","blue",sub="miss nach jeder Änderung, zeig den Wert, nach 20 Runden Schluss",big=True)}''',
+    f'''<div class="chain">{chip("Start","red",sub="1900 ms")}{AR}{chip("Runde 3","orange",sub="1100 ms")}{AR}{chip("Runde 7","orange",sub="640 ms")}{AR}{chip("Runde 9","green",sub="480 ms")}</div>''',
+    '<div class="cap">Beispielwerte &#8211; immer unter gleichen Bedingungen messen</div>',
+    '<div class="cap c-red">und die Tests müssen weiter laufen, sonst ist die App schnell, aber kaputt</div>'))
+
 # --- 7 ---
 panel("Isolation",
   "Laufen da nicht mehrere Schleifen im selben Ordner&nbsp;durcheinander?",
@@ -350,7 +361,7 @@ panel("Isolation",
 panel("Squads & Fleets",
   "Die Worktrees von eben &#8211; laufen die dann alle als eigene, einzelne&nbsp;Claudes?",
   ["Meistens ja: jede Routine ihr eigener Claude &#8211; viele davon gleichzeitig nennt man eine <b>Fleet</b>.",
-   "Manchmal arbeiten mehrere Claudes aber auch <b>zusammen</b> an einer einzigen Aufgabe, mit verteilten Rollen &#8211; das ist ein <b>Squad</b>: einer plant, einer baut, einer&nbsp;prüft."],
+   "Manchmal arbeiten mehrere Claudes aber auch <b>zusammen</b> an einer einzigen Aufgabe, mit verteilten Rollen &#8211; das ist ein <b>Squad</b>: einer plant, einer baut, einer&nbsp;prüft. Fertig eingebaut gibt es Ähnliches als <b>Projekt</b> (Beta): Ein Claude koordiniert die&nbsp;anderen."],
   f'''<div class="stage-wide">
 <div class="half"><div class="half-title">Fleet</div>
 {chip("Crash-Fuzzer","red")}{chip("Dup-Unifier","orange")}{chip("Dead-Code-Entferner","green")}
@@ -406,6 +417,7 @@ panel("Fazit",
 <div class="fin-line"><b>Proaktiv</b> &#8211; die Routine findet ihre Arbeit selbst</div>
 <div class="fin-line"><b>Verifikation</b> &#8211; Tests, Review, erst dann ein Vorschlag</div>
 <div class="fin-line"><b>Hill Climbing</b> &#8211; Tuning mit Eval statt Rätselraten</div>
+<div class="fin-line"><b>Ziel mit Zahl</b> &#8211; messen, ändern, wieder messen</div>
 <div class="fin-line"><b>Worktree-Isolation</b> &#8211; jede Schleife für sich</div>
 <div class="fin-line"><b>Squad / Fleet</b> &#8211; verteilte Rollen oder viele parallel</div>
 <div class="fin-line"><b>Harness</b> &#8211; Werkzeuge, Rechte, Gedächtnis, Ablaufsteuerung</div>
@@ -555,7 +567,7 @@ html, body {{ margin:0; padding:0; background:#fff; color:#141414;
 .finale {{ flex:1; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:18px; }}
 .fin-figs {{ display:flex; align-items:flex-end; gap:30px; }}
-.fin-figs .fig {{ height:210px; }}
+.fin-figs .fig {{ height:155px; }}
 .bulb {{ font-size:52px; align-self:flex-start; margin-top:20px;
   font-family:'Noto Color Emoji', sans-serif; }}
 .fin-box {{ border:3.4px solid #1a3a8f; border-radius:12px; padding:16px 26px 18px; }}

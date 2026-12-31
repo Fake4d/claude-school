@@ -242,6 +242,18 @@ panel("Was herauskommt",
 {doc("Tabelle","green",4)}{doc("Präsentation","orange",4)}{doc("Bericht","blue",4)}</div>''',
     f'''<div class="mini-row">{chip("mit echten Formeln","green")}{chip("fertig formatiert","orange")}{chip("mit Quellenangabe","blue")}</div>'''))
 
+# --- Selbst nachpruefen (31.12.2026) ---
+panel("Selbst nachprüfen",
+  "Und woher weiß ich, dass das&nbsp;stimmt?",
+  ["Schreib die Kontrolle gleich <b>mit in den Auftrag</b>: nicht nur, was herauskommen soll, sondern auch, was Claude am Ende selbst nachprüft.",
+   "Und lass Dir zeigen, was nicht geklappt hat. Eine Stichprobe machst Du trotzdem noch&nbsp;selbst."],
+  breit(human("think",0.76), bean("thumbs",0.76),
+    f'''<div class="saybox c-green"><div class="say-label">zum Beispiel</div>
+<div class="say-text">„Mach aus den 34 Belegen eine Abrechnung. Prüf am Ende, ob jeder Beleg genau einmal vorkommt und die Summe stimmt. Liste auf, was Du nicht lesen konntest.“</div></div>''',
+    AD,
+    f'''<div class="chain">{chip("arbeiten","blue")}{AR}{chip("nachprüfen","orange")}{AR}{chip("ausbessern","orange")}{AR}{chip("Offenes melden","green")}</div>''',
+    '<div class="cap c-blue">Woran merkst Du selbst, dass es fertig ist? Genau das gehört hinein.</div>'))
+
 # --- Beispiele ---
 panel("Beispiele",
   "Gib mir mal ganz konkrete Beispiele.",
@@ -259,7 +271,7 @@ panel("Beispiele",
 panel("Unteraufgaben",
   "Große Aufgaben dauern dann ewig, oder?",
   ["Nicht unbedingt. Claude teilt große Arbeit in kleinere Stücke auf und lässt mehrere Helfer gleichzeitig laufen.",
-   "Jeder erledigt seinen Teil, am Ende wird alles zusammengeführt."],
+   "Jeder erledigt seinen Teil, am Ende wird alles zusammengeführt. Gib also ruhig das ganze Vorhaben ab, nicht nur den ersten&nbsp;Schritt."],
   breit(human("think",0.78), bean("point",0.78),
     f'''{chip("Deine große Aufgabe","blue",big=True)}''',
     AD,
@@ -438,6 +450,7 @@ panel("Fazit",
 <div class="fin-line"><b>Plan ansehen</b> &#8211; Claude zeigt erst, was es vorhat</div>
 <div class="fin-line"><b>Ordner freigeben</b> &#8211; nur den, um den es geht</div>
 <div class="fin-line"><b>Ergebnis</b> &#8211; fertige Tabellen, Folien, Dokumente</div>
+<div class="fin-line"><b>Nachprüfen</b> &#8211; die Kontrolle gleich mit in den Auftrag</div>
 <div class="fin-line"><b>Vom Handy</b> &#8211; Aufgabe tippen, läuft in der Cloud weiter</div>
 <div class="fin-line"><b>Projekte</b> &#8211; getrennte Arbeitsbereiche mit Gedächtnis</div>
 <div class="fin-line"><b>Verbindungen</b> &#8211; Drive, Slack und mehr unter „Plugins“</div>

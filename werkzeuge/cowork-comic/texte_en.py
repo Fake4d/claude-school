@@ -12,6 +12,30 @@ both sides — it carries the layout.
 
 TEXTE = {
 
+# --- 31.12.2026: Ergaenzungen nach Boris Chernys Tipps vom 23.12.2026 ---
+'Und woher weiß ich, dass das&nbsp;stimmt?':
+    'And how do I know it’s&nbsp;right?',
+'Schreib die Kontrolle gleich <b>mit in den Auftrag</b>: nicht nur, was herauskommen soll, sondern auch, was Claude am Ende selbst nachprüft.':
+    'Put the check <b>into the task itself</b>: not just what should come out, but also what Claude verifies on its own at the end.',
+'Und lass Dir zeigen, was nicht geklappt hat. Eine Stichprobe machst Du trotzdem noch&nbsp;selbst.':
+    'And have it show you what didn’t work. You still spot-check a few things&nbsp;yourself.',
+'zum Beispiel':
+    'for example',
+'„Mach aus den 34 Belegen eine Abrechnung. Prüf am Ende, ob jeder Beleg genau einmal vorkommt und die Summe stimmt. Liste auf, was Du nicht lesen konntest.“':
+    '“Turn these 34 receipts into an expense report. At the end, check that every receipt appears exactly once and the total is right. List anything you couldn’t read.”',
+'arbeiten':
+    'work',
+'nachprüfen':
+    'check',
+'ausbessern':
+    'fix',
+'Offenes melden':
+    'report what’s open',
+'Woran merkst Du selbst, dass es fertig ist? Genau das gehört hinein.':
+    'How do you yourself tell that it’s done? That is exactly what goes in.',
+'<b>Nachprüfen</b> &#8211; die Kontrolle gleich mit in den Auftrag':
+    '<b>Checking</b> &#8211; put the check into the task itself',
+
 # --- Umbau 13.11.2026: Chat und Cowork sind eins ---
 "Nur im Gespräch": "Only in the conversation",
 "In Deinen Ordnern": "In your folders",
@@ -132,8 +156,8 @@ TEXTE = {
 "Große Aufgaben dauern dann ewig, oder?": "Big jobs must take forever, then?",
 "Nicht unbedingt. Claude teilt große Arbeit in kleinere Stücke auf und lässt mehrere Helfer gleichzeitig laufen.":
     "Not necessarily. Claude splits big work into smaller pieces and runs several helpers at the same time.",
-"Jeder erledigt seinen Teil, am Ende wird alles zusammengeführt.":
-    "Each does its part, and at the end everything is brought together.",
+"Jeder erledigt seinen Teil, am Ende wird alles zusammengeführt. Gib also ruhig das ganze Vorhaben ab, nicht nur den ersten&nbsp;Schritt.":
+    "Each does its part, and at the end everything is brought together. So go ahead and hand over the whole project, not just the first&nbsp;step.",
 "Deine große Aufgabe": "Your big task",
 "Helfer 1<span class=\"chip-sub\">liest die Unterlagen</span>":
     "Helper 1<span class=\"chip-sub\">reads the documents</span>",

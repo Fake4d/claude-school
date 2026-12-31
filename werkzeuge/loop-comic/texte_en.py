@@ -14,6 +14,30 @@ TITEL = "Loop Engineering"
 
 TEXTE = {
 
+# --- 31.12.2026: Ergaenzungen nach Boris Chernys Tipps vom 23.12.2026 ---
+'Und wenn meine App einfach nur <b>schneller</b> werden&nbsp;soll?':
+    'And what if I just want my app to get&nbsp;<b>faster</b>?',
+'Dann gib dem Ziel eine <b>Zahl</b>. &#8222;Mach sie schneller&#8220; ist nie fertig, &#8222;lädt in unter 500&nbsp;Millisekunden&#8220; schon. Claude misst, ändert und misst wieder, bis der Wert&nbsp;stimmt.':
+    'Then give the goal a <b>number</b>. “Make it faster” is never done, “loads in under 500&nbsp;milliseconds” is. Claude measures, changes and measures again until the value is&nbsp;right.',
+'Denk an den Prüfer von <code>/goal</code>: Er liest nur mit. Also muss Claude den Messwert nach jeder Runde <b>zeigen</b>. Und die Bremse bleibt&nbsp;drin.':
+    'Remember the checker in <code>/goal</code>: it only reads along. So Claude has to <b>show</b> the measured value after every round. And the brake stays&nbsp;in.',
+'/goal die Startseite lädt in unter 500 ms<span class="chip-sub">miss nach jeder Änderung, zeig den Wert, nach 20 Runden Schluss</span>':
+    '/goal the home page loads in under 500 ms<span class="chip-sub">measure after every change, show the value, stop after 20 rounds</span>',
+'Start<span class="chip-sub">1900 ms</span>':
+    'Start<span class="chip-sub">1900 ms</span>',
+'Runde 3<span class="chip-sub">1100 ms</span>':
+    'Round 3<span class="chip-sub">1100 ms</span>',
+'Runde 7<span class="chip-sub">640 ms</span>':
+    'Round 7<span class="chip-sub">640 ms</span>',
+'Runde 9<span class="chip-sub">480 ms</span>':
+    'Round 9<span class="chip-sub">480 ms</span>',
+'Beispielwerte &#8211; immer unter gleichen Bedingungen messen':
+    'sample values &#8211; always measure under the same conditions',
+'und die Tests müssen weiter laufen, sonst ist die App schnell, aber kaputt':
+    'and the tests must keep passing, or the app ends up fast but broken',
+'<b>Ziel mit Zahl</b> &#8211; messen, ändern, wieder messen':
+    '<b>A goal with a number</b> &#8211; measure, change, measure again',
+
 "Claude": "Claude",
 
 # --- Titelseite ---
@@ -153,8 +177,8 @@ TEXTE = {
     "The worktrees from before &#8211; do they each run as their own, separate&nbsp;Claude?",
 "Meistens ja: jede Routine ihr eigener Claude &#8211; viele davon gleichzeitig nennt man eine <b>Fleet</b>.":
     "Mostly yes: each routine its own Claude &#8211; many of them at once is called a <b>fleet</b>.",
-"Manchmal arbeiten mehrere Claudes aber auch <b>zusammen</b> an einer einzigen Aufgabe, mit verteilten Rollen &#8211; das ist ein <b>Squad</b>: einer plant, einer baut, einer&nbsp;prüft.":
-    "But sometimes several Claudes work <b>together</b> on a single task, with roles split up &#8211; that&#8217;s a <b>squad</b>: one plans, one builds, one&nbsp;reviews.",
+"Manchmal arbeiten mehrere Claudes aber auch <b>zusammen</b> an einer einzigen Aufgabe, mit verteilten Rollen &#8211; das ist ein <b>Squad</b>: einer plant, einer baut, einer&nbsp;prüft. Fertig eingebaut gibt es Ähnliches als <b>Projekt</b> (Beta): Ein Claude koordiniert die&nbsp;anderen.":
+    "But sometimes several Claudes work <b>together</b> on a single task, with roles split up &#8211; that&#8217;s a <b>squad</b>: one plans, one builds, one&nbsp;reviews. Something similar comes built in as a <b>project</b> (beta): one Claude coordinates the&nbsp;others.",
 "Fleet": "Fleet",
 "viele, unabhängig, parallel": "many, independent, parallel",
 "Planer": "Planner",

@@ -193,7 +193,7 @@ panel("Der Weg",
 <div class="rung c-blue"><b>1 · Grundlagen</b><span>anfangen, fragen, anhalten, merken – ab Seite 1</span></div>
 <div class="rung c-green"><b>2 · Erweitern</b><span>Skills, MCP, Hooks, Subagents – ab Seite 18</span></div>
 <div class="rung c-orange"><b>3 · Automatisieren</b><span>parallel, nach Plan, in Schleife – ab Seite 27</span></div>
-<div class="rung c-red"><b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 33</span></div>
+<div class="rung c-red"><b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 34</span></div>
 </div>''',
     '<div class="cap c-blue">Teil 1 reicht für den Anfang völlig</div>'))
 
@@ -512,6 +512,20 @@ panel("Parallele Sitzungen",
     f'''<div class="mini-row">{chip("Editor","blue")}{chip("Terminal","blue")}{chip("Vorschau","blue")}{chip("Änderungen prüfen","blue")}</div>''',
     '<div class="cap c-blue">alles in einem Fenster</div>'))
 
+# --- Projekte (31.12.2026, Beta: code.claude.com/docs/en/claude-projects) ---
+panel("Projekte",
+  "Und wer behält bei so vielen Sitzungen den&nbsp;Überblick?",
+  ["Das kann Claude übernehmen, in einem <b>Projekt</b>. Du gibst ein ganzes Vorhaben ab, Claude verteilt es auf Sitzungen in der Cloud und zeigt Dir, wo es Dich&nbsp;braucht.",
+   "Zu finden unter <code>claude.ai/code</code> und in der App, nicht im Terminal. Noch Beta: nicht in jedem Konto freigeschaltet, und Dein Kontingent ist schneller&nbsp;aufgebraucht."],
+  breit(human("confused",0.62), bean("point",0.62),
+    f'''<div class="chain">{chip("Dein ganzes Vorhaben","blue")}{AR}{chip("Claude koordiniert","orange")}</div>''',
+    AD,
+    f'''<div class="mini-row">
+{chip("Sitzung 1","green",sub="ist fertig")}
+{chip("Sitzung 2","blue",sub="arbeitet noch")}
+{chip("Sitzung 3","red",sub="wartet auf Dich")}</div>''',
+    '<div class="cap">Projekte im Chat sind etwas anderes: Sie sammeln Gespräche und Unterlagen</div>'))
+
 # --- Grosser Umbau ---
 panel("Großer Umbau",
   "Und wenn eine Änderung durch das ganze Projekt geht?",
@@ -621,12 +635,26 @@ panel("Nachprüfen",
 {chip("Im Zweifel zurückspulen","red",sub="Esc Esc kostet nichts")}</div>''',
     '<div class="cap">Vertrauen ist gut. Nachsehen ist schneller als Reparieren.</div>'))
 
+# --- Pruef-Skill (31.12.2026, code.claude.com/docs/en/skills: /verify) ---
+panel("Prüf-Skill",
+  "Und wie bringe ich Claude das Prüfen&nbsp;bei?",
+  ["Für Programme ist es eingebaut: <code>/verify</code> startet Deine Anwendung und schaut nach, ob die Änderung wirklich tut, was sie soll. Den Weg dorthin merkt sich Claude als&nbsp;Skill.",
+   "Für alles andere baust Du einen eigenen <b>Prüf-Skill</b>. Überleg, woran Du selbst erkennst, dass etwas fertig ist, und schreib genau das&nbsp;hinein."],
+  breit(human("think",0.62), bean("right",0.62),
+    f'''{chip("Prüf-Skill für den Wochenbericht","blue",sub="einmal aufschreiben, danach nur noch aufrufen")}''',
+    '''<div class="ladder">
+<div class="rung c-green"><b>Zahlen</b><span>jede Summe aus den Rohdaten nachrechnen</span></div>
+<div class="rung c-blue"><b>Quellen</b><span>jeden Link öffnen und die Stelle suchen</span></div>
+<div class="rung c-orange"><b>Aussehen</b><span>jede Seite als Bild ansehen, nichts abgeschnitten</span></div>
+<div class="rung c-red"><b>Offenes</b><span>auflisten, was sich nicht prüfen ließ</span></div>
+</div>'''))
+
 MARKE = ("", "")
 
 # --- 20 ---
 panel("Fazit",
   "Ohh. Ich glaub, jetzt hab ich&#8217;s.",
-  ["Das freut mich zu hören."],
+  ["Das freut mich. Und was heute noch nicht klappt, versuchst Du in zwei Monaten wieder: Die Modelle werden laufend&nbsp;besser."],
   f'''<div class="finale">
 <div class="fin-figs">{human("happy")}<div class="bulb">&#128161;</div>{bean("thumbs")}</div>
 <div class="fin-box">
@@ -640,10 +668,11 @@ panel("Fazit",
 <div class="fin-line"><b>Subagents</b> &#8211; Helfer mit eigenem Kopf</div>
 <div class="fin-line"><b>Plugins</b> &#8211; alles davon als ein Paket</div>
 <div class="fin-line"><b>/design</b> &#8211; erst entwerfen, dann bauen lassen</div>
+<div class="fin-line"><b>Projekte</b> &#8211; Claude koordiniert viele Sitzungen</div>
 <div class="fin-line"><b>Geplante Aufgaben</b> &#8211; laufen nach Plan in der Cloud</div>
 <div class="fin-line"><b>/loop &amp; /batch</b> &#8211; wiederholen, oder auf viele aufteilen</div>
-<div class="fin-line"><b>Berechtigungen</b> &#8211; heute automatisch, jederzeit strenger</div>
 <div class="fin-line"><b>/permissions</b> &#8211; feste Grenzen, die das Programm durchsetzt</div>
+<div class="fin-line"><b>/verify &amp; Prüf-Skills</b> &#8211; Claude prüft die eigene Arbeit</div>
 </div></div>''')
 
 # ------------------------------------------------------------------- Bau ----
@@ -826,8 +855,8 @@ html, body {{ margin:0; padding:0; background:#fff; color:#141414;
 .finale {{ flex:1; display:flex; flex-direction:column; align-items:center;
   justify-content:center; gap:18px; }}
 .fin-figs {{ display:flex; align-items:flex-end; gap:30px; }}
-.fin-figs .fig {{ height:210px; }}
-.bulb {{ font-size:52px; align-self:flex-start; margin-top:20px;
+.fin-figs .fig {{ height:140px; }}
+.bulb {{ font-size:46px; align-self:flex-start; margin-top:6px;
   font-family:'Noto Color Emoji', sans-serif; }}
 .fin-box {{ border:3.4px solid #1a3a8f; border-radius:12px; padding:16px 26px 18px; }}
 .fin-line {{ font-size:23px; line-height:1.45; }}

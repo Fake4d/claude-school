@@ -12,6 +12,26 @@ sides — it carries the layout.
 
 TEXTE = {
 
+# --- 31.12.2026: Ergaenzungen nach Boris Chernys Tipps vom 23.12.2026 ---
+'Kann Claude mir auch etwas <b>erklären</b>, das ich nicht&nbsp;verstehe?':
+    'Can Claude also <b>explain</b> something I don’t&nbsp;understand?',
+'Ja, und zwar zum Anklicken. Zieh die Unterlage ins Gespräch und bitte um eine Seite mit Schaubildern, durch die Du Dich klicken&nbsp;kannst.':
+    'Yes, as something you can click. Drag the document into the conversation and ask for a page with diagrams that you can click&nbsp;through.',
+'Dann frag nach wie bei jemandem, der neben Dir sitzt: „Warum ist das so?“ Und bei Wichtigem schaust Du noch einmal ins&nbsp;Original.':
+    'Then ask as if someone were sitting next to you: “Why is that?” And if it matters, check the original once&nbsp;more.',
+'zum Beispiel':
+    'for example',
+'„Erklär mir diese Nebenkostenabrechnung als Seite zum Durchklicken. Zeig mir zuerst die drei Posten, auf die es ankommt.“':
+    '“Explain this utility bill as a page I can click through. Start with the three items that matter most.”',
+'Schaubild<span class="chip-sub">wie hängt es zusammen?</span>':
+    'Diagram<span class="chip-sub">how does it fit together?</span>',
+'Schritt für Schritt<span class="chip-sub">in Deinem Tempo</span>':
+    'Step by step<span class="chip-sub">at your own pace</span>',
+'Rückfragen<span class="chip-sub">so oft Du willst</span>':
+    'Questions<span class="chip-sub">as often as you like</span>',
+'geht genauso mit einem Vertrag, einer Anleitung oder dem Mathestoff':
+    'works just as well for a contract, a manual or maths homework',
+
 # --- 13.11.2026: Docs, Slides, Design in jedem Gespräch ---
 "Und wenn ich ein richtiges Dokument oder Folien&nbsp;brauche?":
     "And what if I need a proper document or&nbsp;slides?",
@@ -286,8 +306,8 @@ TEXTE = {
 "Wie sage ich es denn am&nbsp;besten?": "How do I best&nbsp;put it?",
 "Sag das Ziel, nicht die Schritte – den Weg findet Claude selbst. Und sag dazu, woran man merkt, dass es fertig ist.":
     "State the goal, not the steps – Claude finds the way itself. And say how you can tell when it is done.",
-"Gib den Zusammenhang mit: für wen, wofür, und was auf keinen Fall passieren darf. Je klarer der Auftrag, desto weniger Runden.":
-    "Give the context: who it is for, what for, and what must not happen. The clearer the task, the fewer rounds.",
+"Gib den Zusammenhang mit: für wen, wofür, und was auf keinen Fall passieren darf. Liegt Claude trotzdem daneben, frag: „Was hättest Du dafür wissen müssen?“":
+    "Give the context: who it is for, what for, and what must not happen. If Claude still gets it wrong, ask: “What would you have needed to know?”",
 "eher nicht": "rather not",
 "„Schreib was zu unserem Sommerfest.“":
     "&#8220;Write something about our summer party.&#8221;",
@@ -365,6 +385,7 @@ TEXTE = {
     "Exactly. Start with a real job, not with a test.",
 """
 <b>Artifacts</b> &#8211; Claude baut: Docs, Folien, Entwürfe<br>
+<b>Erklären lassen</b> &#8211; als Seite zum Durchklicken<br>
 <b>Dateien</b> &#8211; hineinziehen, und echte Dateien zurückbekommen<br>
 <b>Gespräche</b> &#8211; neues Thema, neues Gespräch<br>
 <b>Gedächtnis</b> &#8211; merkt sich Dinge, Du kannst es abschalten<br>
@@ -380,6 +401,7 @@ TEXTE = {
 """:
 """
 <b>Artifacts</b> &#8211; Claude builds: docs, slides, designs<br>
+<b>Explaining</b> &#8211; as a page you can click through<br>
 <b>Files</b> &#8211; drag them in, get real files back<br>
 <b>Conversations</b> &#8211; new topic, new conversation<br>
 <b>Memory</b> &#8211; it remembers things, and you can switch it off<br>

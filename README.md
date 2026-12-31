@@ -16,10 +16,10 @@ permanent operation).
 
 | Guide | Length | Who for |
 |---|---|---|
-| [**Claude in conversation as a comic**](chat-comic/chat-comic-en.pdf) | 23 pages | Stage 1 — nothing to install: artifacts, docs/slides/designs, projects, memory, research |
-| [**Letting Claude work as a comic**](cowork-comic/cowork-comic-en.pdf) (formerly Cowork) | 23 pages | Stage 2 — Claude works directly in your folders (desktop app) |
-| [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 37 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
-| [**Loop Engineering as a comic**](loop-comic/loop-comic-en.pdf) | 19 pages | Special — bonus issue for stage 3: `/loop`, `/goal` and `/schedule` as one package, up to the proactive loop |
+| [**Claude in conversation as a comic**](chat-comic/chat-comic-en.pdf) | 24 pages | Stage 1 — nothing to install: artifacts, docs/slides/designs, projects, memory, research |
+| [**Letting Claude work as a comic**](cowork-comic/cowork-comic-en.pdf) (formerly Cowork) | 24 pages | Stage 2 — Claude works directly in your folders (desktop app) |
+| [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 39 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
+| [**Loop Engineering as a comic**](loop-comic/loop-comic-en.pdf) | 20 pages | Special — bonus issue for stage 3: `/loop`, `/goal` and `/schedule` as one package, up to the proactive loop |
 | [**Command reference**](befehlsreferenz/Claude-Code-Command-Reference.pdf) | 10 pages | Looking things up — every terminal command, option and slash command |
 | [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-5.pdf) | 14 pages | Building it yourself — from an empty rented server to Claude running around the clock |
 

@@ -13,6 +13,46 @@ line-break hints and are usually not needed in English.
 
 TEXTE = {
 
+# --- 31.12.2026: Ergaenzungen nach Boris Chernys Tipps vom 23.12.2026 ---
+'Und wer behält bei so vielen Sitzungen den&nbsp;Überblick?':
+    'And who keeps track of that many&nbsp;sessions?',
+'Das kann Claude übernehmen, in einem <b>Projekt</b>. Du gibst ein ganzes Vorhaben ab, Claude verteilt es auf Sitzungen in der Cloud und zeigt Dir, wo es Dich&nbsp;braucht.':
+    'Claude can do that, in a <b>project</b>. You hand over a whole undertaking, Claude spreads it across sessions in the cloud and shows you where it needs&nbsp;you.',
+'Zu finden unter <code>claude.ai/code</code> und in der App, nicht im Terminal. Noch Beta: nicht in jedem Konto freigeschaltet, und Dein Kontingent ist schneller&nbsp;aufgebraucht.':
+    'Find them at <code>claude.ai/code</code> and in the app, not in the terminal. Still in beta: not switched on for every account, and your plan is used up&nbsp;faster.',
+'Dein ganzes Vorhaben':
+    'Your whole undertaking',
+'Claude koordiniert':
+    'Claude coordinates',
+'Sitzung 1<span class="chip-sub">ist fertig</span>':
+    'Session 1<span class="chip-sub">is done</span>',
+'Sitzung 2<span class="chip-sub">arbeitet noch</span>':
+    'Session 2<span class="chip-sub">still working</span>',
+'Sitzung 3<span class="chip-sub">wartet auf Dich</span>':
+    'Session 3<span class="chip-sub">waiting for you</span>',
+'Projekte im Chat sind etwas anderes: Sie sammeln Gespräche und Unterlagen':
+    'projects in chat are something else: they collect conversations and files',
+'Und wie bringe ich Claude das Prüfen&nbsp;bei?':
+    'And how do I teach Claude to&nbsp;check?',
+'Für Programme ist es eingebaut: <code>/verify</code> startet Deine Anwendung und schaut nach, ob die Änderung wirklich tut, was sie soll. Den Weg dorthin merkt sich Claude als&nbsp;Skill.':
+    'For software it’s built in: <code>/verify</code> starts your app and looks at whether the change really does what it should. Claude remembers how it got there as a&nbsp;skill.',
+'Für alles andere baust Du einen eigenen <b>Prüf-Skill</b>. Überleg, woran Du selbst erkennst, dass etwas fertig ist, und schreib genau das&nbsp;hinein.':
+    'For everything else you build your own <b>checking skill</b>. Think about how you yourself can tell that something is done, and write down exactly&nbsp;that.',
+'Prüf-Skill für den Wochenbericht<span class="chip-sub">einmal aufschreiben, danach nur noch aufrufen</span>':
+    'Checking skill for the weekly report<span class="chip-sub">write it down once, then just call it</span>',
+'<b>Zahlen</b><span>jede Summe aus den Rohdaten nachrechnen</span>':
+    '<b>Numbers</b><span>recalculate every total from the raw data</span>',
+'<b>Quellen</b><span>jeden Link öffnen und die Stelle suchen</span>':
+    '<b>Sources</b><span>open every link and find the passage</span>',
+'<b>Aussehen</b><span>jede Seite als Bild ansehen, nichts abgeschnitten</span>':
+    '<b>Looks</b><span>view every page as an image, nothing cut off</span>',
+'<b>Offenes</b><span>auflisten, was sich nicht prüfen ließ</span>':
+    '<b>Open points</b><span>list what could not be checked</span>',
+'<b>Projekte</b> &#8211; Claude koordiniert viele Sitzungen':
+    '<b>Projects</b> &#8211; Claude coordinates many sessions',
+'<b>/verify &amp; Prüf-Skills</b> &#8211; Claude prüft die eigene Arbeit':
+    '<b>/verify &amp; checking skills</b> &#8211; Claude checks its own work',
+
 # --- Desktop (13.11.2026: Chat und Cowork sind eins) ---
 "Chat": "Chat",
 
@@ -520,7 +560,8 @@ TEXTE = {
 
 # --- Schluss ---
 "Ohh. Ich glaub, jetzt hab ich&#8217;s.": "Ohh. I think I&#8217;ve got it now.",
-"Das freut mich zu hören.": "Glad to hear it.",
+"Das freut mich. Und was heute noch nicht klappt, versuchst Du in zwei Monaten wieder: Die Modelle werden laufend&nbsp;besser.":
+    "Glad to hear it. And whatever doesn&#8217;t work yet today, try again in two months: the models keep getting&nbsp;better.",
 "<b>CLAUDE.md</b> &#8211; die Regeln deines Projekts":
     "<b>CLAUDE.md</b> &#8211; the rules of your project",
 "<b>Skills</b> &#8211; wie eine Aufgabe richtig läuft":
@@ -539,8 +580,6 @@ TEXTE = {
     "<b>Checkpoints &amp; memory</b> &#8211; rewind and remember",
 "<b>Geplante Aufgaben</b> &#8211; laufen nach Plan in der Cloud":
     "<b>Scheduled tasks</b> &#8211; run to a schedule in the cloud",
-"<b>Berechtigungen</b> &#8211; heute automatisch, jederzeit strenger":
-    "<b>Permissions</b> &#8211; automatic today, stricter whenever you want",
 "<b>Denkaufwand</b> &#8211; wie gründlich gearbeitet werden soll":
     "<b>Effort</b> &#8211; how thoroughly the work should be done",
 "<b>/loop &amp; /batch</b> &#8211; wiederholen, oder auf viele aufteilen":
@@ -596,8 +635,8 @@ TEXTE = {
     '<b>2 · Extending</b><span>skills, MCP, hooks, subagents – from page 18</span>',
 '<b>3 · Automatisieren</b><span>parallel, nach Plan, in Schleife – ab Seite 27</span>':
     '<b>3 · Automating</b><span>in parallel, on schedule, in a loop – from page 27</span>',
-'<b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 33</span>':
-    '<b>4 · Working safely</b><span>limits, outside content, checking – from page 33</span>',
+'<b>4 · Sicher arbeiten</b><span>Grenzen, Fremdes, Nachprüfen – ab Seite 34</span>':
+    '<b>4 · Working safely</b><span>limits, outside content, checking – from page 34</span>',
 'Teil 1 reicht für den Anfang völlig':
     'Part 1 is all you need to begin with',
 'Und wie probiere ich das aus, ohne etwas kaputt zu&nbsp;machen?':

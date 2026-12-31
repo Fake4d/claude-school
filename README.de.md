@@ -16,10 +16,10 @@ Leiter: es vertieft nur ein einzelnes Thema (`/loop` im Dauerbetrieb).
 
 | Anleitung | Umfang | Für wen | Englisch |
 |---|---|---|---|
-| [**Claude im Gespräch als Comic**](chat-comic/chat-anleitung.pdf) | 23 Seiten | Stufe 1 — nichts zu installieren: Artifacts, Docs/Folien/Entwürfe, Projekte, Gedächtnis, Research | [PDF](chat-comic/chat-comic-en.pdf) |
-| [**Claude arbeiten lassen als Comic**](cowork-comic/cowork-anleitung.pdf) (früher Cowork) | 23 Seiten | Stufe 2 — Claude arbeitet direkt in Deinen Ordnern (Desktop-App) | [PDF](cowork-comic/cowork-comic-en.pdf) |
-| [**Claude Code als Comic**](claude-code-comic/claude-anleitung.pdf) | 37 Seiten | Stufe 3 — Terminal: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich | [PDF](claude-code-comic/claude-code-comic-en.pdf) |
-| [**Loop Engineering als Comic**](loop-comic/loop-anleitung.pdf) | 19 Seiten | Special — Bonusheft zu Stufe 3: `/loop`, `/goal` und `/schedule` als ein Paket, bis hin zur proaktiven Schleife | [PDF](loop-comic/loop-comic-en.pdf) |
+| [**Claude im Gespräch als Comic**](chat-comic/chat-anleitung.pdf) | 24 Seiten | Stufe 1 — nichts zu installieren: Artifacts, Docs/Folien/Entwürfe, Projekte, Gedächtnis, Research | [PDF](chat-comic/chat-comic-en.pdf) |
+| [**Claude arbeiten lassen als Comic**](cowork-comic/cowork-anleitung.pdf) (früher Cowork) | 24 Seiten | Stufe 2 — Claude arbeitet direkt in Deinen Ordnern (Desktop-App) | [PDF](cowork-comic/cowork-comic-en.pdf) |
+| [**Claude Code als Comic**](claude-code-comic/claude-anleitung.pdf) | 39 Seiten | Stufe 3 — Terminal: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich | [PDF](claude-code-comic/claude-code-comic-en.pdf) |
+| [**Loop Engineering als Comic**](loop-comic/loop-anleitung.pdf) | 20 Seiten | Special — Bonusheft zu Stufe 3: `/loop`, `/goal` und `/schedule` als ein Paket, bis hin zur proaktiven Schleife | [PDF](loop-comic/loop-comic-en.pdf) |
 | [**Befehlsreferenz**](befehlsreferenz/Claude-Code-Befehlsreferenz.pdf) | 10 Seiten | Nachschlagen — alle Terminal-Befehle, Optionen und Slash-Befehle | [PDF](befehlsreferenz/Claude-Code-Command-Reference.pdf) |
 | [**Dein eigener KI-Server-Assistent**](server-setup/KI-Server-Assistent-Ausgabe-5.pdf) | 14 Seiten | Selbst aufsetzen — vom leeren Mietserver zum Claude im Dauerbetrieb | [PDF](server-setup/AI-Server-Assistant-Edition-5.pdf) |
 

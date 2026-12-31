@@ -307,6 +307,15 @@ arbeiten) bei weiter 37 Seiten; oben links steht der Teil (`MARKE` im Bauskript,
 `panel()`-Aufrufe). Die Seite „Der Weg“ nennt feste Startseiten — beim Verschieben von Seiten mitziehen. Die beiden
 Cowork-Seiten sind entfallen, das deckt Heft 2 ab.
 
+**Am 31.12.2026 fünf neue Seiten** nach Boris Chernys zwölf Tipps vom 23.12.2026, nur das, was noch fehlte
+(jetzt 24 / 24 / 39 / 20 Seiten mit Titelblatt): Chat „Erklären lassen“, Arbeiten lassen „Selbst nachprüfen“, Claude Code
+„Projekte“ und „Prüf-Skill“ (`/verify`), Special „Ziel mit einer Zahl“. Roter Faden ist das Prüfen: im Gespräch
+nach Quellen fragen, beim Arbeiten die Kontrolle in den Auftrag schreiben, in Claude Code als Skill festhalten.
+**„Projekte“ heißen zwei verschiedene Dinge:** im Chat die Sammlung von Gesprächen und Unterlagen (laut Doku
+„classic projects“), in Claude Code der Koordinator über mehrere Cloud-Sitzungen (öffentliche Beta, ab Pro, nicht in
+jedem Konto). Beta-Hinweis bei jeder Prüfung nachsehen: code.claude.com/docs/en/claude-projects.
+Teil 4 des Code-Hefts beginnt seitdem auf Seite 34.
+
 ## Verschwundene Slash-Befehle sind fast immer ein Auslesefehler
 
 Am 14.08.2026 meldete der Abgleich, `/loop` sei entfallen. Tatsächlich war nur dessen

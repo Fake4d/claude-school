@@ -234,6 +234,18 @@ panel("Artifacts ändern",
     f'''<div class="mini-row">{chip("Herunterladen","orange",sub="liegt bei Dir")}{chip("Veröffentlichen","green",sub="Link zum Teilen")}</div>''',
     '<div class="cap">nichts geht verloren – Du kannst jederzeit zurück</div>'))
 
+# --- 5b Erklaeren lassen (31.12.2026) ---
+panel("Erklären lassen",
+  "Kann Claude mir auch etwas <b>erklären</b>, das ich nicht&nbsp;verstehe?",
+  ["Ja, und zwar zum Anklicken. Zieh die Unterlage ins Gespräch und bitte um eine Seite mit Schaubildern, durch die Du Dich klicken&nbsp;kannst.",
+   "Dann frag nach wie bei jemandem, der neben Dir sitzt: „Warum ist das so?“ Und bei Wichtigem schaust Du noch einmal ins&nbsp;Original."],
+  breit(human("confused",0.76), bean("right",0.76),
+    f'''<div class="saybox c-green"><div class="say-label">zum Beispiel</div>
+<div class="say-text">„Erklär mir diese Nebenkostenabrechnung als Seite zum Durchklicken. Zeig mir zuerst die drei Posten, auf die es ankommt.“</div></div>''',
+    AD,
+    f'''<div class="mini-row">{chip("Schaubild","blue",sub="wie hängt es zusammen?")}{chip("Schritt für Schritt","orange",sub="in Deinem Tempo")}{chip("Rückfragen","green",sub="so oft Du willst")}</div>''',
+    '<div class="cap">geht genauso mit einem Vertrag, einer Anleitung oder dem Mathestoff</div>'))
+
 # --- 6 Echte Dateien ---
 panel("Echte Dateien",
   "Bekomme ich auch eine richtige Excel-Datei?",
@@ -377,7 +389,7 @@ panel("Modelle",
 panel("Gut fragen",
   "Wie sage ich es denn am&nbsp;besten?",
   ["Sag das Ziel, nicht die Schritte – den Weg findet Claude selbst. Und sag dazu, woran man merkt, dass es fertig ist.",
-   "Gib den Zusammenhang mit: für wen, wofür, und was auf keinen Fall passieren darf. Je klarer der Auftrag, desto weniger Runden."],
+   "Gib den Zusammenhang mit: für wen, wofür, und was auf keinen Fall passieren darf. Liegt Claude trotzdem daneben, frag: „Was hättest Du dafür wissen müssen?“"],
   breit(human("think",0.78), bean("point",0.78),
     f'''<div class="saybox c-red"><div class="say-label">eher nicht</div>
 <div class="say-text">„Schreib was zu unserem Sommerfest.“</div></div>''',
@@ -439,6 +451,7 @@ panel("Fazit",
 <div class="fin-figs">{human("happy",0.9)}<div class="bulb">💡</div>{bean("thumbs",0.9)}</div>
 <div class="fin-box"><div class="fin-line">
 <b>Artifacts</b> &#8211; Claude baut: Docs, Folien, Entwürfe<br>
+<b>Erklären lassen</b> &#8211; als Seite zum Durchklicken<br>
 <b>Dateien</b> &#8211; hineinziehen, und echte Dateien zurückbekommen<br>
 <b>Gespräche</b> &#8211; neues Thema, neues Gespräch<br>
 <b>Gedächtnis</b> &#8211; merkt sich Dinge, Du kannst es abschalten<br>
