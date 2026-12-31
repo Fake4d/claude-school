@@ -55,12 +55,13 @@ nach ab und fasse nach jedem kurz zusammen, was du getan hast.
        legst du mir vor.
    (f) Bei Unsicherheit lieber fragen.
 
-4) PRÜFE DIE GRUNDSICHERHEIT (nur prüfen und vorschlagen, nichts ändern).
+4) PRÜFE DIE GRUNDSICHERHEIT (nur prüfen und vorschlagen. Ändern darfst du
+   hier nur die Zeitzone, und die erst nach meinem Ja).
    Sieh nach, ob die Firewall läuft und nur SSH offen ist, und ob "sudo sshd
    -T" bei passwordauthentication, kbdinteractiveauthentication UND
    permitrootlogin "no" zeigt. Sag mir in einfachen Worten, ob alles in
-   Ordnung ist. Steht dort noch "yes", sag mir, dass Teil 3 des Hefts noch
-   fehlt, und warte mit Punkt 5, bis das erledigt ist.
+   Ordnung ist. Steht dort etwas anderes als "no", sag mir, dass Teil 3 des
+   Hefts noch fehlt, und warte mit Punkt 5, bis das erledigt ist.
    Prüfe außerdem mit "timedatectl", ob die Zeitzone zu meinem Wohnort passt,
    und frag mich, wenn du ihn nicht kennst. Viele Server laufen auf Weltzeit
    (UTC), dann kämen spätere Zeitpläne zur falschen Stunde. Stell sie nach
