@@ -1,14 +1,19 @@
 ========================================================================
   EXTRAS PROMPT FOR YOUR CLAUDE SERVER ASSISTANT
-  Edition 5 — matching parts 7 to 9 of the guide, December 2026
+  Edition 5 — matching parts 7 to 11 of the guide, January 2027
   ------------------------------------------------------------------------
-  Four ready-made tasks. Everything is optional. Always copy only ONE block,
+  Six ready-made tasks. Everything is optional. Always copy only ONE block,
   and send the next one only when the previous one works and is tested.
 
     A  Sending e-mail                               (guide part 7)
     B  Reading e-mail and reacting automatically    (guide part 8, needs A)
     C  Push notifications to your phone             (guide part 9)
     D  Putting files on the web
+    E  Nightly backup to a second computer         (guide part 10)
+    F  Looking after the memory, once a month      (guide part 11)
+
+  The order is up to you. Recommendation: C first, then E.
+  That way the backup can tell you when it fails.
 
   Never write passwords into a block. Claude creates a file for them, and you
   enter them there yourself.
@@ -112,3 +117,130 @@ folder, and upload a harmless page as a test. Add to CLAUDE.md: ask first
 before every publication and before every deletion on the web space.
 
 ------------------------- BLOCK D: COPY UNTIL HERE ---------------------------
+
+
+------------------------- BLOCK E: COPY FROM HERE ----------------------------
+
+Set up a nightly, encrypted backup to a second computer. First explain your
+plan briefly and ask me for the address, port, user and folder of the second
+computer (reachable by SSH) and for the time (suggestion: 3:15 am). If I have no
+second computer, stop here and tell me what options there are. Create a separate
+SSH key for the backup and tell me how to add it over there. Compare the
+fingerprint of the second computer with me instead of confirming it blindly.
+
+1) PASSPHRASE. Generate a long random passphrase in
+   ~/.backup-secrets/passphrase (folder 700, file 600). If there already is one,
+   never overwrite it: old backups only open with that one. Never show it to me
+   here in the conversation; give me the command with which I can look at it
+   myself over SSH. I will put it into my password manager. Only carry on once I
+   have confirmed that: without it every backup is worthless, and if it only
+   lived on the server it would be gone together with the server.
+
+2) CONTENTS. Build ~/assistant/bin/backup.sh. Required are ~/assistant,
+   ~/.claude and ~/.claude.json. If any of these is missing, the backup has
+   failed. In addition: my crontab, the claude-code.service unit and any tools
+   and settings we created outside of those (such as ~/.local/bin/mailbox or
+   ~/.msmtprc). If one of these is missing, a warning in the log is enough.
+   Leave out ~/.claude/.credentials.json (signing in again is easier),
+   ~/.claude/cache, the passphrase and the SSH key of the backup. Show me the
+   list.
+
+3) PROCEDURE. umask 077, "flock" against double starts, "timeout" against hangs,
+   set the PATH explicitly. tar and gpg (symmetric, AES256) work in one pipe, so
+   that an unencrypted archive never touches the disk. Evaluate both exit codes
+   separately (PIPESTATUS). If tar returns 1 ("file changed as we read it"),
+   that is normal because you are working at the same time: write the files into
+   the log. From 2 upwards, and on any error from gpg, the backup has failed.
+   Decrypt the finished archive once as a check (list only) and verify that all
+   required parts are in it. Upload it under a temporary name, compare the
+   SHA256 sum and only then rename it to backup-YYYY-MM-DD.tar.gz.gpg.
+
+4) RETENTION. Over there, keep the 7 newest versions plus the first version of
+   each of the last 3 months (the current one counts). Clean up only after a
+   successful run, only files with exactly this name pattern and never the
+   newest version. Check beforehand that there is enough space over there. Use a
+   separate user without sudo over there and add the key with "restrict". Still
+   tell me openly: whoever takes over this server can use the key to delete the
+   backups too. A backup by the provider of the second computer helps against
+   that.
+
+5) ALARM. A backup that fails silently is worse than none. If it fails two
+   nights in a row, contact me, by push (block C) or mail (block A). Repeat the
+   message until it has been delivered. Also tell me if no backup has succeeded
+   for more than two days, for instance because the run never started. If we
+   have no such channel yet, tell me so clearly and suggest doing block C first.
+   Also tell me which failures would still go unnoticed, for example if the
+   whole server is down.
+
+6) TRIAL. Do a real run now. Then fetch that version back from the second
+   computer, unpack it into a new, empty folder and compare it with the
+   original, without overwriting anything there. Also give me a command with
+   which I open the archive myself over SSH and type in the passphrase from my
+   password manager (gpg with --no-symkey-cache, list only). That way I know I
+   have saved the right one. Delete the trial folder afterwards. Test the alarm
+   by simulating two failed nights, and ask me whether the message arrived. Only
+   switch on the schedule once everything has worked.
+
+7) INSTRUCTIONS. Write RESTORE.md: how do I get everything back on an empty
+   server? With commands, but without the passphrase. I must be able to read it
+   without the server: also put it unencrypted next to the backups and remind me
+   to save a copy of my own. Add to CLAUDE.md: if you create something important
+   outside the folders that are backed up, include it in the backup.
+
+------------------------- BLOCK E: COPY UNTIL HERE ---------------------------
+
+
+------------------------- BLOCK F: COPY FROM HERE ----------------------------
+
+Set up monthly care for your memory. A separate run reads your whole memory and
+suggests what can go. It changes NOTHING itself.
+
+1) Build ~/assistant/bin/memory-care.sh. The script first collects, without
+   Claude, what really exists: my schedules, the scripts in ~/assistant/bin, the
+   folders in ~/assistant and the size of MEMORY.md. Only names and times, no
+   contents and no credentials. Plus a formal check: which file is listed in
+   MEMORY.md but missing, and the other way round? Only files in
+   the memory folder, no web addresses. If something could not be checked, write
+   exactly that: "not checked" does not mean "no longer exists". Protect the
+   script with "flock" and "timeout" and set the PATH explicitly.
+
+2) The run may only read, and only in the memory folder. Use exactly these
+   switches and put the real folder into MEM:
+     MEM="$HOME/.claude/projects/<your-project-folder>/memory"
+     cd "$MEM" || exit 1
+     timeout 1800 claude -p --model sonnet --permission-mode dontAsk \
+       --setting-sources user --strict-mcp-config --no-session-persistence \
+       --tools "Read,Grep,Glob" \
+       --allowedTools "Read(/$MEM/**)" "Grep(/$MEM/**)" "Glob(/$MEM/**)" \
+       --max-turns 60 < "$INPUT"
+   INPUT is a file outside the memory folder. The script puts it together anew
+   for every run: the task, the collected facts and keep.txt (point 5), because
+   the run is not allowed to look there itself. Check beforehand that there are
+   no additional permissions in ~/.claude/settings.json.
+
+3) The task: read MEMORY.md and all memory files, compare them with the
+   collected facts and write a short, numbered report: What is finished or
+   expired? What is there twice? What contradicts reality? What is open and
+   coming due? For each point the file name, the finding, the suggestion. Better
+   ten good points than forty weak ones. My preferences and rules are never
+   "finished". If MEMORY.md grows beyond 150 lines or 20 KB, suggest what to
+   shorten: only the first 200 lines or 25 KB are loaded at the start.
+
+4) Save the report with its date in ~/assistant/reports. If mail is set up
+   (block A), ask me once whether you may send it to me every month, because it
+   contains private things. A push only says that it is there. Otherwise the
+   script creates a file reports/NEW.txt, and CLAUDE.md says that you look for
+   it at our next conversation and let me know. If the report is empty or
+   the run has failed, report that as an error.
+
+5) Add to CLAUDE.md: I answer, for example, "1, 3, 5 yes" or "keep 7". That
+   refers to the latest report; if in doubt, ask. You only carry out what I
+   approve, and you do it in our normal conversation. Before
+   that, copy the memory folder with the date to ~/assistant/memory-backup. What
+   I want to keep you write into the file keep.txt next to the task. The script
+   passes it to the run so that it does not suggest it again.
+
+6) Do a trial run now and show me the report. Only switch on the schedule
+   (suggestion: on the 1st of each month at 4:30 am) once I am happy with it.
+
+------------------------- BLOCK F: COPY UNTIL HERE ---------------------------

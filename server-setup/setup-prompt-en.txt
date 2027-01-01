@@ -1,6 +1,6 @@
 ========================================================================
   BOOTSTRAP PROMPT FOR A NEW CLAUDE SERVER ASSISTANT
-  Edition 5 — matching the guide, checked against Claude Code 2.1.358, December 2026
+  Edition 5 — matching the guide, checked against Claude Code 2.1.358, January 2027
   ------------------------------------------------------------------------
   How to use this file:
    1. Work through parts 1 to 3 of the guide: server, Claude Code, access.
@@ -9,7 +9,7 @@
    3. Copy everything between the two lines below and send it.
    4. Answer Claude's questions. Then carry on with part 5.
 
-  Since edition 5, e-mail, automated runs, push and web live in a file of
+  E-mail, automated runs, push, backup and more live in a file of
   their own: setup-prompt-extras-en.txt. The basic system first, then the rest.
 ========================================================================
 ------------------------------ COPY FROM HERE ------------------------------
@@ -40,6 +40,10 @@ points in order and briefly summarise after each one what you did.
    Do not create a second one next to it. As the first entry, write down what
    you learned in point 1. Explain briefly how the memory works and how I tell
    you "remember that" later on.
+   Claude Code otherwise deletes unused conversation transcripts after 30 days.
+   Ask me whether you should extend that period (suggestion: one year). If so, set
+   "cleanupPeriodDays": 365 in ~/.claude/settings.json without changing any
+   other settings there.
 
 3) WRITE DOWN FIXED RULES.
    What always applies does not belong in the memory but in a file CLAUDE.md

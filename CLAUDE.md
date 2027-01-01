@@ -9,7 +9,7 @@ Alle Anleitungen entstehen gleich: ein Python-Skript schreibt **eine einzige
 HTML-Datei je Sprache**, daraus wird das PDF gedruckt. Kein Framework, keine Abhängigkeiten
 außer dem Drucker.
 
-- Comics (vier Stück, eines davon ein Special): `build.py` → HTML → **Chromium headless** → PDF
+- Comics (fünf Stück, eines davon ein Special, eines zum Server): `build.py` → HTML → **Chromium headless** → PDF
 - Befehlsreferenz: `build_ref.py` → HTML → **WeasyPrint** → PDF
 - Server-Anleitung: **handgeschriebenes HTML** → WeasyPrint → PDF
 - Englische Fassungen: aus der deutschen abgeleitet, siehe „Zweisprachig“ weiter unten
@@ -35,7 +35,9 @@ die Zeitstempel-Liste und die Erreichbarkeitsprüfung. Dazu READMEs, Webseite un
 Der Bootstrap-Prompt legt den Dienst nur an (`enable`, nicht `start`), weil sonst zwei Claudes am selben
 Gespräch hingen; der eine Neustart in Teil 5 ist Erststart und Probe zugleich (Testwort). Alles
 Freiwillige steht in `setup-prompt-ausbau.txt` / `setup-prompt-extras-en.txt` (Quelle `setup-ausbau*.txt`)
-in vier einzeln kopierbaren Blöcken.
+in einzeln kopierbaren Blöcken (A bis F; E Sicherung und F Gedächtnis-Pflege seit 01.01.2027, beide am selben
+Tag durchgespielt: E samt Rückspielen auf zwei Wegwerf-VMs, F auf einer VM mit Claude-Attrappe und der
+Pflege-Lauf selbst zusätzlich lokal mit echtem Claude; die englischen Blöcke nur übersetzt, nicht getestet).
 
 ## Chromium auf diesem Server (Snap)
 
@@ -159,7 +161,7 @@ Repo. Was daran allgemein brauchbar ist, ist stattdessen als eigenes Werkzeug
 herausgelöst und hier veröffentlicht: `werkzeuge/qa-ueberlauf.py`.
 
 Quelle sind immer die Arbeitsordner
-`~/claude/{befehlsreferenz,claude-anleitung,cowork-anleitung,loop-anleitung}` — die
+`~/claude/{befehlsreferenz,chat-anleitung,claude-anleitung,cowork-anleitung,loop-anleitung,server-comic,server-setup-quelle}` — die
 Dateien in diesem Repo sind Kopien daraus und sollten nicht direkt bearbeitet werden.
 
 Ein zweites Skript außerhalb, `~/claude/bin/refcheck.sh`, läuft täglich per cron und
@@ -315,6 +317,12 @@ nach Quellen fragen, beim Arbeiten die Kontrolle in den Auftrag schreiben, in Cl
 „classic projects“), in Claude Code der Koordinator über mehrere Cloud-Sitzungen (öffentliche Beta, ab Pro, nicht in
 jedem Konto). Beta-Hinweis bei jeder Prüfung nachsehen: code.claude.com/docs/en/claude-projects.
 Teil 4 des Code-Hefts beginnt seitdem auf Seite 34.
+
+**Seit 01.01.2027 gibt es `server-comic/`** („Wozu ein eigener Server?“): das Warum vor dem Wie, bewusst getrennt von der
+Server-Anleitung. Er gehört nicht zur Leiter. `build.py` enthält nur die Seiten; Figuren, Gestaltung und `i18n.py` liest es
+vom Loop-Special. Umbauten dort wirken hier mit, also danach beide drucken. Anders als die Stufen-Comics nennt er einen Preis;
+er muss zu Teil 0 der Server-Anleitung passen. **Nie „datenschutzkonform“ schreiben:** Die Dateien liegen auf dem eigenen Server,
+aber was Claude liest, wird bei Anthropic verarbeitet.
 
 ## Verschwundene Slash-Befehle sind fast immer ein Auslesefehler
 

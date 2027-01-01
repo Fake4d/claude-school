@@ -1,14 +1,19 @@
 ========================================================================
   AUSBAU-PROMPT FÜR DEINEN CLAUDE-SERVER-ASSISTENTEN
-  Ausgabe 5 — passend zu den Teilen 7 bis 9 des Hefts, Dezember 2026
+  Ausgabe 5 — passend zu den Teilen 7 bis 11 des Hefts, Januar 2027
   ------------------------------------------------------------------------
-  Vier fertige Aufträge. Alles ist freiwillig. Kopiere immer nur EINEN Block
+  Sechs fertige Aufträge. Alles ist freiwillig. Kopiere immer nur EINEN Block
   und schick den nächsten erst, wenn der vorige läuft und getestet ist.
 
     A  E-Mails verschicken                          (Heft Teil 7)
     B  E-Mails lesen und automatisch reagieren      (Heft Teil 8, braucht A)
     C  Push-Nachrichten aufs Handy                  (Heft Teil 9)
     D  Dateien ins Web stellen
+    E  Nächtliche Sicherung auf einen zweiten Rechner (Heft Teil 10)
+    F  Gedächtnis-Pflege, einmal im Monat            (Heft Teil 11)
+
+  Die Reihenfolge ist frei. Empfehlung: erst C, dann E.
+  So kann sich die Sicherung melden, wenn sie scheitert.
 
   Schreib Passwörter nie in einen Block. Claude legt eine Datei dafür an, und
   du trägst sie dort selbst ein.
@@ -116,3 +121,136 @@ schreibt, und lade zum Test eine harmlose Seite hoch. Ergänze in CLAUDE.md: Vor
 jedem Veröffentlichen und vor jedem Löschen auf dem Webspace erst nachfragen.
 
 ------------------------- BLOCK D: BIS HIER KOPIEREN -------------------------
+
+------------------------- BLOCK E: AB HIER KOPIEREN --------------------------
+
+Richte eine nächtliche, verschlüsselte Sicherung auf einen zweiten Rechner ein.
+Erkläre mir zuerst kurz deinen Plan und frag mich nach Adresse, Port, Benutzer
+und Ordner des zweiten Rechners (erreichbar per SSH) und nach der Uhrzeit
+(Vorschlag: 3:15). Habe ich keinen zweiten Rechner, hör hier auf und sag mir,
+welche Möglichkeiten es gibt. Lege für die Sicherung einen eigenen SSH-Schlüssel
+an und sag mir, wie ich ihn drüben eintrage. Vergleiche mit mir den
+Fingerabdruck des zweiten Rechners, statt ihn blind zu bestätigen.
+
+1) PASSPHRASE. Erzeuge eine lange, zufällige Passphrase in
+   ~/.backup-secrets/passphrase (Ordner 700, Datei 600). Gibt es dort schon
+   eine, überschreibe sie nie: Alte Sicherungen gehen nur mit ihr auf. Zeig sie
+   mir nie hier im Gespräch, sondern nenne mir den Befehl, mit dem ich sie per
+   SSH selbst ansehe. Ich trage sie in meinen Passwortmanager ein. Mach erst
+   weiter, wenn ich das bestätigt habe: Ohne sie ist jede Sicherung wertlos,
+   und mit dem Server wäre sie weg.
+
+2) INHALT. Baue ~/assistant/bin/backup.sh. Pflicht sind ~/assistant, ~/.claude
+   und ~/.claude.json. Fehlt davon etwas, ist die Sicherung gescheitert. Dazu
+   kommen meine Crontab, der Dienst claude-code.service und Werkzeuge samt
+   Einstellungen, die wir außerhalb davon angelegt haben (etwa
+   ~/.local/bin/mailbox oder ~/.msmtprc). Fehlt davon etwas, genügt eine
+   Warnung im Protokoll. Nicht hinein gehören ~/.claude/.credentials.json (neu
+   anmelden ist einfacher), ~/.claude/cache, die Passphrase und der
+   SSH-Schlüssel der Sicherung. Zeig mir die Liste.
+
+3) ABLAUF. umask 077, "flock" gegen Doppelstarts, "timeout" gegen Hänger, PATH
+   ausdrücklich setzen. tar und gpg (symmetrisch, AES256) arbeiten in einer
+   Pipe, damit nie ein unverschlüsseltes Archiv auf der Platte liegt. Werte
+   beide Rückgabewerte einzeln aus (PIPESTATUS). Meldet tar eine 1 ("Datei hat
+   sich beim Lesen geändert"), ist das normal, weil du nebenbei arbeitest:
+   Schreib die Dateien ins Protokoll. Ab 2 und bei jedem Fehler von gpg ist die
+   Sicherung gescheitert. Entschlüssele das fertige Archiv einmal zur Probe
+   (nur auflisten) und prüfe, dass alle Pflichtteile darin sind. Lade es unter
+   einem Zwischennamen hoch, vergleiche die SHA256-Summe und benenne es erst
+   dann um in backup-JJJJ-MM-TT.tar.gz.gpg.
+
+4) AUFHEBEN. Drüben bleiben die 7 neuesten Stände und dazu der jeweils erste
+   Stand der letzten 3 Monate (der laufende zählt mit). Aufgeräumt wird nur
+   nach einem erfolgreichen Lauf, nur Dateien mit genau diesem Namensmuster und
+   nie der neueste Stand. Prüfe vorher, ob drüben genug Platz ist. Nimm drüben
+   einen eigenen Benutzer ohne sudo und trag den Schlüssel mit "restrict" ein.
+   Sag mir trotzdem offen: Wer diesen Server übernimmt, kann mit dem Schlüssel
+   auch die Sicherungen löschen. Dagegen hilft ein Backup beim Anbieter des
+   zweiten Rechners.
+
+5) ALARM. Eine Sicherung, die still scheitert, ist schlimmer als keine.
+   Scheitert sie in zwei Nächten hintereinander, melde dich bei mir, per Push
+   (Block C) oder Mail (Block A). Wiederhole die Meldung, bis sie zugestellt
+   ist. Melde auch, wenn seit über zwei Tagen keine Sicherung gelungen ist,
+   etwa weil der Lauf nie gestartet ist. Haben wir noch keinen Meldeweg, sag mir
+   das deutlich und schlag mir vor, Block C vorzuziehen. Sag mir auch, welche
+   Ausfälle trotzdem unbemerkt blieben, zum Beispiel wenn der ganze Server
+   steht.
+
+6) PROBE. Mach jetzt einen echten Lauf. Hol den Stand danach vom zweiten
+   Rechner zurück, entpacke ihn in einen neuen, leeren Ordner und vergleiche ihn
+   mit dem Original, ohne dort etwas zu überschreiben. Gib mir außerdem einen
+   Befehl, mit dem ich das Archiv selbst per SSH öffne und die Passphrase aus
+   meinem Passwortmanager eintippe (gpg mit --no-symkey-cache, nur auflisten).
+   So weiß ich, dass ich die richtige gespeichert habe. Lösche den Probeordner
+   danach wieder. Teste den Alarm, indem du zwei gescheiterte Nächte simulierst,
+   und frag mich, ob die Meldung angekommen ist. Schalte den Zeitplan erst ein,
+   wenn alles geklappt hat.
+
+7) ANLEITUNG. Schreib WIEDERHERSTELLUNG.md: Wie komme ich auf einem leeren
+   Server wieder an alles heran? Mit Befehlen, aber ohne Passphrase. Ich muss
+   sie ohne den Server lesen können: Lege sie unverschlüsselt auch neben die
+   Sicherungen und erinnere mich, sie bei mir zu speichern. Ergänze in CLAUDE.md:
+   Legst du etwas Wichtiges außerhalb der gesicherten Ordner an, nimm es in die
+   Sicherung auf.
+
+------------------------- BLOCK E: BIS HIER KOPIEREN -------------------------
+
+
+------------------------- BLOCK F: AB HIER KOPIEREN --------------------------
+
+Richte eine monatliche Gedächtnis-Pflege ein. Ein eigener Lauf liest dein ganzes
+Gedächtnis und schlägt mir vor, was weg kann. Er ändert selbst NICHTS.
+
+1) Baue ~/assistant/bin/gedaechtnis-pflege.sh. Das Skript sammelt zuerst ohne
+   Claude, was es wirklich gibt: meine Zeitpläne, die Skripte in
+   ~/assistant/bin, die Ordner in ~/assistant und die Größe von MEMORY.md. Nur
+   Namen und Uhrzeiten, keine Inhalte und keine Zugangsdaten. Dazu eine formale
+   Prüfung: Welche Datei steht in MEMORY.md, fehlt aber, und umgekehrt?
+   Nur Dateien im Gedächtnisordner, keine Adressen aus dem Netz. Ließ sich etwas
+   nicht prüfen, schreib genau das hin: "nicht geprüft" heißt nicht "gibt es
+   nicht mehr". Sichere das Skript mit "flock" und "timeout" ab und setze den
+   PATH ausdrücklich.
+
+2) Der Lauf darf nur lesen, und nur im Gedächtnisordner. Nimm genau diese
+   Schalter und trage bei MEM den echten Ordner ein:
+     MEM="$HOME/.claude/projects/<dein-projektordner>/memory"
+     cd "$MEM" || exit 1
+     timeout 1800 claude -p --model sonnet --permission-mode dontAsk \
+       --setting-sources user --strict-mcp-config --no-session-persistence \
+       --tools "Read,Grep,Glob" \
+       --allowedTools "Read(/$MEM/**)" "Grep(/$MEM/**)" "Glob(/$MEM/**)" \
+       --max-turns 60 < "$EINGABE"
+   EINGABE ist eine Datei außerhalb des Gedächtnisordners. Das Skript setzt sie
+   bei jedem Lauf neu zusammen: Auftrag, gesammelte Fakten und behalten.txt
+   (Punkt 5), denn selbst nachsehen darf der Lauf dort nicht. Prüfe vorher, dass
+   in ~/.claude/settings.json keine zusätzlichen Freigaben stehen.
+
+3) Der Auftrag: Lies MEMORY.md und alle Gedächtnisdateien, vergleiche sie mit
+   den gesammelten Fakten und schreib einen kurzen, durchnummerierten Bericht:
+   Was ist erledigt oder abgelaufen? Was steht doppelt da? Was widerspricht der
+   Wirklichkeit? Was ist offen und wird fällig? Je Punkt Dateiname, Befund,
+   Vorschlag. Lieber zehn gute Punkte als vierzig schwache. Meine Vorlieben und
+   Regeln sind nie "erledigt". Wird MEMORY.md größer als 150 Zeilen oder 20 KB,
+   schlag Kürzungen vor: Beim Start werden nur die ersten 200 Zeilen oder 25 KB
+   geladen.
+
+4) Lege den Bericht mit Datum in ~/assistant/berichte ab. Ist Mail eingerichtet
+   (Block A), frag mich einmal, ob du ihn mir jeden Monat schicken darfst, denn
+   er enthält Privates. Ein Push sagt nur, dass er da ist. Sonst legt das Skript
+   eine Datei berichte/NEU.txt an, und in CLAUDE.md steht, dass du beim nächsten
+   Gespräch danach siehst und mir Bescheid sagst.
+   Ist der Bericht leer oder der Lauf gescheitert, melde das als Fehler.
+
+5) Ergänze in CLAUDE.md: Ich antworte zum Beispiel "1, 3, 5 ja" oder
+   "7 behalten". Das gilt für den neuesten Bericht, im Zweifel fragst du nach.
+   Nur was ich freigebe, setzt du um, und zwar im normalen Gespräch mit mir. Kopiere vorher den Gedächtnisordner mit Datum nach
+   ~/assistant/gedaechtnis-sicherung. Was ich behalten will, schreibst du in
+   die Datei behalten.txt neben dem Auftrag. Das Skript gibt sie dem Lauf mit,
+   damit er es nicht noch einmal vorschlägt.
+
+6) Mach jetzt einen Probelauf und zeig mir den Bericht. Schalte den Zeitplan
+   (Vorschlag: am 1. jedes Monats um 4:30) erst ein, wenn er mir gefällt.
+
+------------------------- BLOCK F: BIS HIER KOPIEREN -------------------------

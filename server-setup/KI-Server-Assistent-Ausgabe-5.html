@@ -64,7 +64,7 @@
 <body>
 
 <div class="cover">
-  <p class="kicker">Ausgabe 5 · neu geordnet und geprüft · Dezember 2026</p>
+  <p class="kicker">Ausgabe 5 · neu geordnet und geprüft · Januar 2027</p>
   <h1>Dein eigener<br>KI-Server-Assistent</h1>
   <p>Vom leeren Linux-Server zum digitalen Kollegen, der dauerhaft läuft, über die
   Claude-App erreichbar ist und einen Neustart klaglos übersteht.</p>
@@ -77,10 +77,10 @@
   <table style="margin-bottom:2mm">
   <tr><td style="width:30mm"><strong>Teil 1–5</strong></td><td><p style="margin:0"><strong>Die Grundstrecke.</strong> Der Reihe nach, ohne Abkürzung. Danach läuft Claude rund um die Uhr auf deinem Server, du erreichst ihn aus der App, und er übersteht einen Neustart.</p></td></tr>
   <tr><td><strong>Teil 6</strong></td><td><p style="margin:0"><strong>Der Betrieb.</strong> Was du alle paar Wochen tun musst, damit es so bleibt.</p></td></tr>
-  <tr><td><strong>Teil 7–10</strong></td><td><p style="margin:0"><strong>Der Ausbau.</strong> Mail, Zeitplan, Push, weitere Dienste. Alles freiwillig, einzeln, wann du willst.</p></td></tr>
+  <tr><td><strong>Teil 7–12</strong></td><td><p style="margin:0"><strong>Der Ausbau.</strong> Mail, Zeitplan, Push, Sicherung, Gedächtnis-Pflege, weitere Dienste. Alles freiwillig, einzeln, wann du willst.</p></td></tr>
   <tr><td><strong>Anhang A–C</strong></td><td><p style="margin:0">Der Dienst von Hand, die Schalter für unbeaufsichtigte Läufe und was sich seit früheren Ausgaben geändert hat.</p></td></tr>
 </table>
-  <p>Dazu gehören zwei Textdateien: <code>setup-prompt.txt</code> für Teil 4 und <code>setup-prompt-ausbau.txt</code> für den Ausbau.</p>
+  <p>Dazu gehören zwei Textdateien: <code>setup-prompt.txt</code> für Teil 4 und <code>setup-prompt-ausbau.txt</code> für den Ausbau. Ob sich das lohnt, zeigt der Comic „Wozu ein eigener Server?“.</p>
 </div>
 
 <h2><span class="num">0</span>Was du brauchst</h2>
@@ -228,6 +228,9 @@ zwischen den beiden Markierungslinien und schick es ab.</p>
 <p>Claude führt dich durch sechs Punkte: Er lernt dich kennen, legt sein Gedächtnis an, prüft die Grundsicherheit,
 schreibt sich feste Regeln auf und bereitet den Dauerbetrieb vor. Zum Schluss vereinbart ihr ein <strong>Testwort</strong>.
 Merk es dir gut, in Teil 5 brauchst du es.</p>
+<p><strong>Ungenutzte Gespräche verschwinden sonst nach 30 Tagen.</strong> Claude Code löscht ihre Verläufe auf dem Server von selbst und ohne Hinweis.
+Das Gedächtnis bleibt. Der Prompt bietet dir an, die Frist zu verlängern, zum Beispiel auf ein Jahr. Dann bleibt auch Vertrauliches
+aus den Gesprächen länger liegen.</p>
 <p>Den Dienst legt er nur an, er startet ihn noch nicht. Das ist Absicht: Sonst hingen zwei Claudes am selben Gespräch.
 Den ersten Start übernimmt der Neustart in Teil 5.</p>
 
@@ -321,7 +324,7 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 <h2><span class="num">6</span>Der Betrieb: fünf Minuten im Monat</h2>
 <div class="box warn">
   <span class="t">Die Anmeldung läuft nach rund 30 Tagen ab</span>
-  <p>Auch dann, wenn Claude jeden Tag arbeitet. Danach steht alles still: der Dienst, die App, jeder Zeitplan.
+  <p>Auch dann, wenn Claude jeden Tag arbeitet. Danach geht nichts mehr, wofür er Claude braucht: der Dienst, die App, die Mail-Läufe.
   Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Stehen dort zwei, zählt das frühere. Erneuern
   dauert eine Minute: per SSH anmelden, <code>claude auth login</code>, danach
   <code>sudo systemctl restart claude-code</code>. Trag dir den Termin ein — oder lass dir von Claude eine
@@ -346,9 +349,8 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 </ul>
 <h3>Gute Gewohnheiten</h3>
 <ul>
-  <li><strong>Sichere, was er sich aufbaut.</strong> <code>~/assistant</code>, <code>~/.claude</code> und die Datei
-      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten. Das Backup
-      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg.</li>
+  <li><strong>Sichere, was er sich aufbaut.</strong> Das gehört jede Nacht verschlüsselt auf einen zweiten Rechner. Das Backup
+      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg. Wie es geht, steht in Teil 10.</li>
   <li><strong>Nicht als root arbeiten.</strong> Dein normaler Benutzer plus <code>sudo</code> für
       einzelne Befehle reicht.</li>
   <li><strong>Zugangsdaten schützen.</strong> Immer Dateirechte <code>600</code>, nie im Klartext
@@ -361,7 +363,8 @@ Server. Deine Sitzung heißt dort <code>vps-main</code>. Frag ihn:</p>
 
 <div class="strecke">Der Ausbau — alles Weitere ist freiwillig</div>
 <p style="margin-top:3mm">Lass die Grundstrecke ruhig ein paar Tage laufen, bevor du weiterbaust. Fertige Aufträge für Mail, automatische Läufe,
-Push und Web stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <strong>einen</strong> Block daraus.</p>
+Push, Web, Sicherung und Gedächtnis-Pflege stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <strong>einen</strong> Block daraus.
+Die Reihenfolge ist frei. Mein Rat: erst Push (Teil 9), dann die Sicherung (Teil 10).</p>
 <h2><span class="num">7</span>E-Mails verschicken</h2>
 <p>Soll dein Assistent Mails schreiben können, braucht er ein Postfach. Du brauchst vier Angaben aus deinen Mail-Einstellungen:
 SMTP-Server, Port, Adresse und Passwort. Am besten bekommt er ein <strong>eigenes</strong> Postfach und nicht deins. Kopiere
@@ -453,7 +456,41 @@ die Mailbefehle:</p>
   Handbremse ist mehr wert als jede Bequemlichkeit.</p>
 </div>
 
-<h2><span class="num">10</span>Weitere Dienste anbinden (Connectors)</h2>
+<h2><span class="num">10</span>Die Sicherung auf einen zweiten Rechner</h2>
+<p>Nach ein paar Wochen steckt auf deinem Server mehr, als du denkst: das Gedächtnis, deine Regeln, selbst gebaute Werkzeuge, eure Gespräche.
+Nichts davon bekommst du mit einer Neuinstallation zurück. Kopiere <strong>Block E</strong> aus dem Ausbau-Prompt.</p>
+<p>Du brauchst dafür einen <strong>zweiten Rechner, der per SSH erreichbar ist</strong>, am besten bei einem anderen Anbieter.
+Ein kleiner, billiger Mietserver genügt, denn er muss nur Dateien aufheben. Er kostet aber extra. Jede Nacht geht ein verschlüsseltes Archiv dorthin.</p>
+<table>
+  <tr><th style="width:42mm">Darauf kommt es an</th>
+<th>Warum</th></tr>
+  <tr><td><strong>Alles verschlüsseln</strong></td>
+<td>Zugangsdaten stecken nicht nur in den bekannten Dateien, sondern auch in alten Gesprächen. Deshalb das ganze Archiv und nicht nur einen Teil.</td></tr>
+  <tr><td><strong>Passphrase woanders aufheben</strong></td>
+<td>Liegt sie nur auf dem Server, geht sie mit ihm verloren, und die Sicherung bleibt für immer zu. Sie gehört in deinen Passwortmanager.</td></tr>
+  <tr><td><strong>Mehrere Stände</strong></td>
+<td>Einen Fehler bemerkst du oft erst nach Tagen. Gibt es nur einen Stand, ist er dann längst überschrieben.</td></tr>
+  <tr><td><strong>Alarm bei Ausfall</strong></td>
+<td>Sicherungen scheitern gern still. Bei mir fielen einmal mehrere Nächte aus, bevor es jemand merkte.</td></tr>
+  <tr><td><strong>Einmal zurückspielen</strong></td>
+<td>Mit der Passphrase aus deinem Passwortmanager, selbst eingetippt. Erst dann weißt du, dass du im Ernstfall wirklich an alles herankommst.</td></tr>
+</table>
+<p>Die Anmeldung bei Claude wird bewusst nicht mitgesichert. Auf einem neuen Server meldest du dich einfach neu an.</p>
+
+<h2><span class="num">11</span>Die Gedächtnis-Pflege</h2>
+<p>Ein Gedächtnis, in das nur hineingeschrieben wird, veraltet: erledigte Projekte, doppelte Notizen, Zeitpläne, die es längst nicht mehr
+gibt. Dann arbeitet dein Assistent mit falschen Annahmen. Dazu kommt eine feste Grenze: Beim Start lädt Claude nur die ersten
+<strong>200 Zeilen oder 25 KB</strong> der Übersicht <code>MEMORY.md</code>. Was dahinter steht, kennt er zunächst nicht.</p>
+<p>Mit <strong>Block F</strong> liest einmal im Monat ein eigener Lauf alles durch, vergleicht es mit dem, was auf dem Server wirklich
+existiert, und legt dir nummerierte Vorschläge vor. Du antwortest in einem Satz:</p>
+<pre>„1, 3, 5 ja, 7 behalten“</pre>
+<div class="box">
+  <span class="t">Vorschlagen ja, löschen nein</span>
+  <p style="margin-bottom:0">Der Lauf darf nur lesen, das erzwingen die Schalter in Block F. Was du freigibst, setzt Claude im normalen Gespräch um und legt vorher eine
+Kopie an. So geht nichts verloren, was du noch brauchst. Was du behalten willst, schlägt er nicht noch einmal vor.</p>
+</div>
+
+<h2><span class="num">12</span>Weitere Dienste anbinden (Connectors)</h2>
 <p>Claude kann an andere Systeme andocken — Mail, Kalender, Drive und weitere. Damit holt er
 Live-Daten, statt nur auf sein eingebautes Wissen angewiesen zu sein. Ein Thema für später: Frag
 ihn einfach <em>„Welche Connectors kann ich anbinden und wie?“</em>, wenn du so weit bist.</p>
@@ -572,9 +609,9 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
 
 <h2><span class="num">C</span>Was sich geändert hat</h2>
 <ul>
-  <li><strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.
-      Am 27. Dezember auf einem leeren Server erneut durchgespielt: root-Login aus, Fernsteuerung vor dem Neustart bestätigt, Zeitzone, Backup, Preise.
-      Am 31. Dezember nachgebessert: Anmeldung, Startblock, Schlüsselprobe, Mail nur verschlüsselt.</li>
+  <li><strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Erst die Absicherung, dann nur noch ein Neustart, alles Freiwillige in einem eigenen Prompt.
+      Am 27. und 31. Dezember auf einem leeren Server durchgespielt und nachgebessert.
+      Am 1. Januar 2027 ergänzt: Sicherung auf einen zweiten Rechner (Teil 10), Gedächtnis-Pflege (Teil 11), längere Frist für Gesprächsverläufe (Teil 4).</li>
   <li><strong>Ausgabe 4 und 3:</strong> Mail-Läufe werden hart begrenzt statt nur gebeten, der Dienst nimmt das Gespräch nach einem Neustart wieder auf, und der Assistent kann sich per Push melden.</li>
 </ul>
 

@@ -64,7 +64,7 @@
 <body>
 
 <div class="cover">
-  <p class="kicker">Edition 5 · reorganised and verified · December 2026</p>
+  <p class="kicker">Edition 5 · reorganised and verified · January 2027</p>
   <h1>Your own<br>AI server assistant</h1>
   <p>From an empty Linux server to a digital colleague that runs around the clock,
   is reachable through the Claude app and survives a reboot without complaint.</p>
@@ -77,10 +77,10 @@
   <table style="margin-bottom:2mm">
   <tr><td style="width:30mm"><strong>Parts 1–5</strong></td><td><p style="margin:0"><strong>The main route.</strong> In order, no shortcuts. Afterwards Claude runs around the clock on your server, you reach it from the app, and it survives a reboot.</p></td></tr>
   <tr><td><strong>Part 6</strong></td><td><p style="margin:0"><strong>Day-to-day operation.</strong> What you have to do every few weeks to keep it that way.</p></td></tr>
-  <tr><td><strong>Parts 7–10</strong></td><td><p style="margin:0"><strong>The extras.</strong> Mail, schedules, push, further services. All optional, one at a time, whenever you like.</p></td></tr>
+  <tr><td><strong>Parts 7–12</strong></td><td><p style="margin:0"><strong>The extras.</strong> Mail, schedules, push, backup, memory care, further services. All optional, one at a time, whenever you like.</p></td></tr>
   <tr><td><strong>Appendix A–C</strong></td><td><p style="margin:0">The service by hand, the switches for unattended runs, and what has changed since earlier editions.</p></td></tr>
 </table>
-  <p>Two text files belong to it: <code>setup-prompt-en.txt</code> for part 4 and <code>setup-prompt-extras-en.txt</code> for the extras.</p>
+  <p>Two text files go with it: <code>setup-prompt-en.txt</code> for part 4 and <code>setup-prompt-extras-en.txt</code> for the extras. Whether it is worth it: see the comic “Why have your own server?”.</p>
 </div>
 
 <h2><span class="num">0</span>What you need</h2>
@@ -225,6 +225,9 @@ between the two marker lines and send it.</p>
 <p>Claude takes you through six points: it gets to know you, sets up its memory, checks the basic security,
 writes down fixed rules and prepares continuous operation. At the end you agree on a <strong>test word</strong>.
 Remember it, you need it in part 5.</p>
+<p><strong>Unused conversations otherwise disappear after 30 days.</strong> Claude Code deletes their transcripts on the server by itself and without telling you.
+The memory stays. The prompt offers to extend the period, to a year for example. Confidential things
+from your conversations then stay there longer too.</p>
 <p>It only creates the service, it does not start it yet. That is deliberate: otherwise two Claudes would hang on the same
 conversation. The reboot in part 5 does the first start.</p>
 
@@ -317,7 +320,7 @@ server. Your session is called <code>vps-main</code> there. Ask it:</p>
 <h2><span class="num">6</span>Day-to-day operation: five minutes a month</h2>
 <div class="box warn">
   <span class="t">Your sign-in expires after about 30 days</span>
-  <p>Even if Claude works every single day. After that everything stops: the service, the app, every schedule.
+  <p>Even if Claude works every single day. After that, nothing that needs Claude works: the service, the app, the mail runs.
   <code>claude auth status --text</code> shows the date in the line <code>Sign-in ends</code>. If it lists two dates, the earlier one counts. Renewing
   takes a minute: log in via SSH, run <code>claude auth login</code>, then
   <code>sudo systemctl restart claude-code</code>. Put the date in your calendar — or have Claude build a
@@ -342,9 +345,8 @@ server. Your session is called <code>vps-main</code> there. Ask it:</p>
 </ul>
 <h3>Good habits</h3>
 <ul>
-  <li><strong>Back up what it builds.</strong> <code>~/assistant</code>, <code>~/.claude</code> and the file <code>~/.claude.json</code> belong
-      on a second machine regularly — encrypted, because they contain credentials. The provider&#8217;s backup
-      does not replace this: if the provider fails, both are gone.</li>
+  <li><strong>Back up what it builds for itself.</strong> That belongs on a second computer every night, encrypted. The provider&#8217;s
+      backup is no substitute: if the provider fails, both are gone. Part 10 shows how.</li>
   <li><strong>Do not work as root.</strong> Your ordinary user plus <code>sudo</code> for individual
       commands is enough.</li>
   <li><strong>Protect credentials.</strong> Always file permissions <code>600</code>, never printed
@@ -356,8 +358,9 @@ server. Your session is called <code>vps-main</code> there. Ask it:</p>
 </ul>
 
 <div class="strecke">The extras — everything from here on is optional</div>
-<p style="margin-top:3mm">Feel free to let the main route run for a few days before you build on. Ready-made tasks for mail, automated runs,
-push and web are in <code>setup-prompt-extras-en.txt</code>. Always copy only <strong>one</strong> block at a time.</p>
+<p style="margin-top:3mm">Let the main route run for a few days before you build further. Ready-made tasks for mail, automated runs,
+push, web, backup and memory care are in <code>setup-prompt-extras-en.txt</code>. Always copy only <strong>one</strong> block from it.
+The order is up to you. My advice: push first (part 9), then the backup (part 10).</p>
 <h2><span class="num">7</span>Sending e-mail</h2>
 <p>If your assistant is to write e-mail, it needs a mailbox. You need four details from your mail settings: SMTP server, port,
 address and password. Ideally it gets a mailbox of its <strong>own</strong>, not yours. Copy <strong>block A</strong> from the
@@ -447,7 +450,41 @@ only use the mail commands there:</p>
   convenience.</p>
 </div>
 
-<h2><span class="num">10</span>Connecting further services (connectors)</h2>
+<h2><span class="num">10</span>Backing up to a second computer</h2>
+<p>After a few weeks there is more on your server than you think: the memory, your rules, home-made tools, your conversations.
+None of that comes back with a fresh installation. Copy <strong>block E</strong> from the extras prompt.</p>
+<p>For this you need a <strong>second computer that can be reached by SSH</strong>, ideally with a different provider.
+A small, cheap rented server will do, because all it has to do is keep files. It does cost extra, though. Every night an encrypted archive goes there.</p>
+<table>
+  <tr><th style="width:42mm">What matters</th>
+<th>Why</th></tr>
+  <tr><td><strong>Encrypt everything</strong></td>
+<td>Credentials are not only in the obvious files but also in old conversations. So encrypt the whole archive, not just part of it.</td></tr>
+  <tr><td><strong>Keep the passphrase elsewhere</strong></td>
+<td>If it exists only on the server, it is lost along with it and the backup stays locked forever. It belongs in your password manager.</td></tr>
+  <tr><td><strong>Several versions</strong></td>
+<td>You often notice a mistake only days later. With a single version, the good one has long been overwritten by then.</td></tr>
+  <tr><td><strong>Alarm on failure</strong></td>
+<td>Backups like to fail silently. Mine once missed several nights before anyone noticed.</td></tr>
+  <tr><td><strong>Restore once</strong></td>
+<td>With the passphrase from your password manager, typed in by yourself. Only then do you know that you can really get at everything in an emergency.</td></tr>
+</table>
+<p>The Claude sign-in is deliberately left out of the backup. On a new server you simply sign in again.</p>
+
+<h2><span class="num">11</span>Looking after the memory</h2>
+<p>A memory that is only ever written to goes stale: finished projects, duplicate notes, schedules that no longer
+exist. Your assistant then works on false assumptions. There is also a fixed limit: at the start Claude loads only the first
+<strong>200 lines or 25 KB</strong> of the index <code>MEMORY.md</code>. Anything after that it does not know at first.</p>
+<p>With <strong>block F</strong>, a separate run reads through everything once a month, compares it with what really exists on the
+server and gives you numbered suggestions. You answer in one sentence:</p>
+<pre>“1, 3, 5 yes, keep 7”</pre>
+<div class="box">
+  <span class="t">Suggest yes, delete no</span>
+  <p style="margin-bottom:0">The run may only read; the switches in block F enforce that. Claude carries out what you approve in the normal conversation and makes
+a copy first. That way nothing is lost that you still need. Whatever you want to keep is not suggested again.</p>
+</div>
+
+<h2><span class="num">12</span>Connecting further services (connectors)</h2>
 <p>Claude can dock onto other systems — mail, calendar, Drive and more. That way it fetches live
 data instead of relying on its built-in knowledge alone. A topic for later: simply ask it
 <em>&#8220;Which connectors can I attach, and how?&#8221;</em> when you get that far.</p>
@@ -568,7 +605,8 @@ timeout 1800 "$HOME/.local/bin/claude" -p --model sonnet \
 <ul>
   <li><strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.
       Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the time zone, the provider&#8217;s backup and current prices were added.
-      Improved on 31 December: signing in, start block, key test, mail only encrypted.</li>
+      Improved on 31 December: signing in, start block, key test, mail only encrypted.
+      Added on 1 January 2027: backup to a second computer (part 10), looking after the memory (part 11), a longer period for conversation transcripts (part 4).</li>
   <li><strong>Editions 4 and 3:</strong> mail runs are strictly limited instead of merely asked, the service picks the conversation back up after a reboot, and the assistant can send push messages.</li>
 </ul>
 

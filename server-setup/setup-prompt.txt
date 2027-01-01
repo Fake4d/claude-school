@@ -1,6 +1,6 @@
 ========================================================================
   BOOTSTRAP-PROMPT FÜR EINEN NEUEN CLAUDE-SERVER-ASSISTENTEN
-  Ausgabe 5 — passend zum Heft, geprüft gegen Claude Code 2.1.358, Dezember 2026
+  Ausgabe 5 — passend zum Heft, geprüft gegen Claude Code 2.1.358, Januar 2027
   ------------------------------------------------------------------------
   So benutzt du diese Datei:
    1. Teile 1 bis 3 des Hefts durcharbeiten: Server, Claude Code, Zugang.
@@ -9,7 +9,7 @@
    3. Alles zwischen den beiden Linien unten kopieren und abschicken.
    4. Claudes Rückfragen beantworten. Danach geht es mit Teil 5 weiter.
 
-  E-Mail, automatische Läufe, Push und Web stehen seit Ausgabe 5 in einer
+  E-Mail, automatische Läufe, Push, Sicherung und mehr stehen in einer
   eigenen Datei: setup-prompt-ausbau.txt. Erst das Grundsystem, dann der Rest.
 ========================================================================
 ------------------------------ AB HIER KOPIEREN ------------------------------
@@ -41,6 +41,10 @@ nach ab und fasse nach jedem kurz zusammen, was du getan hast.
    mich und unsere Projekte. Lege kein zweites daneben an. Trage als Erstes
    ein, was du in Punkt 1 gelernt hast. Erkläre mir kurz, wie das Gedächtnis
    funktioniert und wie ich dir später sage "merk dir das".
+   Claude Code löscht ungenutzte Gesprächsverläufe sonst nach 30 Tagen. Frag
+   mich, ob du die Frist verlängern sollst (Vorschlag: ein Jahr). Nur wenn
+   ich ja sage, setzt du in ~/.claude/settings.json den Wert
+   "cleanupPeriodDays": 365, ohne andere Einstellungen dort zu verändern.
 
 3) SCHREIB DIR FESTE REGELN AUF.
    Was immer gilt, gehört nicht ins Gedächtnis, sondern in eine Datei

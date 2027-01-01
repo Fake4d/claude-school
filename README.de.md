@@ -3,8 +3,8 @@
 *[English](README.md) · **Deutsch***
 
 Anleitungen zu Claude — **drei Comics in aufeinander aufbauenden Stufen**, dazu ein
-Special, eine vollständige Befehlsreferenz und eine Praxisanleitung zum
-Selbstaufsetzen. Jede Anleitung gibt es auf **Deutsch und Englisch**, jeweils als PDF
+Special, eine vollständige Befehlsreferenz und zwei Hefte zum eigenen Server: warum er
+sich lohnt und wie man ihn aufsetzt. Jede Anleitung gibt es auf **Deutsch und Englisch**, jeweils als PDF
 und als HTML-Datei, beide in sich abgeschlossen (Schriften eingebettet, keine
 externen Dateien).
 
@@ -21,7 +21,8 @@ Leiter: es vertieft nur ein einzelnes Thema (`/loop` im Dauerbetrieb).
 | [**Claude Code als Comic**](claude-code-comic/claude-anleitung.pdf) | 39 Seiten | Stufe 3 — Terminal: der ganze Rechner, eigene Werkzeuge, läuft ohne Dich | [PDF](claude-code-comic/claude-code-comic-en.pdf) |
 | [**Loop Engineering als Comic**](loop-comic/loop-anleitung.pdf) | 20 Seiten | Special — Bonusheft zu Stufe 3: `/loop`, `/goal` und `/schedule` als ein Paket, bis hin zur proaktiven Schleife | [PDF](loop-comic/loop-comic-en.pdf) |
 | [**Befehlsreferenz**](befehlsreferenz/Claude-Code-Befehlsreferenz.pdf) | 10 Seiten | Nachschlagen — alle Terminal-Befehle, Optionen und Slash-Befehle | [PDF](befehlsreferenz/Claude-Code-Command-Reference.pdf) |
-| [**Dein eigener KI-Server-Assistent**](server-setup/KI-Server-Assistent-Ausgabe-5.pdf) | 14 Seiten | Selbst aufsetzen — vom leeren Mietserver zum Claude im Dauerbetrieb | [PDF](server-setup/AI-Server-Assistant-Edition-5.pdf) |
+| [**Wozu ein eigener Server? Als Comic**](server-comic/server-comic.pdf) | 12 Seiten | Vor dem Aufsetzen — was der Server neben dem Claude-Abo bringt und wer keinen braucht | [PDF](server-comic/server-comic-en.pdf) |
+| [**Dein eigener KI-Server-Assistent**](server-setup/KI-Server-Assistent-Ausgabe-5.pdf) | 16 Seiten | Selbst aufsetzen — vom leeren Mietserver zum Claude im Dauerbetrieb | [PDF](server-setup/AI-Server-Assistant-Edition-5.pdf) |
 
 ## Woher die Inhalte stammen
 
@@ -38,7 +39,7 @@ Die **Server-Anleitung** ist auf einem laufenden Server Schritt für Schritt
 nachvollzogen. Sie enthält keine echten Zugangsdaten — Benutzername, IP-Adresse und
 Mailkonto sind Platzhalter zum Ersetzen.
 
-Alle drei Comics lassen bewusst Themen aus, die schnell veralten (Preise, Nutzungsgrenzen).
+Die drei Stufen-Comics lassen bewusst Themen aus, die schnell veralten (Preise, Nutzungsgrenzen).
 Was fehlt, steht am Ende der jeweiligen Projektseite.
 
 ## Selbst bauen
@@ -50,6 +51,7 @@ zum Drucken Chromium (Comics) bzw. WeasyPrint (Referenz).
 ```bash
 cd werkzeuge/chat-comic && python3 build.py       # -> beide Sprachen
 cd werkzeuge/befehlsreferenz && python3 build_ref.py
+cd werkzeuge/server-comic && python3 build.py     # nutzt das Bauskript des Loop-Comics mit
 cd werkzeuge/server-setup && python3 uebersetze.py
 ```
 
@@ -92,4 +94,4 @@ nicht nur für diese Comics.
 
 Die Comics gehen auf einen englischen Instagram-Comic von *okaashish* zurück —
 Figuren und Dramaturgie sind übernommen, die Inhalte neu geschrieben und auf
-Dezember 2026 gebracht. Schriften: *Patrick Hand* und *Caveat* (SIL Open Font License).
+Januar 2027 gebracht. Schriften: *Patrick Hand* und *Caveat* (SIL Open Font License).

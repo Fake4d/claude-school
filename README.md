@@ -3,8 +3,8 @@
 ***English** · [Deutsch](README.de.md)*
 
 Guides to Claude — **three comics that build on one another**, plus a special, a
-complete command reference and a hands-on guide to setting up your own server
-assistant. Every guide comes in **English and German**, each as a PDF and as a
+complete command reference and two booklets on a server of your own: why it is worth
+it and how to set it up. Every guide comes in **English and German**, each as a PDF and as a
 single HTML file, both self-contained (fonts embedded, no external files).
 
 The three comics follow one question: **how far do you let Claude at your things?**
@@ -21,7 +21,8 @@ permanent operation).
 | [**Claude Code as a comic**](claude-code-comic/claude-code-comic-en.pdf) | 39 pages | Stage 3 — terminal: the whole machine, your own tools, runs without you |
 | [**Loop Engineering as a comic**](loop-comic/loop-comic-en.pdf) | 20 pages | Special — bonus issue for stage 3: `/loop`, `/goal` and `/schedule` as one package, up to the proactive loop |
 | [**Command reference**](befehlsreferenz/Claude-Code-Command-Reference.pdf) | 10 pages | Looking things up — every terminal command, option and slash command |
-| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-5.pdf) | 14 pages | Building it yourself — from an empty rented server to Claude running around the clock |
+| [**Why have your own server? As a comic**](server-comic/server-comic-en.pdf) | 12 pages | Before you build — what a server adds to your Claude plan, and who does not need one |
+| [**Your own AI server assistant**](server-setup/AI-Server-Assistant-Edition-5.pdf) | 15 pages | Building it yourself — from an empty rented server to Claude running around the clock |
 
 The German editions live next to them in the same folders; the
 [German README](README.de.md) lists them.
@@ -35,8 +36,8 @@ definitions inside the program itself. As of version 2.1.358 — 67 options,
 current on every new release of the program.
 
 The **comics** are checked against Anthropic's official documentation rather than
-written from memory; the characters and diagrams are hand-written SVG. Both leave out
-topics that go stale quickly (prices, usage limits) on purpose.
+written from memory; the characters and diagrams are hand-written SVG. The three
+stage comics leave out topics that go stale quickly (prices, usage limits) on purpose.
 
 The **server guide** was followed step by step on a live server. It contains no real
 credentials — user name, IP address and mail account are placeholders to replace.
@@ -50,6 +51,7 @@ above byte for byte. Python 3 only, no libraries; for printing you need Chromium
 ```bash
 cd werkzeuge/chat-comic && python3 build.py        # -> both languages
 cd werkzeuge/befehlsreferenz && python3 build_ref.py
+cd werkzeuge/server-comic && python3 build.py      # also uses the loop comic's build script
 cd werkzeuge/server-setup && python3 uebersetze.py
 ```
 

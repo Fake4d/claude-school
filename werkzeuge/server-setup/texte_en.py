@@ -62,8 +62,8 @@ TEXTE = {
     '☐ Daily backup switched on at the provider, if they offer one',
 '☐ Passwort- und root-Login aus, beide Gegenproben aus Teil 3 werden abgewiesen':
     '☐ Password and root login off, both cross-checks from part 3 are refused',
-'Auch dann, wenn Claude jeden Tag arbeitet. Danach steht alles still: der Dienst, die App, jeder Zeitplan.\n  Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Stehen dort zwei, zählt das frühere. Erneuern\n  dauert eine Minute: per SSH anmelden, <code>claude auth login</code>, danach\n  <code>sudo systemctl restart claude-code</code>. Trag dir den Termin ein — oder lass dir von Claude eine\n  tägliche Prüfung bauen, die dich fünf Tage vorher warnt.':
-    'Even if Claude works every single day. After that everything stops: the service, the app, every schedule.\n  <code>claude auth status --text</code> shows the date in the line <code>Sign-in ends</code>. If it lists two dates, the earlier one counts. Renewing\n  takes a minute: log in via SSH, run <code>claude auth login</code>, then\n  <code>sudo systemctl restart claude-code</code>. Put the date in your calendar — or have Claude build a\n  daily check that warns you five days ahead.',
+'Auch dann, wenn Claude jeden Tag arbeitet. Danach geht nichts mehr, wofür er Claude braucht: der Dienst, die App, die Mail-Läufe.\n  Das Datum zeigt <code>claude auth status --text</code> in der Zeile <code>Sign-in ends</code>. Stehen dort zwei, zählt das frühere. Erneuern\n  dauert eine Minute: per SSH anmelden, <code>claude auth login</code>, danach\n  <code>sudo systemctl restart claude-code</code>. Trag dir den Termin ein — oder lass dir von Claude eine\n  tägliche Prüfung bauen, die dich fünf Tage vorher warnt.':
+    'Even if Claude works every single day. After that, nothing that needs Claude works: the service, the app, the mail runs.\n  <code>claude auth status --text</code> shows the date in the line <code>Sign-in ends</code>. If it lists two dates, the earlier one counts. Renewing\n  takes a minute: log in via SSH, run <code>claude auth login</code>, then\n  <code>sudo systemctl restart claude-code</code>. Put the date in your calendar — or have Claude build a\n  daily check that warns you five days ahead.',
 '<strong>Sichere, was er sich aufbaut.</strong> <code>~/assistant</code>, <code>~/.claude</code> und die Datei\n      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten. Das Backup\n      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg.':
     '<strong>Back up what it builds.</strong> <code>~/assistant</code>, <code>~/.claude</code> and the file <code>~/.claude.json</code> belong\n      on a second machine regularly — encrypted, because they contain credentials. The provider&#8217;s backup\n      does not replace this: if the provider fails, both are gone.',
 'Nimm als Port möglichst <strong>587</strong>. Viele Anbieter sperren auf neuen Servern Port 25, manche auch 465. Kommt keine Mail an,\nist das der erste Verdacht.':
@@ -871,4 +871,80 @@ TEXTE.update({
     'First check without Claude <em>whether</em> there is work at all. Only then start the\n          Claude run. And put a <code>timeout</code> in front of it.',
 '<strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.\n      Am 27. Dezember auf einem leeren Server erneut durchgespielt: root-Login aus, Fernsteuerung vor dem Neustart bestätigt, Zeitzone, Backup, Preise.\n      Am 31. Dezember nachgebessert: Anmeldung, Startblock, Schlüsselprobe, Mail nur verschlüsselt.':
     '<strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.\n      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the time zone, the provider&#8217;s backup and current prices were added.\n      Improved on 31 December: signing in, start block, key test, mail only encrypted.',
+})
+
+# --- 01.01.2027: Sicherung, Gedächtnis-Pflege, Verläufe ---
+for _alt in [
+    'Ausgabe 5 · neu geordnet und geprüft · Dezember 2026',
+    '<strong>Teil 7–10</strong>',
+    '<strong>Der Ausbau.</strong> Mail, Zeitplan, Push, weitere Dienste. Alles freiwillig, einzeln, wann du willst.',
+    'Dazu gehören zwei Textdateien: <code>setup-prompt.txt</code> für Teil 4 und <code>setup-prompt-ausbau.txt</code> für den Ausbau.',
+    '<strong>Sichere, was er sich aufbaut.</strong> <code>~/assistant</code>, <code>~/.claude</code> und die Datei\n      <code>~/.claude.json</code> gehören regelmäßig auf einen zweiten Rechner — verschlüsselt, denn darin liegen Zugangsdaten. Das Backup\n      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg.',
+    'Lass die Grundstrecke ruhig ein paar Tage laufen, bevor du weiterbaust. Fertige Aufträge für Mail, automatische Läufe,\nPush und Web stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <strong>einen</strong> Block daraus.',
+    '<strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Die Absicherung des Zugangs kommt jetzt gleich nach der Installation, der Neustart nur noch einmal, und alles Freiwillige steht in einem eigenen Prompt. Der Handweg und die Schalter sind in den Anhang gewandert.\n      Am 27. Dezember auf einem leeren Server erneut durchgespielt: root-Login aus, Fernsteuerung vor dem Neustart bestätigt, Zeitzone, Backup, Preise.\n      Am 31. Dezember nachgebessert: Anmeldung, Startblock, Schlüsselprobe, Mail nur verschlüsselt.',
+]:
+    TEXTE.pop(_alt, None)
+TEXTE.update({
+'Ausgabe 5 · neu geordnet und geprüft · Januar 2027':
+    'Edition 5 · reorganised and verified · January 2027',
+'<strong>Teil 7–12</strong>':
+    '<strong>Parts 7–12</strong>',
+'<strong>Der Ausbau.</strong> Mail, Zeitplan, Push, Sicherung, Gedächtnis-Pflege, weitere Dienste. Alles freiwillig, einzeln, wann du willst.':
+    '<strong>The extras.</strong> Mail, schedules, push, backup, memory care, further services. All optional, one at a time, whenever you like.',
+'Dazu gehören zwei Textdateien: <code>setup-prompt.txt</code> für Teil 4 und <code>setup-prompt-ausbau.txt</code> für den Ausbau. Ob sich das lohnt, zeigt der Comic „Wozu ein eigener Server?“.':
+    'Two text files go with it: <code>setup-prompt-en.txt</code> for part 4 and <code>setup-prompt-extras-en.txt</code> for the extras. Whether it is worth it: see the comic “Why have your own server?”.',
+'<strong>Sichere, was er sich aufbaut.</strong> Das gehört jede Nacht verschlüsselt auf einen zweiten Rechner. Das Backup\n      des Anbieters ersetzt das nicht: Fällt er aus, ist beides weg. Wie es geht, steht in Teil 10.':
+    '<strong>Back up what it builds for itself.</strong> That belongs on a second computer every night, encrypted. The provider&#8217;s\n      backup is no substitute: if the provider fails, both are gone. Part 10 shows how.',
+'Lass die Grundstrecke ruhig ein paar Tage laufen, bevor du weiterbaust. Fertige Aufträge für Mail, automatische Läufe,\nPush, Web, Sicherung und Gedächtnis-Pflege stehen in <code>setup-prompt-ausbau.txt</code>. Kopiere immer nur <strong>einen</strong> Block daraus.\nDie Reihenfolge ist frei. Mein Rat: erst Push (Teil 9), dann die Sicherung (Teil 10).':
+    'Let the main route run for a few days before you build further. Ready-made tasks for mail, automated runs,\npush, web, backup and memory care are in <code>setup-prompt-extras-en.txt</code>. Always copy only <strong>one</strong> block from it.\nThe order is up to you. My advice: push first (part 9), then the backup (part 10).',
+'<strong>Ungenutzte Gespräche verschwinden sonst nach 30 Tagen.</strong> Claude Code löscht ihre Verläufe auf dem Server von selbst und ohne Hinweis.\nDas Gedächtnis bleibt. Der Prompt bietet dir an, die Frist zu verlängern, zum Beispiel auf ein Jahr. Dann bleibt auch Vertrauliches\naus den Gesprächen länger liegen.':
+    '<strong>Unused conversations otherwise disappear after 30 days.</strong> Claude Code deletes their transcripts on the server by itself and without telling you.\nThe memory stays. The prompt offers to extend the period, to a year for example. Confidential things\nfrom your conversations then stay there longer too.',
+'<span class="num">10</span>Die Sicherung auf einen zweiten Rechner':
+    '<span class="num">10</span>Backing up to a second computer',
+'Nach ein paar Wochen steckt auf deinem Server mehr, als du denkst: das Gedächtnis, deine Regeln, selbst gebaute Werkzeuge, eure Gespräche.\nNichts davon bekommst du mit einer Neuinstallation zurück. Kopiere <strong>Block E</strong> aus dem Ausbau-Prompt.':
+    'After a few weeks there is more on your server than you think: the memory, your rules, home-made tools, your conversations.\nNone of that comes back with a fresh installation. Copy <strong>block E</strong> from the extras prompt.',
+'Du brauchst dafür einen <strong>zweiten Rechner, der per SSH erreichbar ist</strong>, am besten bei einem anderen Anbieter.\nEin kleiner, billiger Mietserver genügt, denn er muss nur Dateien aufheben. Er kostet aber extra. Jede Nacht geht ein verschlüsseltes Archiv dorthin.':
+    'For this you need a <strong>second computer that can be reached by SSH</strong>, ideally with a different provider.\nA small, cheap rented server will do, because all it has to do is keep files. It does cost extra, though. Every night an encrypted archive goes there.',
+'Darauf kommt es an':
+    'What matters',
+'Warum':
+    'Why',
+'<strong>Alles verschlüsseln</strong>':
+    '<strong>Encrypt everything</strong>',
+'Zugangsdaten stecken nicht nur in den bekannten Dateien, sondern auch in alten Gesprächen. Deshalb das ganze Archiv und nicht nur einen Teil.':
+    'Credentials are not only in the obvious files but also in old conversations. So encrypt the whole archive, not just part of it.',
+'<strong>Passphrase woanders aufheben</strong>':
+    '<strong>Keep the passphrase elsewhere</strong>',
+'Liegt sie nur auf dem Server, geht sie mit ihm verloren, und die Sicherung bleibt für immer zu. Sie gehört in deinen Passwortmanager.':
+    'If it exists only on the server, it is lost along with it and the backup stays locked forever. It belongs in your password manager.',
+'<strong>Mehrere Stände</strong>':
+    '<strong>Several versions</strong>',
+'Einen Fehler bemerkst du oft erst nach Tagen. Gibt es nur einen Stand, ist er dann längst überschrieben.':
+    'You often notice a mistake only days later. With a single version, the good one has long been overwritten by then.',
+'<strong>Alarm bei Ausfall</strong>':
+    '<strong>Alarm on failure</strong>',
+'Sicherungen scheitern gern still. Bei mir fielen einmal mehrere Nächte aus, bevor es jemand merkte.':
+    'Backups like to fail silently. Mine once missed several nights before anyone noticed.',
+'<strong>Einmal zurückspielen</strong>':
+    '<strong>Restore once</strong>',
+'Mit der Passphrase aus deinem Passwortmanager, selbst eingetippt. Erst dann weißt du, dass du im Ernstfall wirklich an alles herankommst.':
+    'With the passphrase from your password manager, typed in by yourself. Only then do you know that you can really get at everything in an emergency.',
+'Die Anmeldung bei Claude wird bewusst nicht mitgesichert. Auf einem neuen Server meldest du dich einfach neu an.':
+    'The Claude sign-in is deliberately left out of the backup. On a new server you simply sign in again.',
+'<span class="num">11</span>Die Gedächtnis-Pflege':
+    '<span class="num">11</span>Looking after the memory',
+'Ein Gedächtnis, in das nur hineingeschrieben wird, veraltet: erledigte Projekte, doppelte Notizen, Zeitpläne, die es längst nicht mehr\ngibt. Dann arbeitet dein Assistent mit falschen Annahmen. Dazu kommt eine feste Grenze: Beim Start lädt Claude nur die ersten\n<strong>200 Zeilen oder 25 KB</strong> der Übersicht <code>MEMORY.md</code>. Was dahinter steht, kennt er zunächst nicht.':
+    'A memory that is only ever written to goes stale: finished projects, duplicate notes, schedules that no longer\nexist. Your assistant then works on false assumptions. There is also a fixed limit: at the start Claude loads only the first\n<strong>200 lines or 25 KB</strong> of the index <code>MEMORY.md</code>. Anything after that it does not know at first.',
+'Mit <strong>Block F</strong> liest einmal im Monat ein eigener Lauf alles durch, vergleicht es mit dem, was auf dem Server wirklich\nexistiert, und legt dir nummerierte Vorschläge vor. Du antwortest in einem Satz:':
+    'With <strong>block F</strong>, a separate run reads through everything once a month, compares it with what really exists on the\nserver and gives you numbered suggestions. You answer in one sentence:',
+'„1, 3, 5 ja, 7 behalten“':
+    '“1, 3, 5 yes, keep 7”',
+'Vorschlagen ja, löschen nein':
+    'Suggest yes, delete no',
+'Der Lauf darf nur lesen, das erzwingen die Schalter in Block F. Was du freigibst, setzt Claude im normalen Gespräch um und legt vorher eine\nKopie an. So geht nichts verloren, was du noch brauchst. Was du behalten willst, schlägt er nicht noch einmal vor.':
+    'The run may only read; the switches in block F enforce that. Claude carries out what you approve in the normal conversation and makes\na copy first. That way nothing is lost that you still need. Whatever you want to keep is not suggested again.',
+'<strong>Ausgabe 5 (Dezember 2026):</strong> neu geordnet. Erst die Absicherung, dann nur noch ein Neustart, alles Freiwillige in einem eigenen Prompt.\n      Am 27. und 31. Dezember auf einem leeren Server durchgespielt und nachgebessert.\n      Am 1. Januar 2027 ergänzt: Sicherung auf einen zweiten Rechner (Teil 10), Gedächtnis-Pflege (Teil 11), längere Frist für Gesprächsverläufe (Teil 4).':
+    '<strong>Edition 5 (December 2026):</strong> reorganised. Securing the access now comes right after the installation, the reboot happens only once, and everything optional has a prompt of its own. The manual route and the switches moved to the appendix.\n      Replayed on an empty server on 27 December: root login is now switched off as well, remote control is confirmed before the reboot, and the time zone, the provider&#8217;s backup and current prices were added.\n      Improved on 31 December: signing in, start block, key test, mail only encrypted.\n      Added on 1 January 2027: backup to a second computer (part 10), looking after the memory (part 11), a longer period for conversation transcripts (part 4).',
+'<span class="num">12</span>Weitere Dienste anbinden (Connectors)':
+    '<span class="num">12</span>Connecting further services (connectors)',
 })
