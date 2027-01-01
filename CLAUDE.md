@@ -38,6 +38,9 @@ Freiwillige steht in `setup-prompt-ausbau.txt` / `setup-prompt-extras-en.txt` (Q
 in einzeln kopierbaren Blöcken (A bis F; E Sicherung und F Gedächtnis-Pflege seit 01.01.2027, beide am selben
 Tag durchgespielt: E samt Rückspielen auf zwei Wegwerf-VMs, F auf einer VM mit Claude-Attrappe und der
 Pflege-Lauf selbst zusätzlich lokal mit echtem Claude; die englischen Blöcke nur übersetzt, nicht getestet).
+Block F stellt seit 01.01.2027 nur noch höchstens fünf begründete Fragen: ein zweiter Lauf ohne Werkzeuge fasst den Bericht
+zusammen, das Skript prüft, dass jeder Einzelpunkt genau einmal vorkommt. Ablauf DE + EN mit echtem Claude und Testgedächtnis
+geprüft, der Bau des Skripts aus dem Block heraus noch nicht. Vorbild: bin/pflege_kurzfassung.py auf dem Server.
 
 ## Chromium auf diesem Server (Snap)
 

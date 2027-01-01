@@ -193,7 +193,8 @@ fingerprint of the second computer with me instead of confirming it blindly.
 ------------------------- BLOCK F: COPY FROM HERE ----------------------------
 
 Set up monthly care for your memory. A separate run reads your whole memory and
-suggests what can go. It changes NOTHING itself.
+suggests what can go. I only get a few questions from it. It changes NOTHING
+itself.
 
 1) Build ~/assistant/bin/memory-care.sh. The script first collects, without
    Claude, what really exists: my schedules, the scripts in ~/assistant/bin, the
@@ -214,33 +215,53 @@ suggests what can go. It changes NOTHING itself.
        --allowedTools "Read(/$MEM/**)" "Grep(/$MEM/**)" "Glob(/$MEM/**)" \
        --max-turns 60 < "$INPUT"
    INPUT is a file outside the memory folder. The script puts it together anew
-   for every run: the task, the collected facts and keep.txt (point 5), because
+   for every run: the task, the collected facts and keep.txt (point 6), because
    the run is not allowed to look there itself. Check beforehand that there are
    no additional permissions in ~/.claude/settings.json.
 
 3) The task: read MEMORY.md and all memory files, compare them with the
-   collected facts and write a short, numbered report: What is finished or
-   expired? What is there twice? What contradicts reality? What is open and
-   coming due? For each point the file name, the finding, the suggestion. Better
-   ten good points than forty weak ones. My preferences and rules are never
-   "finished". If MEMORY.md grows beyond 150 lines or 20 KB, suggest what to
-   shorten: only the first 200 lines or 25 KB are loaded at the start.
+   collected facts and write a numbered report: What is finished or expired?
+   What is there twice? What contradicts reality? What is open and coming due?
+   For each point the file name, the finding, the suggestion. Better ten good
+   points than forty weak ones. My preferences and rules are never "finished".
+   If MEMORY.md grows beyond 150 lines or 20 KB, suggest what to shorten: only
+   the first 200 lines or 25 KB are loaded at the start.
 
-4) Save the report with its date in ~/assistant/reports. If mail is set up
-   (block A), ask me once whether you may send it to me every month, because it
-   contains private things. A push only says that it is there. Otherwise the
-   script creates a file reports/NEW.txt, and CLAUDE.md says that you look for
-   it at our next conversation and let me know. If the report is empty or
-   the run has failed, report that as an error.
+4) I don't want to read all the individual points. A second run sums up the
+   report for me. It needs no tools: the same switches, but --tools "" and
+   without --allowedTools; the report comes in through the input. It delivers:
+   - at most five questions, worded so that "yes" is its recommendation. For
+     each question one or two short sentences on why. Similar things are
+     bundled. Deleting whole files is always a question of its own, never
+     mixed with shortening or changing. It names every file.
+   - dates that are coming up, as a reminder without a question
+   - in one sentence, what can wait
+   Plain English, no jargon. The run answers as JSON and gives, for every
+   entry, the numbers of the individual points behind it. Your script checks:
+   does every number appear exactly once? Are there at most five questions? If
+   not, there is a second attempt with a note about the mistake. That way no
+   point gets lost silently.
 
-5) Add to CLAUDE.md: I answer, for example, "1, 3, 5 yes" or "keep 7". That
-   refers to the latest report; if in doubt, ask. You only carry out what I
-   approve, and you do it in our normal conversation. Before
-   that, copy the memory folder with the date to ~/assistant/memory-backup. What
-   I want to keep you write into the file keep.txt next to the task. The script
-   passes it to the run so that it does not suggest it again.
+5) Save the report with its date in ~/assistant/reports: the questions at the
+   top, below them all individual points and which question they belong to. You
+   only show and send me the upper part. If mail is set up (block A), ask me
+   once whether you may send it to me every month, because it contains private
+   things. A push only says that it is there. Otherwise the script creates a
+   file reports/NEW.txt, and CLAUDE.md says that you look for it at our next
+   conversation and let me know. If the report is empty or one of the runs has
+   failed, report that as an error.
 
-6) Do a trial run now and show me the report. Only switch on the schedule
-   (suggestion: on the 1st of each month at 4:30 am) once I am happy with it.
+6) Add to CLAUDE.md: when I say "memory care", you ask me the questions from
+   the latest report one by one, each with its reason. I can also answer right
+   away, for example "1 and 3 yes" or "keep 2". If in doubt, ask. You only
+   carry out what I approve, and you do it in our normal conversation. Before
+   that, copy the memory folder with the date to ~/assistant/memory-backup.
+   Afterwards go through all individual points again and tell me what is done
+   and what stays open. What I want to keep you write into the file keep.txt
+   next to the task. The script passes it to the run so that it does not
+   suggest it again.
+
+7) Do a trial run now and show me the questions. Only switch on the schedule
+   (suggestion: on the 1st of each month at 4:30 am) once I am happy with them.
 
 ------------------------- BLOCK F: COPY UNTIL HERE ---------------------------

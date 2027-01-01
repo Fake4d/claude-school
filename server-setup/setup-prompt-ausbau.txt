@@ -201,7 +201,8 @@ Fingerabdruck des zweiten Rechners, statt ihn blind zu bestätigen.
 ------------------------- BLOCK F: AB HIER KOPIEREN --------------------------
 
 Richte eine monatliche Gedächtnis-Pflege ein. Ein eigener Lauf liest dein ganzes
-Gedächtnis und schlägt mir vor, was weg kann. Er ändert selbst NICHTS.
+Gedächtnis und schlägt vor, was weg kann. Ich bekomme davon nur wenige Fragen.
+Er ändert selbst NICHTS.
 
 1) Baue ~/assistant/bin/gedaechtnis-pflege.sh. Das Skript sammelt zuerst ohne
    Claude, was es wirklich gibt: meine Zeitpläne, die Skripte in
@@ -224,11 +225,11 @@ Gedächtnis und schlägt mir vor, was weg kann. Er ändert selbst NICHTS.
        --max-turns 60 < "$EINGABE"
    EINGABE ist eine Datei außerhalb des Gedächtnisordners. Das Skript setzt sie
    bei jedem Lauf neu zusammen: Auftrag, gesammelte Fakten und behalten.txt
-   (Punkt 5), denn selbst nachsehen darf der Lauf dort nicht. Prüfe vorher, dass
+   (Punkt 6), denn selbst nachsehen darf der Lauf dort nicht. Prüfe vorher, dass
    in ~/.claude/settings.json keine zusätzlichen Freigaben stehen.
 
 3) Der Auftrag: Lies MEMORY.md und alle Gedächtnisdateien, vergleiche sie mit
-   den gesammelten Fakten und schreib einen kurzen, durchnummerierten Bericht:
+   den gesammelten Fakten und schreib einen durchnummerierten Bericht:
    Was ist erledigt oder abgelaufen? Was steht doppelt da? Was widerspricht der
    Wirklichkeit? Was ist offen und wird fällig? Je Punkt Dateiname, Befund,
    Vorschlag. Lieber zehn gute Punkte als vierzig schwache. Meine Vorlieben und
@@ -236,21 +237,42 @@ Gedächtnis und schlägt mir vor, was weg kann. Er ändert selbst NICHTS.
    schlag Kürzungen vor: Beim Start werden nur die ersten 200 Zeilen oder 25 KB
    geladen.
 
-4) Lege den Bericht mit Datum in ~/assistant/berichte ab. Ist Mail eingerichtet
-   (Block A), frag mich einmal, ob du ihn mir jeden Monat schicken darfst, denn
-   er enthält Privates. Ein Push sagt nur, dass er da ist. Sonst legt das Skript
-   eine Datei berichte/NEU.txt an, und in CLAUDE.md steht, dass du beim nächsten
-   Gespräch danach siehst und mir Bescheid sagst.
-   Ist der Bericht leer oder der Lauf gescheitert, melde das als Fehler.
+4) Die Einzelpunkte will ich nicht alle lesen. Ein zweiter Lauf fasst den
+   Bericht für mich zusammen. Er braucht keine Werkzeuge: gleiche Schalter,
+   aber --tools "" und ohne --allowedTools, der Bericht kommt über die Eingabe.
+   Er liefert:
+   - höchstens fünf Fragen, so gestellt, dass "Ja" seine Empfehlung ist. Je
+     Frage ein bis zwei kurze Sätze, warum. Gleichartiges wird gebündelt.
+     Ganze Dateien zu löschen ist immer eine eigene Frage, nie vermischt mit
+     Kürzen oder Ändern. Sie nennt jede Datei beim Namen.
+   - Termine, die näher rücken, als Erinnerung ohne Frage
+   - in einem Satz, was warten kann
+   Einfaches Deutsch, keine Fachwörter. Der Lauf antwortet als JSON und nennt
+   bei jedem Eintrag die Nummern der Einzelpunkte, die darin stecken. Dein
+   Skript prüft: Kommt jede Nummer genau einmal vor? Sind es höchstens fünf
+   Fragen? Wenn nicht, folgt ein zweiter Versuch mit dem Hinweis auf den
+   Fehler. So geht kein Punkt still verloren.
 
-5) Ergänze in CLAUDE.md: Ich antworte zum Beispiel "1, 3, 5 ja" oder
-   "7 behalten". Das gilt für den neuesten Bericht, im Zweifel fragst du nach.
-   Nur was ich freigebe, setzt du um, und zwar im normalen Gespräch mit mir. Kopiere vorher den Gedächtnisordner mit Datum nach
-   ~/assistant/gedaechtnis-sicherung. Was ich behalten will, schreibst du in
-   die Datei behalten.txt neben dem Auftrag. Das Skript gibt sie dem Lauf mit,
-   damit er es nicht noch einmal vorschlägt.
+5) Lege den Bericht mit Datum in ~/assistant/berichte ab: oben die Fragen,
+   darunter alle Einzelpunkte und welche Frage sie betreffen. Mir zeigst und
+   schickst du nur den oberen Teil. Ist Mail eingerichtet (Block A), frag mich
+   einmal, ob du ihn mir jeden Monat schicken darfst, denn er enthält Privates.
+   Ein Push sagt nur, dass er da ist. Sonst legt das Skript eine Datei
+   berichte/NEU.txt an, und in CLAUDE.md steht, dass du beim nächsten Gespräch
+   danach siehst und mir Bescheid sagst.
+   Ist der Bericht leer oder einer der Läufe gescheitert, melde das als Fehler.
 
-6) Mach jetzt einen Probelauf und zeig mir den Bericht. Schalte den Zeitplan
-   (Vorschlag: am 1. jedes Monats um 4:30) erst ein, wenn er mir gefällt.
+6) Ergänze in CLAUDE.md: Sage ich "Gedächtnis-Pflege", stellst du mir die
+   Fragen aus dem neuesten Bericht einzeln, jede mit ihrer Begründung. Ich kann
+   auch gleich antworten, zum Beispiel "1 und 3 ja" oder "2 behalten". Im
+   Zweifel fragst du nach. Nur was ich freigebe, setzt du um, und zwar im
+   normalen Gespräch mit mir. Kopiere vorher den Gedächtnisordner mit Datum
+   nach ~/assistant/gedaechtnis-sicherung. Geh danach alle Einzelpunkte noch
+   einmal durch und sag mir, was erledigt ist und was offen bleibt. Was ich
+   behalten will, schreibst du in die Datei behalten.txt neben dem Auftrag.
+   Das Skript gibt sie dem Lauf mit, damit er es nicht noch einmal vorschlägt.
+
+7) Mach jetzt einen Probelauf und zeig mir die Fragen. Schalte den Zeitplan
+   (Vorschlag: am 1. jedes Monats um 4:30) erst ein, wenn sie mir gefallen.
 
 ------------------------- BLOCK F: BIS HIER KOPIEREN -------------------------

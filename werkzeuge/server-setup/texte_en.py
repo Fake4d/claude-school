@@ -935,10 +935,10 @@ TEXTE.update({
     '<span class="num">11</span>Looking after the memory',
 'Ein Gedächtnis, in das nur hineingeschrieben wird, veraltet: erledigte Projekte, doppelte Notizen, Zeitpläne, die es längst nicht mehr\ngibt. Dann arbeitet dein Assistent mit falschen Annahmen. Dazu kommt eine feste Grenze: Beim Start lädt Claude nur die ersten\n<strong>200 Zeilen oder 25 KB</strong> der Übersicht <code>MEMORY.md</code>. Was dahinter steht, kennt er zunächst nicht.':
     'A memory that is only ever written to goes stale: finished projects, duplicate notes, schedules that no longer\nexist. Your assistant then works on false assumptions. There is also a fixed limit: at the start Claude loads only the first\n<strong>200 lines or 25 KB</strong> of the index <code>MEMORY.md</code>. Anything after that it does not know at first.',
-'Mit <strong>Block F</strong> liest einmal im Monat ein eigener Lauf alles durch, vergleicht es mit dem, was auf dem Server wirklich\nexistiert, und legt dir nummerierte Vorschläge vor. Du antwortest in einem Satz:':
-    'With <strong>block F</strong>, a separate run reads through everything once a month, compares it with what really exists on the\nserver and gives you numbered suggestions. You answer in one sentence:',
-'„1, 3, 5 ja, 7 behalten“':
-    '“1, 3, 5 yes, keep 7”',
+'Mit <strong>Block F</strong> liest einmal im Monat ein eigener Lauf alles durch, vergleicht es mit dem, was auf dem Server wirklich\nexistiert, und macht daraus höchstens fünf Fragen, jede mit einer kurzen Begründung. Sag „Gedächtnis-Pflege“, dann geht Claude sie einzeln\nmit dir durch. Oder du antwortest in einem Satz:':
+    'With <strong>block F</strong>, a separate run reads through everything once a month, compares it with what really exists on the\nserver and turns that into at most five questions, each with a short reason. Say “memory care” and Claude goes through them with you\none by one. Or you answer in one sentence:',
+'„1 und 3 ja, 2 behalten“':
+    '“1 and 3 yes, keep 2”',
 'Vorschlagen ja, löschen nein':
     'Suggest yes, delete no',
 'Der Lauf darf nur lesen, das erzwingen die Schalter in Block F. Was du freigibst, setzt Claude im normalen Gespräch um und legt vorher eine\nKopie an. So geht nichts verloren, was du noch brauchst. Was du behalten willst, schlägt er nicht noch einmal vor.':

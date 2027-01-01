@@ -476,8 +476,9 @@ A small, cheap rented server will do, because all it has to do is keep files. It
 exist. Your assistant then works on false assumptions. There is also a fixed limit: at the start Claude loads only the first
 <strong>200 lines or 25 KB</strong> of the index <code>MEMORY.md</code>. Anything after that it does not know at first.</p>
 <p>With <strong>block F</strong>, a separate run reads through everything once a month, compares it with what really exists on the
-server and gives you numbered suggestions. You answer in one sentence:</p>
-<pre>“1, 3, 5 yes, keep 7”</pre>
+server and turns that into at most five questions, each with a short reason. Say “memory care” and Claude goes through them with you
+one by one. Or you answer in one sentence:</p>
+<pre>“1 and 3 yes, keep 2”</pre>
 <div class="box">
   <span class="t">Suggest yes, delete no</span>
   <p style="margin-bottom:0">The run may only read; the switches in block F enforce that. Claude carries out what you approve in the normal conversation and makes
